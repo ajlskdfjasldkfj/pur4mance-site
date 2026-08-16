@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pur4mance — Should-Cost Analysis for Components in Seconds</title>
+  <meta name="description" content="Upload 3D geometry and get transparent target prices in seconds — broken down by material, machine time, setup, tooling and batch size, plus the CO₂ footprint per part.">
+  <meta property="og:title" content="Pur4mance — Should-Cost Analysis in Seconds">
+  <meta property="og:description" content="Reliable target prices instead of gut feelings. Data-driven should-cost analysis for procurement teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pur4mance.de/">
+  <meta property="og:image" content="https://pur4mance.de/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pur4mance — Should-Cost Analysis in Seconds">
+  <meta name="twitter:description" content="Reliable target prices instead of gut feelings. Data-driven should-cost analysis for procurement teams.">
+  <meta name="twitter:image" content="https://pur4mance.de/assets/og-image.png">
+  <link rel="canonical" href="https://pur4mance.de/">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/logo-mark.png" sizes="200x200" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=REM:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=6">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================= NAV ======================= -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="nav__logo" href="#top" aria-label="Pur4mance — green sourcing decision platform">
+        <img class="nav__logo-img" src="assets/logo-full.png" alt="Pur4mance" width="463" height="62">
+      </a>
+      <nav class="nav__links" id="primary-nav" aria-label="Main">
+        <a href="#product">Product</a>
+        <a href="#how">How it works</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#industries">Industries</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#integration">Integration</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost-light btn--sm" href="https://app.pur4mance.de/">Sign in</a>
+        <a class="btn btn--lime btn--sm" href="#cta">Book a demo</a>
+      </div>
+      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="hero__grid-lines" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__kicker"><span class="tick"></span>SHOULD-COST INTELLIGENCE FOR DIRECT MATERIALS</p>
+        <h1 class="hero__title">Target prices from 3D&nbsp;geometry.<br><span class="accent">In seconds.</span></h1>
+        <p class="hero__sub">Upload a part, and Pur4mance breaks its cost down to the operation — material, machine time, setup, tooling, batch-size effects — together with the CO₂ footprint. Engineering-grade evidence for every negotiation.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lime btn--lg" href="#cta">Get a target price</a>
+          <a class="btn btn--ghost-light btn--lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero__note">No CAD licence needed · .STP / .STEP · Calculation in under 60 s</p>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__part" data-art="hero-part"><svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" fill="none" role="img">
+  <title>Wireframe of a machined rotational hub dissolving into a soft data field</title>
+  <desc>Delicate isometric line wireframe of a stepped cylindrical flanged bearing housing with bolt holes and a central bore, surrounded by faint concentric orbit rings and scattered data dots.</desc>
+
+  <!-- ===== concentric orbit rings ===== -->
+  <g stroke="#9CA3A7" fill="none">
+    <ellipse cx="230.5" cy="246.5" rx="196.5" ry="98.5" stroke-width="0.75" opacity="0.18"/>
+    <ellipse cx="230.5" cy="240.5" rx="158.5" ry="79.5" stroke-width="0.75" opacity="0.24"/>
+    <ellipse cx="230.5" cy="234.5" rx="118.5" ry="59.5" stroke-width="0.75" opacity="0.30"/>
+  </g>
+
+  <!-- ===== construction lines (dashed) ===== -->
+  <g stroke="#9CA3A7" stroke-width="0.6" opacity="0.4" stroke-dasharray="3 4" fill="none">
+    <!-- central vertical axis -->
+    <path d="M230.5 70.5 L230.5 392.5"/>
+    <!-- isometric ground axes through center -->
+    <path d="M44.5 196.5 L416.5 274.5"/>
+    <path d="M416.5 196.5 L44.5 274.5"/>
+    <!-- bore guide circle on top face -->
+    <ellipse cx="230.5" cy="158.5" rx="92.5" ry="46.5"/>
+    <!-- flange pitch-circle guide -->
+    <ellipse cx="230.5" cy="186.5" rx="150.5" ry="75.5"/>
+  </g>
+
+  <!-- ===== MAIN WIREFRAME : stepped flanged hub (iso) ===== -->
+  <g stroke="#162328" stroke-width="1.6" opacity="0.55" fill="none" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- ---- bottom wide flange (base) ---- -->
+    <!-- top ellipse of flange -->
+    <ellipse cx="230.5" cy="288.5" rx="150.5" ry="75.5"/>
+    <!-- bottom ellipse (front arc only) -->
+    <path d="M80 288.5 A150.5 75.5 0 0 0 381 288.5"/>
+    <!-- side seams of flange thickness -->
+    <path d="M80 288.5 L80 314.5"/>
+    <path d="M381 288.5 L381 314.5"/>
+    <path d="M80 314.5 A150.5 75.5 0 0 0 381 314.5"/>
+
+    <!-- ---- mid step (collar) ---- -->
+    <ellipse cx="230.5" cy="244.5" rx="110.5" ry="55.5"/>
+    <path d="M120 244.5 L120 288.5"/>
+    <path d="M341 244.5 L341 288.5"/>
+
+    <!-- ---- upper hub cylinder ---- -->
+    <ellipse cx="230.5" cy="158.5" rx="92.5" ry="46.5"/>
+    <path d="M138 158.5 L138 244.5"/>
+    <path d="M323 158.5 L323 244.5"/>
+
+    <!-- ---- central bore (recessed) ---- -->
+    <ellipse cx="230.5" cy="158.5" rx="46.5" ry="23.5"/>
+    <path d="M184 158.5 L184 176.5"/>
+    <path d="M277 158.5 L277 176.5"/>
+    <path d="M184 176.5 A46.5 23.5 0 0 0 277 176.5"/>
+  </g>
+
+  <!-- ===== bolt holes on the upper hub face (ellipses) ===== -->
+  <g stroke="#162328" stroke-width="1.2" opacity="0.5" fill="none">
+    <ellipse cx="230.5" cy="122.5" rx="9.5" ry="4.5"/>
+    <ellipse cx="296.5" cy="142.5" rx="9.5" ry="4.5"/>
+    <ellipse cx="296.5" cy="174.5" rx="9.5" ry="4.5"/>
+    <ellipse cx="230.5" cy="194.5" rx="9.5" ry="4.5"/>
+    <ellipse cx="164.5" cy="174.5" rx="9.5" ry="4.5"/>
+    <ellipse cx="164.5" cy="142.5" rx="9.5" ry="4.5"/>
+  </g>
+
+  <!-- ===== faint bolt-hole pitch circle ===== -->
+  <ellipse cx="230.5" cy="158.5" rx="66.5" ry="33.5" stroke="#9CA3A7" stroke-width="0.6" opacity="0.35" stroke-dasharray="2 3" fill="none"/>
+
+  <!-- ===== vertex / construction dots on the part ===== -->
+  <g fill="#00B0F0">
+    <circle cx="230.5" cy="111.5" r="3"/>
+    <circle cx="138" cy="158.5" r="2.5"/>
+    <circle cx="323" cy="158.5" r="2.5"/>
+    <circle cx="120" cy="244.5" r="2.5"/>
+    <circle cx="341" cy="244.5" r="2.5"/>
+    <circle cx="80" cy="288.5" r="2.5"/>
+    <circle cx="381" cy="288.5" r="2.5"/>
+  </g>
+  <!-- light azure halo on key vertex -->
+  <circle cx="230.5" cy="111.5" r="6.5" stroke="#91DBF9" stroke-width="1" opacity="0.6" fill="none"/>
+
+  <!-- lime accent dot -->
+  <circle cx="230.5" cy="158.5" r="3.5" fill="#CBE317"/>
+  <circle cx="230.5" cy="158.5" r="7" stroke="#CBE317" stroke-width="0.8" opacity="0.45" fill="none"/>
+
+  <!-- ===== floating data points (scattered) ===== -->
+  <g>
+    <circle cx="60.5" cy="120.5" r="2.5" fill="#1BBA93"/>
+    <circle cx="402.5" cy="138.5" r="2" fill="#00B0F0"/>
+    <circle cx="86.5" cy="356.5" r="2.5" fill="#00B0F0"/>
+    <circle cx="378.5" cy="350.5" r="2" fill="#1BBA93"/>
+    <circle cx="418.5" cy="226.5" r="2.5" fill="#1BBA93"/>
+    <circle cx="40.5" cy="232.5" r="2" fill="#00B0F0"/>
+    <circle cx="146.5" cy="78.5" r="2" fill="#1BBA93"/>
+    <circle cx="318.5" cy="74.5" r="2.5" fill="#00B0F0"/>
+    <circle cx="232.5" cy="398.5" r="2" fill="#1BBA93"/>
+  </g>
+  <!-- a couple of faint open data rings -->
+  <g stroke-width="0.75" fill="none" opacity="0.5">
+    <circle cx="60.5" cy="120.5" r="6" stroke="#1BBA93"/>
+    <circle cx="402.5" cy="138.5" r="5.5" stroke="#00B0F0"/>
+    <circle cx="86.5" cy="356.5" r="6" stroke="#00B0F0"/>
+  </g>
+</svg></div>
+        <!-- floating product cluster -->
+        <div class="cluster">
+          <div class="card card--gauge float" style="--d:0s">
+            <p class="card__label">TARGET PRICE</p>
+            <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+              <path class="gauge__track" d="M20 110 A80 80 0 0 1 180 110" />
+              <path class="gauge__fill" d="M20 110 A80 80 0 0 1 180 110" pathLength="100" />
+              <g class="gauge__needle-group">
+                <line class="gauge__needle" x1="100" y1="110" x2="100" y2="38"/>
+                <circle class="gauge__hub" cx="100" cy="110" r="6"/>
+              </g>
+            </svg>
+            <p class="card__value">€4.29 <span>per part</span></p>
+            <p class="card__meta">AlSi10Mg (Fe) / EN AC-43400 · 50,000 parts / year</p>
+          </div>
+
+          <div class="card card--breakdown float" style="--d:1.2s">
+            <p class="card__label">COST DRIVERS</p>
+            <div class="bars">
+              <div class="bar"><span class="bar__name">Material</span><span class="bar__track"><span class="bar__fill" style="--w:68%"></span></span><span class="bar__val">€0.68</span></div>
+              <div class="bar"><span class="bar__name">Die casting</span><span class="bar__track"><span class="bar__fill" style="--w:46%"></span></span><span class="bar__val">€0.46</span></div>
+              <div class="bar"><span class="bar__name">Milling</span><span class="bar__track"><span class="bar__fill bar__fill--hot" style="--w:100%"></span></span><span class="bar__val">€1.00</span></div>
+              <div class="bar"><span class="bar__name">Drilling</span><span class="bar__track"><span class="bar__fill" style="--w:19%"></span></span><span class="bar__val">€0.19</span></div>
+              <div class="bar"><span class="bar__name">Surface</span><span class="bar__track"><span class="bar__fill" style="--w:7%"></span></span><span class="bar__val">€0.07</span></div>
+            </div>
+          </div>
+
+          <div class="chip chip--co2 float" style="--d:0.6s">
+            <svg viewBox="0 0 24 24" class="chip__ico" aria-hidden="true"><path d="M7 17c-2.8 0-5-2.2-5-5 0-2.4 1.7-4.4 4-4.9C6.5 4.7 8.6 3 11 3c2.9 0 5.3 2.2 5.5 5H17c2.2 0 4 1.8 4 4s-1.8 4-4 4H7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span><b>4.74 kg</b> CO₂e / part</span>
+          </div>
+
+          <div class="chip chip--savings float" style="--d:1.8s">
+            <span class="chip__dot"></span>
+            <span><b>6 improvements</b> found</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#stats" aria-label="Scroll to content"><span></span></a>
+  </section>
+
+  <!-- ======================= STATS ======================= -->
+  <section class="stats" id="stats">
+    <div class="container stats__inner">
+      <div class="stat"><p class="stat__num"><span data-count="11">0</span></p><p class="stat__cap">manufacturing process families</p></div>
+      <div class="stat"><p class="stat__num"><span data-count="3">0</span></p><p class="stat__cap">sourcing regions covered by experts</p></div>
+      <div class="stat"><p class="stat__num"><span data-count="100">0</span>%</p><p class="stat__cap">cost transparency — every operation itemised</p></div>
+      <div class="stat"><p class="stat__num">&lt;<span data-count="60">0</span>s</p><p class="stat__cap">calculation time per analysis</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= STANDARDS STRIP ======================= -->
+  <section class="standards" aria-label="Standards and compliance">
+    <div class="container standards__inner">
+      <p class="standards__label">Speaks the language of regulated&nbsp;manufacturing</p>
+      <ul class="standards__list">
+        <li>ISO&nbsp;9001</li>
+        <li>IATF&nbsp;16949</li>
+        <li>ISO&nbsp;14001</li>
+        <li>REACH</li>
+        <li>RoHS</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= VALUE ======================= -->
+  <section class="value" id="product">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">WHY PUR4MANCE</p>
+        <h2>Reliable target prices,<br>instead of gut feelings</h2>
+        <p class="section-sub">Your procurement team negotiates with evidence: a transparent, parametric cost model built from the actual 3D geometry of the part — not from last year's quote.</p>
+      </div>
+      <div class="value__grid">
+        <article class="vcard reveal">
+          <span class="tile-orbit" data-art="orbit-rings" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="100.5" cy="100.5" r="30.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="52.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="74.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="92.5" stroke="#162328" stroke-opacity="0.18" stroke-width="1.2"/><path d="M100.5 91.5v18M91.5 100.5h18" stroke="#162328" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/><path d="M100.5 26v8.5" stroke="#162328" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/><circle cx="153" cy="100.5" r="4.5" fill="#1BBA93"/><circle cx="63.5" cy="63.5" r="3.5" fill="#00B0F0"/><circle cx="118.5" cy="148" r="3" fill="#1BBA93"/></svg></span>
+          <div class="vcard__icon" aria-hidden="true" data-icon="shouldcost"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19A8.5 8.5 0 1 1 18 19"/><path d="M6 19l1.1-1.1M3.5 13h1.6M6 7l1.1 1.1M12 4.5v1.6M20.5 13h-1.6M18 19l-1.1-1.1"/><path d="M18 7l-1.8 1.8"/><path d="M13.1 11.9L15.7 9.3"/><circle cx="12" cy="13" r="1.5"/><path d="M12 9.1v1.4M12 15.5v1.4M8.1 13h1.4M14.5 13h1.4"/><circle cx="19.8" cy="5.2" r="0.9" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Should-cost, not best-guess</h3>
+          <p>Physics-based calculation from geometry, material and process — a defensible target price for every component you buy.</p>
+        </article>
+        <article class="vcard reveal">
+          <span class="tile-orbit" data-art="orbit-radar" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g stroke="#162328" stroke-opacity="0.2">
+    <circle cx="100.5" cy="100.5" r="30.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="55.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="80.5" stroke-width="1.2"/>
+    <line x1="100.5" y1="14.5" x2="100.5" y2="186.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <line x1="14.5" y1="100.5" x2="186.5" y2="100.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <polyline points="138.5,68.5 70.5,82.5 122.5,140.5 86.5,124.5" stroke="#5F6B70" stroke-opacity="0.25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="none">
+    <circle cx="138.5" cy="68.5" r="4" fill="#00B0F0"/>
+    <circle cx="86.5" cy="124.5" r="4" fill="#00B0F0"/>
+    <circle cx="70.5" cy="82.5" r="4" fill="#1BBA93"/>
+    <circle cx="122.5" cy="140.5" r="4" fill="#CBE317"/>
+  </g>
+</svg></span>
+          <div class="vcard__icon" aria-hidden="true" data-icon="drivers"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v16"/><path d="M4 6.5h13"/><path d="M4 13h8"/><path d="M4 19.5h4"/><circle cx="15" cy="6.5" r="4"/><path d="M18 9.5l2.5 2.5"/></svg></div>
+          <h3>See every cost driver</h3>
+          <p>Material, machine time, setup, tooling and batch-size effects — itemised per operation, so you know exactly what moves the price.</p>
+        </article>
+        <article class="vcard reveal">
+          <span class="tile-orbit" data-art="orbit-arc" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M30.5 150.5 A120 120 0 0 1 150.5 30.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M52.5 142.5 A96 96 0 0 1 142.5 52.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M74.5 134.5 A70 70 0 0 1 134.5 74.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M44.5 46.5 L49.5 51.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M158.5 156.5 L163.5 161.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><circle cx="116.5" cy="44.5" r="4" fill="#00B0F0"/><circle cx="104.5" cy="84.5" r="3.5" fill="#CBE317"/></svg></span>
+          <div class="vcard__icon" aria-hidden="true" data-icon="savings"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="10" r="6"/><path d="M10.9 7.4A3.2 3.2 0 1 0 10.9 12.6"/><path d="M5 8.6h4.3"/><path d="M5 11.4h4.3"/><path d="M15 4h2.5v4.5h3v7"/><path d="M18.5 13.5l2 2 2-2"/></svg></div>
+          <h3>Find savings instantly</h3>
+          <p>Benchmark countries and processes side by side. Pur4mance flags concrete improvement levers — per part, in euros.</p>
+        </article>
+        <article class="vcard reveal">
+          <span class="tile-orbit" data-art="orbit-rings" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="100.5" cy="100.5" r="30.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="52.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="74.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="92.5" stroke="#162328" stroke-opacity="0.18" stroke-width="1.2"/><path d="M100.5 91.5v18M91.5 100.5h18" stroke="#162328" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/><path d="M100.5 26v8.5" stroke="#162328" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/><circle cx="153" cy="100.5" r="4.5" fill="#1BBA93"/><circle cx="63.5" cy="63.5" r="3.5" fill="#00B0F0"/><circle cx="118.5" cy="148" r="3" fill="#1BBA93"/></svg></span>
+          <div class="vcard__icon" aria-hidden="true" data-icon="co2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h-.6A7 7 0 1 0 9 19h8a4.5 4.5 0 0 0 0-9Z"/><path d="M9 16A4 4 0 0 1 14 11A4 4 0 0 1 9 16Z"/><path d="M9 16l3.5-3.5"/></svg></div>
+          <h3>CO₂ footprint included</h3>
+          <p>Every calculation carries its emission figure with adjustable CO₂ factors — sustainability reporting without extra tooling.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW IT WORKS ======================= -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">HOW IT WORKS</p>
+        <h2>Three steps to a should-cost analysis</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__no">01</span>
+          <div class="step__art" aria-hidden="true" data-art="upload"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" fill="none"><g stroke="#9CA3A7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24V14h10"/><path d="M236 14h10v10"/><path d="M14 126v10h10"/><path d="M236 136h10v-10"/></g><g stroke="#91DBF9" stroke-width="1.6" stroke-linecap="round"><path d="M53 38h10M58 33v10"/><path d="M201 56h10M206 51v10"/></g><g stroke="#9CA3A7" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6" opacity=".55"><path d="M40 74h54"/><path d="M166 74h54"/><path d="M100 116v7"/><path d="M160 116v7"/><path d="M24 127h14"/><path d="M222 127h14"/></g><path d="M42 127h176" stroke="#00384D" stroke-width="1.6" stroke-linecap="round"/><g stroke="#162328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 4.5" opacity=".45"><path d="M130 59v38"/><path d="M100 112l30 -15l30 15"/></g><g stroke="#162328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M100 74L130 59l30 15l-30 15Z"/><path d="M100 74v38"/><path d="M160 74v38"/><path d="M130 89v38"/><path d="M100 112l30 15l30 -15"/></g><path d="M106 21v-8h48v8" stroke="#162328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#00B0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M130 51V20"/><path d="M123 27l7 -7l7 7"/></g><circle cx="100" cy="74" r="2.3" fill="#00B0F0"/><circle cx="160" cy="74" r="2.3" fill="#00B0F0"/><circle cx="130" cy="89" r="2.3" fill="#00B0F0"/><circle cx="100" cy="112" r="2.3" fill="#00B0F0"/><circle cx="160" cy="112" r="2.3" fill="#00B0F0"/><circle cx="130" cy="127" r="2.3" fill="#00B0F0"/><circle cx="130" cy="97" r="2" fill="#91DBF9"/><circle cx="130" cy="59" r="2.6" fill="#CBE317"/></svg></div>
+          <h3>Upload 3D data</h3>
+          <p>Drop an .STP / .STEP file. The geometry is analysed automatically — features, volumes, tolerances.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">02</span>
+          <div class="step__art" aria-hidden="true" data-art="describe"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#91DBF9" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 6"><path d="M6 13H254"/><path d="M6 137H254"/><path d="M60 5V145"/><path d="M200 5V145"/></g><path d="M148.5 126V146" stroke="#91DBF9" stroke-width="1" stroke-opacity="0.7" stroke-dasharray="3 4"/><g stroke="#9CA3A7" stroke-width="1"><path d="M60 7H200"/><path d="M60 4V10"/><path d="M200 4V10"/></g><g stroke="#9CA3A7" stroke-width="1.2"><path d="M22 30H30M26 26V34"/><path d="M232 58H240M236 54V62"/><path d="M34 128H42M38 124V132"/></g><rect x="60" y="13" width="140" height="124" rx="8" stroke="#00384D" stroke-width="2"/><path d="M74 27H96" stroke="#9CA3A7" stroke-width="2"/><rect x="74" y="32" width="112" height="15" rx="4" stroke="#00384D" stroke-width="2"/><path d="M80 39.5H118" stroke="#9CA3A7" stroke-width="2" stroke-opacity="0.5"/><path d="M74 57H92" stroke="#9CA3A7" stroke-width="2"/><rect x="74" y="62" width="112" height="15" rx="4" stroke="#00384D" stroke-width="2"/><path d="M80 69.5H100" stroke="#9CA3A7" stroke-width="2" stroke-opacity="0.5"/><path d="M106 66V73" stroke="#00B0F0" stroke-width="1.6"/><rect x="74" y="86" width="34" height="14" rx="7" fill="#91DBF9" fill-opacity="0.25" stroke="#00B0F0" stroke-width="2"/><path d="M83 93H99" stroke="#00A1DC" stroke-width="2"/><rect x="114" y="86" width="30" height="14" rx="7" stroke="#9CA3A7" stroke-width="2"/><path d="M123 93H135" stroke="#9CA3A7" stroke-width="2" stroke-opacity="0.6"/><rect x="150" y="86" width="36" height="14" rx="7" stroke="#9CA3A7" stroke-width="2"/><path d="M159 93H177" stroke="#9CA3A7" stroke-width="2" stroke-opacity="0.6"/><path d="M74 109H90" stroke="#9CA3A7" stroke-width="2"/><path d="M148.5 119H186" stroke="#E5E5E5" stroke-width="3"/><path d="M74 119H148.5" stroke="#00B0F0" stroke-width="3"/><circle cx="148.5" cy="119" r="5.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="2"/><circle cx="148.5" cy="119" r="2" fill="#1BBA93"/></svg></div>
+          <h3>Describe the part</h3>
+          <p>Material, batch size, target region. Predefined forms cover the typical cases in minutes.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">03</span>
+          <div class="step__art" aria-hidden="true" data-art="negotiate"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#9CA3A7" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6"><line x1="22" y1="84" x2="134" y2="84"/><line x1="78" y1="84" x2="117.5" y2="41.5"/><line x1="130" y1="76" x2="162" y2="76"/></g><circle cx="200" cy="76" r="33" stroke="#91DBF9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.7"/><g stroke="#9CA3A7" stroke-width="1.6" opacity="0.9"><line x1="20" y1="34" x2="28" y2="34"/><line x1="24" y1="30" x2="24" y2="38"/><line x1="144" y1="40" x2="152" y2="40"/><line x1="148" y1="36" x2="148" y2="44"/><line x1="240" y1="124" x2="248" y2="124"/><line x1="244" y1="120" x2="244" y2="128"/></g><path d="M34 84 A44 44 0 0 1 122 84" stroke="#00384D" stroke-width="2"/><g stroke="#9CA3A7" stroke-width="1.6"><line x1="34" y1="84" x2="40" y2="84"/><line x1="40" y1="62" x2="45" y2="65"/><line x1="56" y1="46" x2="59" y2="51"/><line x1="78" y1="40" x2="78" y2="46"/><line x1="100" y1="46" x2="97" y2="51"/><line x1="116" y1="62" x2="111" y2="65"/><line x1="122" y1="84" x2="116" y2="84"/></g><path d="M29 84 A49 49 0 0 1 111.5 48" stroke="#00B0F0" stroke-width="3"/><line x1="78" y1="84" x2="100.5" y2="60" stroke="#162328" stroke-width="2"/><circle cx="78" cy="84" r="4" fill="#FFFFFF" stroke="#162328" stroke-width="2"/><circle cx="78" cy="84" r="1.2" fill="#162328"/><line x1="67" y1="96" x2="89" y2="96" stroke="#162328" stroke-width="4"/><g stroke="#E5E5E5" stroke-width="2"><line x1="40" y1="112" x2="116" y2="112"/><line x1="40" y1="123" x2="116" y2="123"/><line x1="40" y1="134" x2="116" y2="134"/></g><line x1="40" y1="112" x2="104" y2="112" stroke="#00B0F0" stroke-width="5"/><line x1="40" y1="123" x2="84" y2="123" stroke="#162328" stroke-width="5"/><line x1="40" y1="134" x2="68" y2="134" stroke="#1BBA93" stroke-width="5"/><path d="M226 76 A7.5 7.5 0 0 0 222.5 63 A7.5 7.5 0 0 0 213 53.5 A7.5 7.5 0 0 0 200 50 A7.5 7.5 0 0 0 187 53.5 A7.5 7.5 0 0 0 177.5 63 A7.5 7.5 0 0 0 174 76 A7.5 7.5 0 0 0 177.5 89 A7.5 7.5 0 0 0 187 98.5 A7.5 7.5 0 0 0 200 102 A7.5 7.5 0 0 0 213 98.5 A7.5 7.5 0 0 0 222.5 89 A7.5 7.5 0 0 0 226 76 Z" stroke="#00B0F0" stroke-width="2"/><circle cx="200" cy="76" r="17.5" stroke="#00384D" stroke-width="1.6"/><path d="M191.5 76.5 L197 82.5 L209 67" stroke="#162328" stroke-width="3"/></svg></div>
+          <h3>Negotiate with confidence</h3>
+          <p>Receive the target price with a full cost breakdown — ready for supplier negotiations or sourcing decisions.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= SHOWCASE ======================= -->
+  <section class="showcase">
+    <div class="container">
+      <div class="section-head section-head--light">
+        <p class="section-kicker">THE PLATFORM</p>
+        <h2>Every euro, accounted for</h2>
+        <p class="section-sub">The full calculation is open: compare countries, drill into operations, test batch sizes — and hand your buyers an argument no supplier can wave away.</p>
+      </div>
+
+      <div class="shot reveal" role="img" aria-label="Pur4mance dashboard: a €4.29 target price per part, a per-operation cost breakdown, and a country benchmark across DE, SK, PL and IN.">
+        <div class="shot__chrome" aria-hidden="true"><span></span><span></span><span></span><i>app.pur4mance.de</i></div>
+        <div class="shot__body" aria-hidden="true">
+          <aside class="shot__side">
+            <p class="shot__logo">PUR<em>4</em>MANCE</p>
+            <ul>
+              <li class="active">Dashboard</li>
+              <li>Input process data</li>
+              <li>Find supplier</li>
+              <li>Saved data, offers</li>
+              <li>Suppliers</li>
+              <li>Get a quote</li>
+            </ul>
+          </aside>
+          <div class="shot__main">
+            <div class="shot__row">
+              <div class="shot__panel shot__panel--gauge">
+                <p class="card__label">TARGET PRICE</p>
+                <p class="shot__big">€4.29 <span>per part</span></p>
+                <p class="shot__sm">€1/kg material base price · 50,000 parts p.a.</p>
+                <div class="shot__divider"></div>
+                <p class="shot__sm"><b class="mint">4.74 kg CO₂e</b> · offset €0.41</p>
+              </div>
+              <div class="shot__panel">
+                <p class="card__label">COST PER OPERATION</p>
+                <div class="bars bars--tight">
+                  <div class="bar"><span class="bar__name">Material</span><span class="bar__track"><span class="bar__fill" style="--w:68%"></span></span><span class="bar__val">0.68</span></div>
+                  <div class="bar"><span class="bar__name">Die casting</span><span class="bar__track"><span class="bar__fill" style="--w:46%"></span></span><span class="bar__val">0.46</span></div>
+                  <div class="bar"><span class="bar__name">Drilling</span><span class="bar__track"><span class="bar__fill" style="--w:19%"></span></span><span class="bar__val">0.19</span></div>
+                  <div class="bar"><span class="bar__name">Melting</span><span class="bar__track"><span class="bar__fill" style="--w:18%"></span></span><span class="bar__val">0.18</span></div>
+                  <div class="bar"><span class="bar__name">Milling</span><span class="bar__track"><span class="bar__fill bar__fill--hot" style="--w:100%"></span></span><span class="bar__val">1.00</span></div>
+                  <div class="bar"><span class="bar__name">Leakage test</span><span class="bar__track"><span class="bar__fill" style="--w:18%"></span></span><span class="bar__val">0.18</span></div>
+                </div>
+              </div>
+              <div class="shot__panel shot__panel--bench">
+                <p class="card__label">COUNTRY BENCHMARK</p>
+                <div class="bench">
+                  <div class="bench__col"><span style="--h:88%" class="ink"></span><i>DE</i></div>
+                  <div class="bench__col"><span style="--h:64%" class="azure"></span><i>SK</i></div>
+                  <div class="bench__col"><span style="--h:58%" class="azure"></span><i>PL</i></div>
+                  <div class="bench__col"><span style="--h:42%" class="mint"></span><i>IN</i></div>
+                </div>
+                <p class="shot__sm">9 suppliers fitting this job</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shot__callouts">
+          <span class="callout" style="--x:18%">Transparent per-operation costs</span>
+          <span class="callout" style="--x:50%">Batch-size &amp; tooling effects</span>
+          <span class="callout" style="--x:82%">Region benchmarking built in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COVERAGE ======================= -->
+  <section class="coverage" id="coverage">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">COVERAGE</p>
+        <h2>From turning to surface treatment</h2>
+        <p class="section-sub">State-of-the-art cost models for the processes that dominate direct-material spend — maintained by experts for Europe, North America and Asia.</p>
+      </div>
+      <ul class="procs">
+        <li data-icon="cnc-turning"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5H11.5V11.5H18L19 12.5V15.5L18 16.5H11.5V18.5H4.5Z"/><path d="M14 4.5H17V8.5L15.5 11.5L14 8.5Z"/><path d="M2.5 14H21" stroke-width="1.2" stroke-dasharray="3 2.2"/></svg>CNC turning</li>
+        <li data-icon="cnc-milling"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5v3H9.5v7h5v-7H13v-3"/><path d="M10.5 8.5l3-2M10.5 11.5l3-2"/><path d="M3.5 14.5H9V18h6v-3.5h5.5V21h-17z"/></svg>CNC milling</li>
+        <li data-icon="punching"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8v3h-2.5v6.5h-3V5.5H8z"/><path d="M10 13.5H2.5v3H10z"/><path d="M14 13.5h7.5v3H14z"/><rect x="10.25" y="19" width="3.5" height="2.5" rx="1.25" transform="rotate(-15 12 20.25)"/></svg>Punching</li>
+        <li data-icon="bending"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5V14.5A5 5 0 0 0 9.5 19.5H20.5V16.5H9.5A2 2 0 0 1 7.5 14.5V4.5Z"/><path d="M14.5 14.5A5 5 0 0 0 9.5 9.5"/></svg>Bending</li>
+        <li data-icon="deep-drawing"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5V11.5Q10.5 12.5 11.5 12.5H12.5Q13.5 12.5 13.5 11.5V2.5"/><path d="M3 10H8V14.5Q8 16.5 10 16.5H14Q16 16.5 16 14.5V10H21"/><path d="M3 12.5H5.5V18.5Q5.5 20.5 7.5 20.5H16.5Q18.5 20.5 18.5 18.5V12.5H21"/><path d="M5 4 6.5 6 8 4"/><path d="M16 4 17.5 6 19 4"/></svg>Deep drawing</li>
+        <li data-icon="die-casting"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 9.5H3.5V21.5H10.5V17A2.5 2.5 0 0 1 10.5 12Z"/><path d="M13.5 9.5H20.5V21.5H13.5V17A2.5 2.5 0 0 0 13.5 12Z"/><path d="M8 2.5L10.5 6V9.5"/><path d="M16 2.5L13.5 6V9.5"/><circle cx="12" cy="4.2" r="1" fill="currentColor" stroke="none"/></svg>Die casting</li>
+        <li data-icon="sand-casting"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="5" rx="1"/><rect x="3.5" y="14.5" width="17" height="6.5" rx="1"/><path d="M9.5 2.5 12 6.5 14.5 2.5M12 6.5v5"/><path d="M8.5 14.5a3.5 3.5 0 0 0 7 0"/><path d="M5.5 11.5v3M18.5 11.5v3"/><g fill="currentColor" stroke="none"><circle cx="6.4" cy="8.6" r="0.55"/><circle cx="8.9" cy="10.3" r="0.55"/><circle cx="15.1" cy="10.2" r="0.55"/><circle cx="17.6" cy="8.7" r="0.55"/><circle cx="6.1" cy="16.4" r="0.55"/><circle cx="7.6" cy="19" r="0.55"/><circle cx="10.3" cy="19.4" r="0.55"/><circle cx="16.4" cy="19.1" r="0.55"/><circle cx="17.9" cy="16.5" r="0.55"/></g></svg>Sand casting</li>
+        <li data-icon="forging"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h5"/><path d="M12 2.5V5"/><rect x="8.5" y="5" width="7" height="3.5" rx="0.75"/><path d="M6.8 10.8 5.3 9.3"/><path d="M17.2 10.8l1.5-1.5"/><rect x="9.5" y="11.5" width="5" height="3" rx="0.5"/><path d="M3.5 14.5H20.5V16.5H16.5L15.5 19H19V21H8V19H11.5L10.5 16.5H8L3.5 14.5Z"/></svg>Forging</li>
+        <li data-icon="sawing"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11.5" r="5"/><circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/><path d="M7 11.5H2.5V19H21.5V11.5H17"/><path d="M12 16.5V19"/><path d="M7.67 9 6.37 8.25M9.5 7.17 8.75 5.87M12 6.5V5M14.5 7.17 15.25 5.87M16.33 9 17.63 8.25"/></svg>Sawing</li>
+        <li data-icon="laser-cutting"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5v2.25l-1.25 2h-2.5L9.5 5.25Z"/><path d="M9.5 5.25h5"/><path d="M10.75 7.25 12 18.2"/><path d="M13.25 7.25 12 18.2"/><path d="M10 18H2.5v2.5H10Z"/><path d="M14 18h7.5v2.5H14Z"/><path d="M9.7 14.9 8.6 13.5"/><path d="M14.3 14.9 15.4 13.5"/><path d="M8.4 15.8 6.7 15"/></svg>Laser cutting</li>
+        <li data-icon="surface"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5C6.9 4.5 5.5 5.6 5.5 6.8a1.5 1.5 0 0 0 3 0C8.5 5.6 7.1 4.5 7 3.5Z"/><path d="M12 6C11.9 7 10.5 8.1 10.5 9.3a1.5 1.5 0 0 0 3 0C13.5 8.1 12.1 7 12 6Z"/><path d="M17 3.5C16.9 4.5 15.5 5.6 15.5 6.8a1.5 1.5 0 0 0 3 0C18.5 5.6 17.1 4.5 17 3.5Z"/><path d="M5 14.5h14"/><rect x="3.5" y="17.5" width="17" height="3" rx="0.75"/></svg>Surface treatments</li>
+      </ul>
+      <div class="regions">
+        <article class="region reveal">
+          <h3>Europe</h3>
+          <p>Wage, energy and machine-rate data for Western and Eastern European manufacturing hubs.</p>
+        </article>
+        <article class="region reveal">
+          <h3>North America</h3>
+          <p>Cost structures for US and Mexican supply bases — nearshoring scenarios included.</p>
+        </article>
+        <article class="region reveal">
+          <h3>Asia</h3>
+          <p>Realistic factory-gate pricing for China, India and South-East Asia, kept current by local experts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INDUSTRIES ======================= -->
+  <section class="industries" id="industries">
+    <div class="container">
+      <div class="section-head section-head--light">
+        <p class="section-kicker">INDUSTRIES</p>
+        <h2>Built for buyers of mechanical parts</h2>
+        <p class="section-sub">Wherever cost is decided on the geometry of a component, Pur4mance gives procurement an objective number — across the sectors where every cent and gram is counted.</p>
+      </div>
+      <ul class="ind-grid">
+        <li class="ind reveal" data-ind="ind-automotive"><span class="tile-orbit" data-art="orbit-rings" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="100.5" cy="100.5" r="30.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="52.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="74.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="92.5" stroke="#162328" stroke-opacity="0.18" stroke-width="1.2"/><path d="M100.5 91.5v18M91.5 100.5h18" stroke="#162328" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/><path d="M100.5 26v8.5" stroke="#162328" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/><circle cx="153" cy="100.5" r="4.5" fill="#1BBA93"/><circle cx="63.5" cy="63.5" r="3.5" fill="#00B0F0"/><circle cx="118.5" cy="148" r="3" fill="#1BBA93"/></svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 14.5h2M19.5 14.5h2M7.5 14.5h2.5M14 14.5h2"/><path d="M2.5 14.5c0-1 .4-1.7 1.3-2l3.2-.8 2.4-2.7c.5-.5 1.1-.8 1.9-.8h3.3c.7 0 1.3.3 1.8.9l1.8 2.4 2.2.6c.7.2 1.1.8 1.1 1.6v1.3"/><circle cx="7.5" cy="14.5" r="2.3"/><circle cx="16" cy="14.5" r="2.3"/><path d="M9 8.5l.6 2.7h5.3"/><path d="M6 19.5h12"/></svg></span><h3>Automotive</h3><p>Tier-1 &amp; Tier-2 parts, high volumes, brutal cost pressure.</p></li>
+        <li class="ind reveal" data-ind="ind-aerospace"><span class="tile-orbit" data-art="orbit-radar" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g stroke="#162328" stroke-opacity="0.2">
+    <circle cx="100.5" cy="100.5" r="30.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="55.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="80.5" stroke-width="1.2"/>
+    <line x1="100.5" y1="14.5" x2="100.5" y2="186.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <line x1="14.5" y1="100.5" x2="186.5" y2="100.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <polyline points="138.5,68.5 70.5,82.5 122.5,140.5 86.5,124.5" stroke="#5F6B70" stroke-opacity="0.25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="none">
+    <circle cx="138.5" cy="68.5" r="4" fill="#00B0F0"/>
+    <circle cx="86.5" cy="124.5" r="4" fill="#00B0F0"/>
+    <circle cx="70.5" cy="82.5" r="4" fill="#1BBA93"/>
+    <circle cx="122.5" cy="140.5" r="4" fill="#CBE317"/>
+  </g>
+</svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 9.5 V4"/><path d="M14.5 10.5 18.4 6.6"/><path d="M15.5 12 H21"/><path d="M14.5 13.5 18.4 17.4"/><path d="M12 14.5 V20"/><path d="M9.5 13.5 5.6 17.4"/><path d="M8.5 12 H3"/><path d="M9.5 10.5 5.6 6.6"/><circle cx="12" cy="12" r="0.5" fill="currentColor" stroke="none"/></svg></span><h3>Aerospace</h3><p>Low volumes, exotic alloys, full traceability of every euro.</p></li>
+        <li class="ind reveal" data-ind="ind-machinery"><span class="tile-orbit" data-art="orbit-arc" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M30.5 150.5 A120 120 0 0 1 150.5 30.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M52.5 142.5 A96 96 0 0 1 142.5 52.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M74.5 134.5 A70 70 0 0 1 134.5 74.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M44.5 46.5 L49.5 51.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M158.5 156.5 L163.5 161.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><circle cx="116.5" cy="44.5" r="4" fill="#00B0F0"/><circle cx="104.5" cy="84.5" r="3.5" fill="#CBE317"/></svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="4.5"/><circle cx="9" cy="9" r="1.5"/><path d="M9 2.5v1.5M9 14v1.5M2.5 9h1.5M14 9h1.5M4.4 4.4l1.05 1.05M12.55 12.55l1.05 1.05M13.6 4.4l-1.05 1.05M5.45 12.55l-1.05 1.05"/><circle cx="16.5" cy="16.5" r="3"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor" stroke="none"/><path d="M16.5 12.5v1M16.5 20v1M12.5 16.5h1M20 16.5h1M13.85 13.85l.7.7M18.45 18.45l.7.7M19.15 13.85l-.7.7M14.55 18.45l-.7.7"/></svg></span><h3>Machinery</h3><p>Make-or-buy decisions across thousands of bought-in components.</p></li>
+        <li class="ind reveal" data-ind="ind-electronics"><span class="tile-orbit" data-art="orbit-rings" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="100.5" cy="100.5" r="30.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="52.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="74.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="92.5" stroke="#162328" stroke-opacity="0.18" stroke-width="1.2"/><path d="M100.5 91.5v18M91.5 100.5h18" stroke="#162328" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/><path d="M100.5 26v8.5" stroke="#162328" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/><circle cx="153" cy="100.5" r="4.5" fill="#1BBA93"/><circle cx="63.5" cy="63.5" r="3.5" fill="#00B0F0"/><circle cx="118.5" cy="148" r="3" fill="#1BBA93"/></svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/><line x1="9.5" y1="3.5" x2="9.5" y2="6.5"/><line x1="12" y1="3.5" x2="12" y2="6.5"/><line x1="14.5" y1="3.5" x2="14.5" y2="6.5"/><line x1="9.5" y1="17.5" x2="9.5" y2="20.5"/><line x1="12" y1="17.5" x2="12" y2="20.5"/><line x1="14.5" y1="17.5" x2="14.5" y2="20.5"/><line x1="3.5" y1="9.5" x2="6.5" y2="9.5"/><line x1="3.5" y1="12" x2="6.5" y2="12"/><line x1="3.5" y1="14.5" x2="6.5" y2="14.5"/><line x1="17.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="17.5" y1="12" x2="20.5" y2="12"/><line x1="17.5" y1="14.5" x2="20.5" y2="14.5"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/></svg></span><h3>Electronics</h3><p>Enclosures, heat sinks and housings benchmarked in seconds.</p></li>
+        <li class="ind reveal" data-ind="ind-medical"><span class="tile-orbit" data-art="orbit-radar" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g stroke="#162328" stroke-opacity="0.2">
+    <circle cx="100.5" cy="100.5" r="30.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="55.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="80.5" stroke-width="1.2"/>
+    <line x1="100.5" y1="14.5" x2="100.5" y2="186.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <line x1="14.5" y1="100.5" x2="186.5" y2="100.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <polyline points="138.5,68.5 70.5,82.5 122.5,140.5 86.5,124.5" stroke="#5F6B70" stroke-opacity="0.25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="none">
+    <circle cx="138.5" cy="68.5" r="4" fill="#00B0F0"/>
+    <circle cx="86.5" cy="124.5" r="4" fill="#00B0F0"/>
+    <circle cx="70.5" cy="82.5" r="4" fill="#1BBA93"/>
+    <circle cx="122.5" cy="140.5" r="4" fill="#CBE317"/>
+  </g>
+</svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="2.5" rx="0.6"/><path d="M5 14V9h3"/><rect x="14.5" y="12.5" width="3.5" height="5.5" rx="0.6"/><path d="M16.25 12.5V9h-2.5"/><path d="M16.25 18v1.6"/><path d="M9 9 10 7.27 12 7.27 13 9 12 10.73 10 10.73Z"/><circle cx="11" cy="9" r="0.95" fill="currentColor" stroke="none"/><path d="M6.5 14.4v1.7M8.2 14.4v1.7M9.9 14.4v1.7"/></svg></span><h3>Medical devices</h3><p>Precision parts where quality and cost both have to add up.</p></li>
+        <li class="ind reveal" data-ind="ind-energy"><span class="tile-orbit" data-art="orbit-arc" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M30.5 150.5 A120 120 0 0 1 150.5 30.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M52.5 142.5 A96 96 0 0 1 142.5 52.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M74.5 134.5 A70 70 0 0 1 134.5 74.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M44.5 46.5 L49.5 51.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><path d="M158.5 156.5 L163.5 161.5" stroke="#162328" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/><circle cx="116.5" cy="44.5" r="4" fill="#00B0F0"/><circle cx="104.5" cy="84.5" r="3.5" fill="#CBE317"/></svg></span><span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="15.5" height="11" rx="2"/><path d="M18.5 10h1.5a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1.5"/><path d="M11.5 9l-2.5 4h3l-2 4"/><path d="M6 9.5v4.5"/><circle cx="6" cy="6.5" r=".4" fill="currentColor" stroke="none"/></svg></span><h3>Energy &amp; e-mobility</h3><p>Battery, drivetrain and structural parts at scaling volumes.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= SUSTAINABILITY ======================= -->
+  <section class="sustain" id="sustainability">
+    <div class="container sustain__inner">
+      <div class="sustain__copy">
+        <p class="section-kicker">SUSTAINABILITY</p>
+        <h2>Cost and CO₂ —<br>one calculation</h2>
+        <p>Every should-cost result carries the emission footprint of the part: material, energy mix and process emissions, with CO₂ factors you can adjust to your reporting standard.</p>
+        <ul class="ticks">
+          <li>CO₂e per part, per operation</li>
+          <li>Adjustable emission factors</li>
+          <li>Carbon offset cost estimate in €</li>
+        </ul>
+      </div>
+      <div class="sustain__art reveal" aria-hidden="true" data-art="co2-gauge"><svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g transform="translate(0,6)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- construction lines -->
+    <path d="M62 150H358" stroke="#91DBF9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.55"/>
+    <path d="M210 20V150" stroke="#91DBF9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.55"/>
+    <path d="M75 150A135 135 0 0 1 345 150" stroke="#9CA3A7" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6"/>
+    <!-- crosshair plus marks -->
+    <path d="M47 88H57M52 83V93M363 88H373M368 83V93M47 252H57M52 247V257M363 252H373M368 247V257" stroke="#9CA3A7" stroke-width="1.4" opacity="0.8"/>
+    <!-- radial ticks -->
+    <path d="M86 150L79 150M95.5 102.5L89 100M122.5 62.5L117.5 57.5M162.5 35.5L160 29M210 26V19M257.5 35.5L260 29M297.5 62.5L302.5 57.5M324.5 102.5L331 100M334 150H341" stroke="#9CA3A7" stroke-width="1.6"/>
+    <!-- gauge track and value arc -->
+    <path d="M95 150A115 115 0 0 1 325 150" stroke="#E5E5E5" stroke-width="7"/>
+    <path d="M95 150A115 115 0 0 1 284 62" stroke="#1BBA93" stroke-width="7"/>
+    <!-- azure value marker -->
+    <path d="M288 57.5L293.5 50.5" stroke="#00B0F0" stroke-width="1.6"/>
+    <circle cx="297" cy="46.5" r="4" fill="#00B0F0"/>
+    <!-- needle and hub -->
+    <path d="M199.5 162.5L271.5 76.5" stroke="#162328" stroke-width="2"/>
+    <circle cx="210" cy="150" r="6.5" fill="#FFFFFF" stroke="#162328" stroke-width="2"/>
+    <circle cx="210" cy="150" r="2" fill="#162328"/>
+    <!-- leaf -->
+    <path d="M150 170C182 192 184 234 150 264C116 234 118 192 150 170Z" stroke="#162328" stroke-width="2"/>
+    <path d="M150 178C151 205 151 230 150 256M150 264V278M150 204C159 199 166 193 170 187M150 204C141 199 134 193 130 187M150 230C158 226 164 221 168 215M150 230C142 226 136 221 132 215" stroke="#162328" stroke-width="1.6"/>
+    <!-- mini bar chart -->
+    <path d="M224 192V270" stroke="#9CA3A7" stroke-width="1.6"/>
+    <rect x="227" y="198" width="91" height="14" rx="2.5" fill="#1BBA93"/>
+    <rect x="227" y="224" width="61" height="14" rx="2.5" fill="#1BBA93" fill-opacity="0.55"/>
+    <rect x="227" y="250" width="37" height="14" rx="2.5" fill="#1BBA93" fill-opacity="0.3"/>
+  </g>
+</svg></div>
+    </div>
+  </section>
+
+  <!-- ======================= INTEGRATION ======================= -->
+  <section class="integration" id="integration">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">INTEGRATION</p>
+        <h2>The missing piece of your purchasing stack</h2>
+        <p class="section-sub">Choose your integration depth — from stand-alone analyses, to live material price feeds, up to direct API integration with your ERP and your suppliers.</p>
+      </div>
+      <div class="integration__art reveal" aria-hidden="true" data-art="integration"><svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- construction lines -->
+  <line x1="30" y1="150" x2="378" y2="150" stroke="#9CA3A7" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6"/>
+  <line x1="775" y1="150" x2="830" y2="150" stroke="#9CA3A7" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.6"/>
+  <line x1="430" y1="26" x2="430" y2="274" stroke="#91DBF9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.55"/>
+  <circle cx="430" cy="150" r="58" stroke="#91DBF9" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.8"/>
+  <!-- frame corner ticks -->
+  <path d="M30 42V30H42" stroke="#9CA3A7" stroke-width="1.2" opacity="0.7"/>
+  <path d="M818 270H830V258" stroke="#9CA3A7" stroke-width="1.2" opacity="0.7"/>
+  <!-- blueprint plus marks -->
+  <path d="M257.5 44h9M262 39.5v9" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <path d="M593.5 54h9M598 49.5v9" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <path d="M561.5 246h9M566 241.5v9" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <path d="M795.5 84h9M800 79.5v9" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <path d="M53.5 104h9M58 99.5v9" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <path d="M243 150h14M250 143v14" stroke="#9CA3A7" stroke-width="1.4" opacity="0.85"/>
+  <!-- satellite nodes -->
+  <rect x="95" y="42" width="110" height="76" rx="10" stroke="#162328" stroke-width="2"/>
+  <rect x="95" y="182" width="110" height="76" rx="10" stroke="#162328" stroke-width="2"/>
+  <rect x="655" y="112" width="110" height="76" rx="10" stroke="#162328" stroke-width="2"/>
+  <!-- icon: ERP database cylinder -->
+  <ellipse cx="150" cy="66" rx="17" ry="5.5" stroke="#00A1DC" stroke-width="2"/>
+  <path d="M133 66V94A17 5.5 0 0 0 167 94V66" stroke="#00A1DC" stroke-width="2"/>
+  <path d="M133 80A17 5.5 0 0 0 167 80" stroke="#00A1DC" stroke-width="2"/>
+  <!-- icon: supplier API brackets -->
+  <path d="M137 206L124 220L137 234" stroke="#00A1DC" stroke-width="2"/>
+  <path d="M163 206L176 220L163 234" stroke="#00A1DC" stroke-width="2"/>
+  <path d="M156.5 204L143.5 236" stroke="#00A1DC" stroke-width="2"/>
+  <!-- icon: price feed chart -->
+  <path d="M684 128V172H740" stroke="#9CA3A7" stroke-width="1.5"/>
+  <path d="M690 162L706 142L718 152L736 131" stroke="#00A1DC" stroke-width="2"/>
+  <circle cx="736" cy="131" r="2.5" fill="#00A1DC"/>
+  <!-- central hub -->
+  <path d="M430 102L471.5 126V174L430 198L388.5 174V126Z" stroke="#162328" stroke-width="2"/>
+  <circle cx="430" cy="150" r="30" stroke="#00B0F0" stroke-width="2"/>
+  <path d="M430 115v10M430 175v10M395 150h10M455 150h10" stroke="#00B0F0" stroke-width="1.5"/>
+  <circle cx="430" cy="150" r="5" fill="#CBE317"/>
+  <!-- connectors -->
+  <path d="M211 80C280 80 322 136 370 136" stroke="#00B0F0" stroke-width="2" stroke-dasharray="1 7"/>
+  <path d="M211 220C280 220 322 164 370 164" stroke="#00B0F0" stroke-width="2" stroke-dasharray="1 7"/>
+  <path d="M489 150H648" stroke="#00B0F0" stroke-width="2" stroke-dasharray="1 7"/>
+  <!-- arrowheads -->
+  <path d="M372.5 131.5L381 136L372.5 140.5Z" fill="#00B0F0"/>
+  <path d="M372.5 159.5L381 164L372.5 168.5Z" fill="#00B0F0"/>
+  <path d="M487.5 145.5L479 150L487.5 154.5Z" fill="#00B0F0"/>
+  <!-- ports -->
+  <circle cx="205" cy="80" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+  <circle cx="205" cy="220" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+  <circle cx="655" cy="150" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+  <circle cx="388.5" cy="136" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+  <circle cx="388.5" cy="164" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+  <circle cx="471.5" cy="150" r="3.5" fill="#FFFFFF" stroke="#00B0F0" stroke-width="1.6"/>
+</svg></div>
+      <div class="levels">
+        <article class="level reveal"><span>Level 1</span><h3>Stand-alone</h3><p>Web platform, no IT project. Upload, calculate, export.</p></article>
+        <article class="level reveal"><span>Level 2</span><h3>Data feeds</h3><p>Live material indices and your negotiated rates flow into every calculation.</p></article>
+        <article class="level reveal"><span>Level 3</span><h3>Full API</h3><p>ERP / SAP connection and supplier APIs — should-cost inside your source-to-contract flow.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="faq" id="faq">
+    <div class="container faq__inner">
+      <div class="faq__head">
+        <p class="section-kicker">FAQ</p>
+        <h2>Questions, answered</h2>
+        <p class="section-sub">Everything else — straight from the team: <a href="mailto:info@pur4mance.de">info@pur4mance.de</a></p>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>What is a should-cost analysis?</summary>
+          <p>A bottom-up calculation of what a component <em>should</em> cost, based on its geometry, material, manufacturing process and batch size — independent of any supplier quote. It gives procurement an objective target price for negotiations.</p>
+        </details>
+        <details>
+          <summary>Who is Pur4mance for?</summary>
+          <p>Buyers, cost engineers and sourcing managers who purchase mechanical components — and need defensible target prices without building a cost-engineering department first.</p>
+        </details>
+        <details>
+          <summary>How is the target price calculated?</summary>
+          <p>The software analyses the 3D geometry, derives the necessary operations and calculates each one parametrically: material input, machine time, setup, tooling and batch-size effects — summed into a transparent per-part price.</p>
+        </details>
+        <details>
+          <summary>Which manufacturing processes are covered?</summary>
+          <p>CNC turning and milling, punching, bending, deep drawing, die casting, sand casting, forging, sawing, laser cutting and common surface treatments — with new models added continuously.</p>
+        </details>
+        <details>
+          <summary>What makes Pur4mance different?</summary>
+          <p>Speed and transparency. You get a full operation-level breakdown in seconds, not a black-box number after days — at a price point built for mid-sized procurement teams, not only automotive OEMs.</p>
+        </details>
+        <details>
+          <summary>Can it integrate with our ERP / SAP?</summary>
+          <p>Yes. Integration depth is up to you: stand-alone usage, automated material price feeds, or full API integration with ERP systems and supplier interfaces.</p>
+        </details>
+        <details>
+          <summary>How does the CO₂ calculation work?</summary>
+          <p>Emission factors for material and energy are applied per operation, giving a CO₂e figure per part. Factors are adjustable so results match your corporate reporting standard.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Pricing scales with usage — from single analyses to enterprise licences with API access. See the <a href="https://pur4mance.de/en/pricing/">pricing page</a> or book a demo for a tailored quote.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CTA ======================= -->
+  <section class="cta" id="cta">
+    <div class="container cta__inner">
+      <span class="tile-orbit" data-art="orbit-rings" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="100.5" cy="100.5" r="30.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="52.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="74.5" stroke="#162328" stroke-opacity="0.25" stroke-width="1.2"/><circle cx="100.5" cy="100.5" r="92.5" stroke="#162328" stroke-opacity="0.18" stroke-width="1.2"/><path d="M100.5 91.5v18M91.5 100.5h18" stroke="#162328" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/><path d="M100.5 26v8.5" stroke="#162328" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/><circle cx="153" cy="100.5" r="4.5" fill="#1BBA93"/><circle cx="63.5" cy="63.5" r="3.5" fill="#00B0F0"/><circle cx="118.5" cy="148" r="3" fill="#1BBA93"/></svg></span>
+      <span class="tile-orbit tile-orbit--2" data-art="orbit-radar" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g stroke="#162328" stroke-opacity="0.2">
+    <circle cx="100.5" cy="100.5" r="30.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="55.5" stroke-width="1.2"/>
+    <circle cx="100.5" cy="100.5" r="80.5" stroke-width="1.2"/>
+    <line x1="100.5" y1="14.5" x2="100.5" y2="186.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <line x1="14.5" y1="100.5" x2="186.5" y2="100.5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  </g>
+  <polyline points="138.5,68.5 70.5,82.5 122.5,140.5 86.5,124.5" stroke="#5F6B70" stroke-opacity="0.25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="none">
+    <circle cx="138.5" cy="68.5" r="4" fill="#00B0F0"/>
+    <circle cx="86.5" cy="124.5" r="4" fill="#00B0F0"/>
+    <circle cx="70.5" cy="82.5" r="4" fill="#1BBA93"/>
+    <circle cx="122.5" cy="140.5" r="4" fill="#CBE317"/>
+  </g>
+</svg></span>
+      <h2>Stop guessing.<br><span class="accent">Start knowing.</span></h2>
+      <p>See your own part calculated live — 30 minutes, your 3D file, our platform.</p>
+      <div class="cta__actions">
+        <a class="btn btn--lime btn--lg" href="https://pur4mance.de/en/contact/">Book a 30-min demo</a>
+        <a class="btn btn--ghost-light btn--lg" href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" aria-label="Pur4mance — green sourcing decision platform">
+          <img class="footer__logo-img" src="assets/logo-full-white.png" alt="Pur4mance" width="463" height="62">
+        </a>
+        <p class="footer__tag">Green sourcing decision platform.<br>Should-cost analysis for components.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="https://pur4mance.de/en/should-cost-guide/">Should-Cost Guide</a>
+        <a href="https://pur4mance.de/en/pricing/">Pricing</a>
+        <a href="https://pur4mance.de/en/blog/">Blog</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="https://pur4mance.de/en/contact/">Contact us</a>
+        <a href="https://pur4mance.de/en/privacy/">Privacy statement</a>
+        <a href="https://pur4mance.de/en/terms/">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer__col footer__col--contact">
+        <h4>pur4mance GmbH</h4>
+        <p>Truchsessenstraße 42<br>71229 Leonberg, Germany</p>
+        <p><a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+        <a href="mailto:info@pur4mance.de">info@pur4mance.de</a></p>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© 2026 pur4mance GmbH · Commercial Register: Amtsgericht Stuttgart, HRB 791318 · VAT ID: DE363731295 · Managing Director: Patrik Lammert</p>
+      <p class="footer__lang">EN · <a href="https://pur4mance.de/">DE</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
