@@ -14,6 +14,7 @@
 <link rel="preload" as="image" href="img/hero-desktop.jpg" media="(min-width: 761px)">
 <link rel="preload" as="image" href="img/hero-mobile.jpg" media="(max-width: 760px)">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -205,7 +206,7 @@
 
   <div class="loc-grid">
     <div class="loc-plate">
-      <div class="loc-stage">
+      <div class="loc-stage" data-model="locations">
         <img class="loc-img is-on" data-top="CZ" src="img/locations-cz.jpg" width="2400" height="1200" loading="lazy" alt="Five price columns on a white plinth; the Czechia column is orange">
         <img class="loc-img" data-top="CN" src="img/locations-cn.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
         <img class="loc-img" data-top="MX" src="img/locations-mx.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
@@ -259,21 +260,19 @@
 
 <!-- ============ 6 · data ============ -->
 <section class="data2" aria-labelledby="data-title">
-  <div class="d-stage">
-    <img class="d-photo" src="img/resin.jpg" width="2400" height="1100" loading="lazy" alt="A pump impeller held in the middle of a clear orange resin block">
-    <img class="d-frame" alt="" aria-hidden="true" hidden>
-  </div>
-  <div class="d-hit" aria-hidden="true"></div>
   <div class="d-copy">
     <h2 id="data-title">Your 3D data is kept where you want it.</h2>
     <p class="head-lede">Design data is your capital. That is why you decide where it is kept: on servers in Germany by default, or in the USA or Asia on request. pur4mance calculates with its own algorithms and passes your 3D models on to no one.</p>
   </div>
-  <dl class="d-facts">
-    <div class="glass"><dt>3</dt><dd><b>Server locations to choose from</b>Germany is the default. On request, your data is kept in the USA or Asia.</dd></div>
-    <div class="glass"><dt>0</dt><dd><b>Third-party AI</b>No external AI service is connected. All calculations use our own algorithms.</dd></div>
-    <div class="glass"><dt>0</dt><dd><b>Data passed to third parties</b>Your 3D models are evaluated exclusively by pur4mance&nbsp;– without external service providers.</dd></div>
-  </dl>
-  <span class="d-hint glass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M12 2.5v2.6H9.4M4 13.5v-2.6h2.6" /></svg>Drag to turn</span>
+  <div class="d-ring">
+    <figure class="d-cube" data-model="resin"><img class="d-photo" src="img/resin.jpg" width="2400" height="1100" loading="lazy" alt="A pump impeller held in the middle of a clear orange resin block"></figure>
+    <dl class="d-facts">
+      <div><dt>3</dt><dd><b>Server locations to choose from</b>Germany is the default. On request, your data is kept in the USA or Asia.</dd></div>
+      <div><dt>0</dt><dd><b>Third-party AI</b>No external AI service is connected. All calculations use our own algorithms.</dd></div>
+      <div><dt>0</dt><dd><b>Data passed to third parties</b>Your 3D models are evaluated exclusively by pur4mance&nbsp;– without external service providers.</dd></div>
+    </dl>
+    <span class="d-hint glass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M12 2.5v2.6H9.4M4 13.5v-2.6h2.6" /></svg>Drag to turn</span>
+  </div>
 </section>
 
 <!-- ============ 7 · pricing ============ -->
@@ -389,7 +388,7 @@
   </div>
   <figure class="closing-plate">
     <video class="closing-video" muted loop playsinline preload="none" poster="img/closing-poster.jpg" data-src="img/closing.mp4" width="1600" height="800"
-           aria-label="Parts move from right to left: an orange line drawing, a steel die that casts the part, the finished aluminium part"></video>
+           aria-label="Parts move from right to left: a technical drawing of the part, the part printed layer by layer, the finished aluminium part"></video>
     <div class="flow glass" role="group" aria-label="Parts">
       <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
       <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
