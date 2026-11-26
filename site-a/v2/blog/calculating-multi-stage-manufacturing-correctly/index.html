@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculating Multi-Stage Manufacturing Correctly · pur4mance</title>
+<meta name="description" content="Parts often pass through multiple manufacturing stages. How to capture each stage&#x27;s cost and combine them into a reliable unit price.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<article class="sec article" aria-labelledby="page-title">
+  <header class="a-head">
+    <a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a>
+    <h1 id="page-title">Calculating Multi-Stage Manufacturing Correctly</h1>
+    <p class="a-meta"><time datetime="2026-10-01">1 October 2026</time></p>
+    <p class="p-lede">Parts often pass through multiple manufacturing stages. How to capture each stage&#x27;s cost and combine them into a reliable unit price.</p>
+  </header>
+  <div class="a-media"><figure class="plate proc"><img src="../../pages/media/blasting.jpg" width="800" height="800" loading="lazy" alt="Calculating Multi-Stage Manufacturing Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/blasting.mp4"></video></figure></div>
+  <div class="prose">
+<p>Most parts in manufacturing pass through more than one processing step. A stamped part is bent, a turned part is surface treated, a casting is machined. This multi-stage manufacturing must be fully captured in the calculation, otherwise the unit price is inaccurate. In many cases (except when using PMI (Product Manufacturing Information)), a 3D file of a component does not contain information on tolerances or required additional process steps, such as cleaning, coating, etc., and therefore often needs to be supplemented with additional information, such as drawings or user input.</p>
+<h2>What Is Multi-Stage Manufacturing?</h2>
+<p>Multi-stage manufacturing means a part passes through multiple manufacturing processes or processing steps in sequence. Each stage has its own machines, its own setup times, and its own unit costs. A typical example: raw material is cut to size, then CNC milled, then deburred, heat treated, and finally surface coated. Five stages, five cost items.</p>
+<h2>Costs at Each Stage</h2>
+<p>Each manufacturing stage generates its own costs. These include machine costs based on the respective hourly rate, setup times per clamping, tooling costs, material losses, and inspection effort. These costs must be determined individually and then summed. Not all processes are carried out in-house by the component manufacturer. For example, electroplating is rarely part of the in-house production process but is instead handled by an external company. This requires the parts to be packaged, transported, and often washed again. In addition to internal transportation costs, this results in further logistics costs. A total cost estimate that accounts only for the main machining operations and applies a flat-rate surcharge to the rest is highly flawed, since major cost drivers can also be found in downstream manufacturing stages.</p>
+<h2>Scrap Accumulates</h2>
+<p>In multi-stage manufacturing, scrap accumulates across stages. When stage one produces 2 percent scrap and stage three adds another 1.5 percent, the overall scrap rate is higher than the sum of individual rates. The costs of preceding stages are already embedded in the parts that are rejected at a later stage. The further a part has progressed in the process, the more expensive its loss. It should be noted that many materials can be remelted even after certain stages of production, which significantly reduces losses from scrap.</p>
+<h2>Making the Value Chain Transparent</h2>
+<p>The greatest challenge in multi-stage manufacturing is transparency. When the buyer sees only an overall price, they cannot assess which stage carries the largest cost share and where optimization potential lies. A detailed stage-by-stage calculation shows the cost buildup across all processing steps and reveals where savings provide the greatest leverage. This is part of target cost analysis and an important aspect of understanding and optimizing components (keyword: design-to-cost).</p>
+<h2>Calculation as a Stage Model</h2>
+<p>A reliable calculation models each manufacturing stage individually. Material enters as the input to the first stage. Each subsequent stage receives the accumulated costs of preceding stages as its input and adds its own costs. The result is the complete unit price containing all processing steps, accumulated scrap, and logistics between stages. Only this approach reveals the true manufacturing cost of a multi-stage part.</p>
+  </div>
+</article>
+
+<section class="sec more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="cards">
+    <li class="card">
+      <a href="../../blog/heat-treatment-in-manufacturing-cost-estimation/">
+        <figure class="plate proc"><img src="../../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/heat_treatment.mp4"></video></figure>
+        <time datetime="2026-09-30">30 September 2026</time>
+        <h3>Heat Treatment in Manufacturing Cost Estimation</h3>
+        <p>Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/scrap-rates-cost-estimation/">
+        <figure class="plate proc"><img src="../../pages/media/xray.jpg" width="800" height="800" loading="lazy" alt="Scrap rates cost estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/xray.mp4"></video></figure>
+        <time datetime="2026-07-26">26 July 2026</time>
+        <h3>Scrap rates cost estimation</h3>
+        <p>Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/understanding-batch-size-effects-in-manufacturing/">
+        <figure class="plate proc"><img src="../../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/injection_molding.mp4"></video></figure>
+        <time datetime="2026-07-18">18 July 2026</time>
+        <h3>Understanding Batch Size Effects in Manufacturing</h3>
+        <p>Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

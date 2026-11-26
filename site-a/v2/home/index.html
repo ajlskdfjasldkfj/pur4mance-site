@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pur4mance · From 3D model to target price</title>
+<meta name="description" content="Upload your 3D data, answer a few questions and you know what your part should cost. With cost breakdown, location comparison and CO₂ footprint.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="preload" as="image" href="img/hero-desktop.jpg" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/hero-mobile.jpg" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="./" aria-label="pur4mance home">
+    <img src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#locations">Location comparison</a>
+    <a href="#pricing">Pricing</a>
+    <a href="../knowledge/">Knowledge</a>
+    <a href="../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1 · first screen ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 760px)" srcset="img/hero-mobile.jpg" width="1170" height="2532">
+      <img class="photo" src="img/hero-desktop.jpg" width="2880" height="1800"
+           alt="A die-cast aluminium housing on a white plinth in a white room, lit by window light">
+    </picture>
+    <img class="spin-frame" alt="" aria-hidden="true" hidden>
+    <video class="cast-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/hero-cast.mp4"></video>
+  </div>
+  <div class="spin-hit" aria-hidden="true"></div>
+
+  <div class="frame" aria-hidden="true"></div>
+
+  <div class="copy">
+    <h1 id="hero-title">From 3D model<br> to target price.</h1>
+    <p class="lede">Upload your 3D data, answer a few questions&nbsp;– and you know what your part should cost. With cost breakdown, location comparison and CO₂&nbsp;footprint.</p>
+    <div class="ctas">
+      <a class="cta plastic" href="../contact/">
+        <span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>
+        Get started free
+      </a>
+      <a class="cta-ghost glass" href="../contact/">Request a demo</a>
+    </div>
+  </div>
+
+  <ul class="proof" aria-label="Facts">
+    <li><strong>40+</strong><span>calculated<br>processes</span></li>
+    <li><strong>23+</strong><span>countries<br>compared</span></li>
+  </ul>
+
+  <div class="widgets">
+    <article class="widget glass w-price" aria-label="Target price, illustrative example">
+      <header>
+        <h2>Target <br>price</h2>
+        <span class="tools"><span class="grip" aria-hidden="true"></span><a class="out" href="#locations" aria-label="Open location comparison"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a></span>
+      </header>
+      <svg class="scale" viewBox="0 0 148 44" role="img" aria-label="Illustrative target prices: China €2.38, Mexico €2.71, Czechia €2.86, Germany €3.17, USA €3.64">
+        <path class="comb" d="M4 31v2.5 M9 31v2.5 M14 31v2.5 M19 31v2.5 M24 31v2.5 M29 31v2.5 M34 31v2.5 M39 31v2.5 M44 31v2.5 M49 31v2.5 M54 31v2.5 M59 31v2.5 M64 31v2.5 M69 31v2.5 M74 31v2.5 M79 31v2.5 M84 31v2.5 M89 31v2.5 M94 31v2.5 M99 31v2.5 M104 31v2.5 M109 31v2.5 M114 31v2.5 M119 31v2.5 M124 31v2.5 M129 31v2.5 M134 31v2.5 M139 31v2.5 M144 31v2.5" />
+        <path class="base" d="M4 33.5h140" />
+        <g class="marks"><path d="M12.0 33.5V15" /><path d="M45.0 33.5V15" /><path d="M91.0 33.5V15" /><path d="M138.0 33.5V15" /></g>
+        <path class="mark-on" d="M60.0 33.5V6" />
+        <circle class="dot-on" cx="60.0" cy="5.5" r="2.8" />
+        <g class="codes"><text x="12.0" y="43.5">CN</text><text x="45.0" y="43.5">MX</text><text x="60.0" y="43.5" class="on">CZ</text><text x="91.0" y="43.5">DE</text><text x="138.0" y="43.5">US</text></g>
+      </svg>
+      <p class="value">€2.86</p>
+      <p class="sub">Czechia · criteria met</p>
+      <p class="note">DIE_CASTING_05.STEP · Illustrative example</p>
+    </article>
+
+    <article class="widget glass w-criteria" aria-label="Criteria">
+      <header>
+        <h2>Criteria</h2>
+        <span class="tools"><span class="grip" aria-hidden="true"></span><a class="out" href="#locations" aria-label="Open location comparison"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a></span>
+      </header>
+      <ul class="switches">
+        <li><span>Lead time ≤&nbsp;6&nbsp;weeks</span><span class="switch" role="switch" aria-checked="true" aria-label="Lead time up to 6 weeks"></span></li>
+        <li><span>Logistics costs ≤&nbsp;10%</span><span class="switch" role="switch" aria-checked="true" aria-label="Logistics costs up to 10 percent"></span></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="switcher glass" role="group" aria-label="Turn the part">
+    <button type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    <span>Die-cast housing</span>
+    <button type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 4.5 10 8l-3.5 3.5" /></svg></button>
+    <i class="rule" aria-hidden="true"></i>
+    <span class="deg" aria-live="polite"></span>
+    <button type="button" class="replay" aria-label="Replay the casting" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.3" /><path d="M4.6 2.4v2.6h2.6" /></svg></button>
+  </div>
+</section>
+
+<!-- ============ 2 · what you get ============ -->
+<section class="sec result" aria-labelledby="value-title">
+  <div class="head">
+    <h2 id="value-title">Reliable target prices and emissions instead of gut feelings.</h2>
+    <p class="head-lede">How much should your part actually cost? pur4mance answers this question in seconds&nbsp;– as a data-driven foundation for your procurement team.</p>
+  </div>
+
+  <ul class="outcomes">
+    <li>
+      <figure class="obj3d" data-spin="level" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/level-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/level-obj.webp" width="900" height="900" loading="lazy" alt="A white spirit level with an orange vial"></figure>
+      <h3>Should cost, not best guess</h3>
+      <p>Compare the supplier's offer against a calculated target price&nbsp;– not quote against quote.</p>
+    </li>
+    <li>
+      <figure class="obj3d" data-spin="gears" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/gears-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/gears-obj.webp" width="900" height="900" loading="lazy" alt="A gear assembly with orange plastic rings"></figure>
+      <h3>Understand cost drivers</h3>
+      <p>The cost breakdown shows material and every manufacturing step individually.</p>
+    </li>
+    <li>
+      <figure class="obj3d" data-spin="coins" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/coins-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/coins-obj.webp" width="900" height="900" loading="lazy" alt="Three stacks of white discs; the lowest stack is topped with an orange disc"></figure>
+      <h3>Identify savings opportunities</h3>
+      <p>Compare manufacturing locations and batch sizes before you send an inquiry.</p>
+    </li>
+    <li>
+      <figure class="obj3d" data-spin="molecule" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/molecule-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/molecule-obj.webp" width="900" height="900" loading="lazy" alt="A CO₂ molecule model: an orange carbon atom between two white oxygen atoms"></figure>
+      <h3>CO₂ footprint</h3>
+      <p>Energy consumption and CO₂ emissions for every manufacturing step.</p>
+    </li>
+  </ul>
+
+  <div class="vs2">
+    <article class="vs-card vs-today">
+      <h3>Today</h3>
+      <ul>
+        <li>Quote against quote</li>
+        <li>Hours per analysis</li>
+        <li>Manufacturing expertise needed</li>
+        <li>Complex implementation</li>
+        <li>High annual budget</li>
+      </ul>
+    </article>
+    <article class="vs-card vs-with">
+      <h3>With pur4mance</h3>
+      <ul>
+        <li>Offer against a calculated target price</li>
+        <li>Seconds per analysis</li>
+        <li>No deep manufacturing expertise required</li>
+        <li>Runs in the browser as SaaS</li>
+        <li>From €0 per month</li>
+      </ul>
+      <a class="btn plastic" href="../contact/">Get started free</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 4 · how it works ============ -->
+<section class="sec how" id="how" aria-labelledby="how-title">
+  <div class="head">
+    <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <figure class="plate wide"><img src="img/upload.jpg" width="1200" height="960" loading="lazy" alt="A white sensor bracket in front of a large orange plastic file"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-upload.mp4"></video><span class="num">01</span></figure>
+      <h3>Upload 3D model</h3>
+      <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
+    </li>
+    <li>
+      <figure class="plate wide"><img src="img/questions.jpg" width="1200" height="960" loading="lazy" alt="A white panel with three orange plastic sliders"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-questions.mp4"></video><span class="num">02</span></figure>
+      <h3>Answer questions</h3>
+      <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
+    </li>
+    <li>
+      <figure class="plate wide"><img src="img/price.jpg" width="1200" height="960" loading="lazy" alt="A white price tag reading €2.86 with an orange ring through its hole"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-price.mp4"></video><span class="num">03</span></figure>
+      <h3>Get your target price</h3>
+      <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
+    </li>
+  </ol>
+
+  <div class="processes">
+    <p class="processes-count"><strong>40+</strong> calculated processes</p>
+    <p class="processes-list">CNC turning · CNC milling · Punching · Bending · Deep drawing · Die casting · Sand casting · Injection moulding · Forging · Sawing · Laser cutting · Surface treatments</p>
+  </div>
+</section>
+
+<!-- ============ 5 · location comparison ============ -->
+<section class="sec loc" id="locations" aria-labelledby="loc-title">
+  <div class="head">
+    <h2 id="loc-title">Lowest calculated cost, matched to your criteria.</h2>
+    <p class="head-lede">pur4mance compares manufacturing locations in 23+ countries across all regions and shows where your part can be produced at the lowest calculated cost.</p>
+  </div>
+
+  <div class="loc-grid">
+    <div class="loc-plate">
+      <div class="loc-stage">
+        <img class="loc-img is-on" data-top="CZ" src="img/locations-cz.jpg" width="2400" height="1200" loading="lazy" alt="Five price columns on a white plinth; the Czechia column is orange">
+        <img class="loc-img" data-top="CN" src="img/locations-cn.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
+        <img class="loc-img" data-top="MX" src="img/locations-mx.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
+        <img class="loc-img" data-top="DE" src="img/locations-de.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
+        <img class="loc-img" data-top="US" src="img/locations-us.jpg" width="2400" height="1200" loading="lazy" alt="" aria-hidden="true">
+        <div class="cols">
+          <button type="button" class="col" data-c="CN" aria-label="China, €2.38"></button>
+          <button type="button" class="col" data-c="MX" aria-label="Mexico, €2.71"></button>
+          <button type="button" class="col" data-c="CZ" aria-label="Czechia, €2.86"></button>
+          <button type="button" class="col" data-c="DE" aria-label="Germany, €3.17"></button>
+          <button type="button" class="col" data-c="US" aria-label="USA, €3.64"></button>
+        </div>
+        <ul class="tags" aria-hidden="true">
+          <li class="tag" data-c="CN"><b>CN</b><span class="p">€2.38</span><span class="why" data-crit="lead">Lead time 9 wks</span></li>
+          <li class="tag" data-c="MX"><b>MX</b><span class="p">€2.71</span><span class="why" data-crit="logistics">Logistics 14%</span></li>
+          <li class="tag" data-c="CZ"><b>CZ</b><span class="p">€2.86</span></li>
+          <li class="tag" data-c="DE"><b>DE</b><span class="p">€3.17</span></li>
+          <li class="tag" data-c="US"><b>US</b><span class="p">€3.64</span></li>
+        </ul>
+      </div>
+      <span class="file-chip plate-chip">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.2L12.5 5v9.25H4z" /><path d="M9 1.75V5.2h3.5" /></svg>
+        DIE_CASTING_05.STEP
+      </span>
+    </div>
+
+    <aside class="loc-panel" aria-label="Criteria and top match">
+      <h3>Criteria</h3>
+      <ul class="crit">
+        <li><span>Lead time ≤&nbsp;6&nbsp;weeks</span><button class="switch" type="button" role="switch" aria-checked="true" data-crit="lead" aria-label="Lead time up to 6 weeks"></button></li>
+        <li><span>Logistics costs ≤&nbsp;10%</span><button class="switch" type="button" role="switch" aria-checked="true" data-crit="logistics" aria-label="Logistics costs up to 10 percent"></button></li>
+      </ul>
+      <p class="hint">Click a criterion to see how the top match changes. Click a column to compare a country.</p>
+      <div class="match" aria-live="polite">
+        <span class="match-label">Top match</span>
+        <strong class="match-country">Czechia</strong>
+        <span class="match-price">€2.86</span>
+      </div>
+      <p class="excluded" aria-live="polite"></p>
+      <div class="picked" aria-live="polite" hidden>
+        <span class="picked-label">Selected</span>
+        <strong class="picked-country"></strong>
+        <span class="picked-price"></span>
+        <span class="picked-state"></span>
+      </div>
+      <p class="extra">5,000 units or 100,000? One click, and target price and analysis adapt.</p>
+    </aside>
+  </div>
+  <p class="disclaim">Illustrative example · target prices are benchmarks, not an offer.</p>
+</section>
+
+<!-- ============ 6 · data ============ -->
+<section class="data2" aria-labelledby="data-title">
+  <div class="d-stage">
+    <img class="d-photo" src="img/resin.jpg" width="2400" height="1100" loading="lazy" alt="A pump impeller held in the middle of a clear orange resin block">
+    <img class="d-frame" alt="" aria-hidden="true" hidden>
+  </div>
+  <div class="d-hit" aria-hidden="true"></div>
+  <div class="d-copy">
+    <h2 id="data-title">Your 3D data is kept where you want it.</h2>
+    <p class="head-lede">Design data is your capital. That is why you decide where it is kept: on servers in Germany by default, or in the USA or Asia on request. pur4mance calculates with its own algorithms and passes your 3D models on to no one.</p>
+  </div>
+  <dl class="d-facts">
+    <div class="glass"><dt>3</dt><dd><b>Server locations to choose from</b>Germany is the default. On request, your data is kept in the USA or Asia.</dd></div>
+    <div class="glass"><dt>0</dt><dd><b>Third-party AI</b>No external AI service is connected. All calculations use our own algorithms.</dd></div>
+    <div class="glass"><dt>0</dt><dd><b>Data passed to third parties</b>Your 3D models are evaluated exclusively by pur4mance&nbsp;– without external service providers.</dd></div>
+  </dl>
+  <span class="d-hint glass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M12 2.5v2.6H9.4M4 13.5v-2.6h2.6" /></svg>Drag to turn</span>
+</section>
+
+<!-- ============ 7 · pricing ============ -->
+<section class="sec pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="head">
+    <h2 id="pricing-title">Pricing</h2>
+    <div class="billing" role="group" aria-label="Billing">
+      <button type="button" data-bill="monthly" aria-pressed="false">Monthly</button>
+      <button type="button" data-bill="yearly" aria-pressed="true">Yearly <span>save up to 33%</span></button>
+    </div>
+  </div>
+
+  <div class="plans">
+    <article class="plan">
+      <figure class="obj3d plan-obj" data-spin="free"><img class="o-shadow" src="img/free-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="img/free-obj.webp" width="900" height="650" loading="lazy" alt="One white cube"></figure>
+      <div class="plan-body">
+        <h3>Free</h3>
+        <p class="plan-price"><strong>€0</strong><span>/ month</span></p>
+        <p class="plan-for">For an initial price range</p>
+        <ul class="ticks">
+          <li>Price range for your parts</li>
+          <li>CO₂ emission range</li>
+          <li>Calculation for 1 country</li>
+          <li>Standard raw material parameters</li>
+          <li>1 calculation per day</li>
+        </ul>
+        <a class="btn ghost" href="../contact/">Get started free</a>
+      </div>
+    </article>
+
+    <article class="plan is-popular">
+      <figure class="obj3d plan-obj" data-spin="starter"><img class="o-shadow" src="img/starter-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="img/starter-obj.webp" width="900" height="650" loading="lazy" alt="Two white cubes with an orange cube on top"><span class="badge plastic">Most popular</span></figure>
+      <div class="plan-body">
+        <h3>Starter</h3>
+        <p class="plan-price"><strong data-yearly="€199" data-monthly="€299">€199</strong><span data-yearly="/ month billed annually" data-monthly="/ month billed monthly">/ month billed annually</span></p>
+        <p class="plan-for">Part target price incl. process cost structure</p>
+        <ul class="ticks">
+          <li>Current CO₂ emission values</li>
+          <li>Detailed raw material information</li>
+          <li>Multi-country calculation</li>
+          <li>More processes</li>
+          <li>5 calculations per day</li>
+        </ul>
+        <a class="btn plastic" href="../contact/">Request a demo</a>
+      </div>
+    </article>
+
+    <article class="plan">
+      <figure class="obj3d plan-obj" data-spin="once"><img class="o-shadow" src="img/once-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="img/once-obj.webp" width="900" height="650" loading="lazy" alt="Three white sheets with an orange seal"></figure>
+      <div class="plan-body">
+        <h3>One-time calculation</h3>
+        <p class="plan-price"><span class="from">from</span><strong>€99</strong><span>per calculation</span></p>
+        <p class="plan-for">No subscription, no term</p>
+        <ul class="tiers">
+          <li><b>Standard <em>€99</em></b>Automated calculation · Quick check and approval · Result as PDF report</li>
+          <li><b>Detailed <em>€199</em></b>Everything in Standard, plus detailed process check · Check of the process chain logic · Commented assumptions · Questions by e-mail</li>
+          <li><b>Pro <em>€499</em></b>Everything in Detailed, plus fully checked calculation · Control of all input data · Plausibility check by our experts · Results discussion</li>
+        </ul>
+        <a class="btn ghost" href="../contact/">Request a calculation</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="enterprise">
+    <p><b>Enterprise</b> from <span data-yearly="€399 / month billed annually (€499 monthly)" data-monthly="€499 / month billed monthly (€399 annually)">€399 / month billed annually (€499 monthly)</span>: tooling cost, custom raw material and CO₂ parameters, supplier data integration, SAP connectivity possible.</p>
+    <a class="link-arrow" href="../contact/">Request a demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg></a>
+  </div>
+  <p class="vat">All prices excl. VAT.</p>
+</section>
+
+<!-- ============ 8 · FAQ ============ -->
+<section class="sec faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>What is a should-cost analysis?</summary>
+      <p>A should-cost analysis determines the fair target price of a manufactured part based on actual production costs: material, manufacturing processes, machine times, setup costs and batch size effects. In procurement it serves as an objective negotiation baseline&nbsp;– offer against calculated target price instead of quote against quote.</p>
+    </details>
+    <details>
+      <summary>Who benefits from should-cost software?</summary>
+      <p>Manufacturing companies that source mechanical parts from external suppliers. Typical users are buyers, cost engineers and sourcing managers in the automotive, mechanical engineering and electronics industries.</p>
+    </details>
+    <details>
+      <summary>What makes pur4mance different from other costing tools?</summary>
+      <p>No complex implementation, no manufacturing expertise, no high annual budget. A complete analysis takes seconds instead of hours, the software runs as SaaS starting at zero euros per month, and CO₂ accounting is built in.</p>
+    </details>
+    <details>
+      <summary>How does target price calculation work?</summary>
+      <p>You upload your 3D CAD data and answer a few basic questions about material and batch size. pur4mance analyses the part geometry and delivers a complete cost breakdown.</p>
+    </details>
+    <details>
+      <summary>Which manufacturing processes are covered?</summary>
+      <p>More than 40 processes for mechanical parts: CNC turning and milling, stamping, bending and deep drawing, die and sand casting, plus injection moulding, forging, cutting processes and surface treatments.</p>
+    </details>
+    <details>
+      <summary>Does the software also calculate the CO₂ footprint?</summary>
+      <p>Yes. In addition to the should-cost analysis, pur4mance calculates the production-related CO₂ footprint of your part&nbsp;– for every manufacturing step.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 9 · closing ============ -->
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-copy">
+    <h2 id="closing-title">Knowledge, speed and precision&nbsp;– in one tool.</h2>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/">
+        <span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>
+        Get started free
+      </a>
+      <a class="cta-ghost glass" href="../contact/">Request a demo</a>
+    </div>
+  </div>
+  <figure class="closing-plate">
+    <video class="closing-video" muted loop playsinline preload="none" poster="img/closing-poster.jpg" data-src="img/closing.mp4" width="1600" height="800"
+           aria-label="Parts move from right to left: an orange line drawing, a steel die that casts the part, the finished aluminium part"></video>
+    <div class="flow glass" role="group" aria-label="Parts">
+      <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    </div>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../how-it-works/">How it works</a>
+      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../blog/">Blog</a>
+      <a href="../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../software-checklist/">Software checklist</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

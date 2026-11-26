@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-assets="../home/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing · Part costing from €0 per month · pur4mance</title>
+<meta name="description" content="From quick price estimates to fully integrated part costing, as a subscription or as a one-time payment per calculation. All prices excl. VAT.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="../pages/pages.css">
+<script src="../pages/pages.js" defer></script>
+<script src="../home/main.js" defer></script>
+</head>
+<body class="page page-pricing">
+
+<header class="bar">
+  <a class="brand" href="../home/" aria-label="pur4mance home">
+    <img src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../how-it-works/">How it works</a>
+    <a href="../home/#locations">Location comparison</a>
+    <a href="../pricing/" aria-current="page">Pricing</a>
+    <a href="../knowledge/">Knowledge</a>
+    <a href="../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="sec p-hero p-hero-text pricing-hero" aria-labelledby="page-title">
+  <div class="p-copy">
+    <h1 id="page-title">Choose the right calculation depth</h1>
+    <p class="p-lede">From quick price estimates to fully integrated part costing&nbsp;– as a subscription or as a one-time payment per calculation.</p>
+    <ul class="chips" aria-label="Facts">
+      <li>Servers in Germany by default</li>
+      <li>No third-party AI</li>
+      <li>Own algorithm</li>
+      <li>German GmbH</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec pricing pricing-page" data-modes aria-label="Plans">
+  <div class="mode-bar">
+    <div class="billing modes" data-own role="group" aria-label="Billing">
+      <button type="button" data-mode="monthly" aria-pressed="false">Monthly</button>
+      <button type="button" data-mode="yearly" aria-pressed="true">Yearly <span>save up to 33%</span></button>
+      <button type="button" data-mode="once" aria-pressed="false">One-time payment</button>
+    </div>
+    <p class="mode-hint" aria-live="polite"
+       data-monthly="Subscription plans · cancel monthly · all prices excl. VAT"
+       data-yearly="Subscription plans · billed annually · all prices excl. VAT"
+       data-once="Single calculation without subscription · price per calculation · excl. VAT">Subscription plans · billed annually · all prices excl. VAT</p>
+  </div>
+
+  <div class="plans" data-panel="sub">
+    <article class="plan">
+      <figure class="obj3d plan-obj" data-spin="free"><img class="o-shadow" src="../home/img/free-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/free-obj.webp" width="900" height="650" loading="lazy" alt="One white cube"></figure>
+      <div class="plan-body">
+        <h3>Free</h3>
+        <p class="plan-price"><strong>€0</strong><span>/ month</span></p>
+        <p class="plan-note">No credit card required</p>
+        <p class="plan-for">First orientation: instantly discover the price range for your part.</p>
+        <ul class="ticks">
+          <li>Price range for your parts</li>
+          <li>CO₂ emission range per part</li>
+          <li>Calculation for 1 country</li>
+          <li>Standard raw material parameters</li>
+          <li>1 calculation per day</li>
+        </ul>
+        <a class="btn ghost" href="../contact/">Get started free</a>
+      </div>
+    </article>
+
+    <article class="plan is-popular">
+      <figure class="obj3d plan-obj" data-spin="starter"><img class="o-shadow" src="../home/img/starter-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/starter-obj.webp" width="900" height="650" loading="lazy" alt="Two white cubes with an orange cube on top"><span class="badge plastic">Most popular</span></figure>
+      <div class="plan-body">
+        <h3>Starter</h3>
+        <p class="plan-price"><s data-mode-show="yearly">€299</s><strong data-yearly="€199" data-monthly="€299">€199</strong><span>/ month</span></p>
+        <p class="plan-note" data-yearly="Excl. VAT · billed annually" data-monthly="Excl. VAT · billed monthly">Excl. VAT · billed annually</p>
+        <p class="plan-for">Negotiate with precise target prices&nbsp;– broken down by process costs and CO₂.</p>
+        <p class="plan-plus">Everything in Free, plus:</p>
+        <ul class="ticks">
+          <li>Part target price incl. process cost structure</li>
+          <li>Current CO₂ emission values</li>
+          <li>Detailed raw material information</li>
+          <li>Multi-country calculation</li>
+          <li>More processes</li>
+          <li>5 calculations per day</li>
+        </ul>
+        <a class="btn plastic" href="../contact/">Book a demo</a>
+      </div>
+    </article>
+
+    <article class="plan">
+      <figure class="obj3d plan-obj" data-spin="enterprise"><img class="o-shadow" src="../home/img/enterprise-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/enterprise-obj.webp" width="900" height="650" loading="lazy" alt="A block of white cubes with an orange cube on top"></figure>
+      <div class="plan-body">
+        <h3>Enterprise</h3>
+        <p class="plan-price"><s data-mode-show="yearly">€499</s><strong data-yearly="€399" data-monthly="€499">€399</strong><span>/ month</span></p>
+        <p class="plan-note" data-yearly="Excl. VAT · billed annually" data-monthly="Excl. VAT · billed monthly">Excl. VAT · billed annually</p>
+        <p class="plan-for">Built into your procurement, with SAP connectivity, custom parameters and supplier data.</p>
+        <p class="plan-plus">Everything in Starter, plus:</p>
+        <ul class="ticks">
+          <li>Tooling cost calculation</li>
+          <li>Custom raw material &amp; CO₂ parameters</li>
+          <li>Calculation with Chinese equipment</li>
+          <li>Supplier data integration</li>
+          <li>SAP connectivity possible</li>
+          <li>50 calculations per day</li>
+        </ul>
+        <a class="btn ghost" href="../contact/">Book a demo</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="once" data-panel="once" hidden>
+    <div class="scope">
+      <span>Choose calculation type</span>
+      <div class="billing" data-own role="group" aria-label="Calculation type">
+        <button type="button" data-scope="Tooling costs" aria-pressed="true">Tooling costs</button>
+        <button type="button" data-scope="Part price calculation" aria-pressed="false">Part price calculation</button>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <figure class="obj3d plan-obj" data-spin="once1"><img class="o-shadow" src="../home/img/once1-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/once1-obj.webp" width="900" height="650" loading="lazy" alt="One white sheet with an orange seal"></figure>
+        <div class="plan-body">
+          <h3>Standard</h3>
+          <p class="plan-price"><strong>€99</strong><span>/ calculation</span></p>
+          <p class="plan-note">One-time payment · excl. VAT · <b data-scope-text>Tooling costs</b></p>
+          <p class="plan-for">Automated calculation with quick review and release.</p>
+          <p class="plan-plus">Included:</p>
+          <ul class="ticks">
+            <li>Automated calculation</li>
+            <li>Quick review and release</li>
+            <li>Result as PDF report</li>
+            <li>No subscription, no contract term</li>
+          </ul>
+          <a class="btn ghost" href="../contact/">Request calculation</a>
+        </div>
+      </article>
+      <article class="plan is-popular">
+        <figure class="obj3d plan-obj" data-spin="once2"><img class="o-shadow" src="../home/img/once2-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/once2-obj.webp" width="900" height="650" loading="lazy" alt="Two white sheets with an orange seal"><span class="badge plastic">Recommended</span></figure>
+        <div class="plan-body">
+          <h3>Detailed</h3>
+          <p class="plan-price"><strong>€199</strong><span>/ calculation</span></p>
+          <p class="plan-note">One-time payment · excl. VAT · <b data-scope-text>Tooling costs</b></p>
+          <p class="plan-for">As Standard, plus a detailed process review.</p>
+          <p class="plan-plus">Everything in Standard, plus:</p>
+          <ul class="ticks">
+            <li>Detailed process review</li>
+            <li>Review of the process chain logic</li>
+            <li>Commented assumptions</li>
+            <li>Follow-up questions by email</li>
+          </ul>
+          <a class="btn plastic" href="../contact/">Request calculation</a>
+        </div>
+      </article>
+      <article class="plan">
+        <figure class="obj3d plan-obj" data-spin="once"><img class="o-shadow" src="../home/img/once-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/once-obj.webp" width="900" height="650" loading="lazy" alt="Three white sheets with an orange seal"></figure>
+        <div class="plan-body">
+          <h3>Pro</h3>
+          <p class="plan-price"><strong>€499</strong><span>/ calculation</span></p>
+          <p class="plan-note">One-time payment · excl. VAT · <b data-scope-text>Tooling costs</b></p>
+          <p class="plan-for">Fully reviewed and checked calculation.</p>
+          <p class="plan-plus">Everything in Detailed, plus:</p>
+          <ul class="ticks">
+            <li>Fully reviewed calculation</li>
+            <li>All input data checked</li>
+            <li>Plausibility check by our experts</li>
+            <li>Result review meeting</li>
+          </ul>
+          <a class="btn ghost" href="../contact/">Request calculation</a>
+        </div>
+      </article>
+    </div>
+    <p class="vat">Applies equally to tooling costs and part price calculation.</p>
+  </div>
+</section>
+
+<section class="sec compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Detailed feature comparison</h2>
+  <div class="tbl-wrap" data-panel="sub">
+    <table class="tbl tbl-marks">
+      <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Starter</th><th scope="col">Enterprise</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Part calculation</th><td>Range</td><td>Target price</td><td>Target price+</td></tr>
+        <tr><th scope="row">CO₂ emission data</th><td>Range</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Process cost structure</th><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Country calculation</th><td>1 country</td><td>Multi</td><td>Multi</td></tr>
+        <tr><th scope="row">Raw material parameters</th><td>Standard</td><td>Detailed</td><td>Custom</td></tr>
+        <tr><th scope="row">Tooling costs</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Chinese equipment</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Supplier data integration</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">SAP connectivity possible</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Processes</th><td>Basic</td><td>Extended</td><td>Extended</td></tr>
+        <tr><th scope="row">Calculations / day</th><td>1</td><td>5</td><td>50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-wrap" data-panel="once" hidden>
+    <table class="tbl tbl-marks">
+      <thead><tr><th scope="col">Feature</th><th scope="col">Standard</th><th scope="col">Detailed</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Price per calculation</th><td>€99</td><td>€199</td><td>€499</td></tr>
+        <tr><th scope="row">Tooling costs</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Part price calculation</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Automated calculation</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Quick review and release</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Detailed process review</th><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Full review and check</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Result as PDF report</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Result review meeting</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+        <tr><th scope="row">Contract term</th><td>None</td><td>None</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-copy">
+    <h2 id="closing-title">Ready for more precise calculations?</h2>
+    <p class="closing-lede">Start for free, book a single calculation, or let our team advise you on which plan fits your procurement volume.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Try for free</a>
+      <a class="cta-ghost glass" href="../contact/">Book a demo</a>
+    </div>
+  </div>
+  <figure class="closing-plate">
+    <video class="closing-video" muted loop playsinline preload="none" poster="../home/img/closing-poster.jpg" data-src="../home/img/closing.mp4" width="1600" height="800"
+           aria-label="Parts move from right to left: an orange line drawing, a steel die that casts the part, the finished aluminium part"></video>
+    <div class="flow glass" role="group" aria-label="Parts">
+      <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    </div>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../how-it-works/">How it works</a>
+      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../blog/">Blog</a>
+      <a href="../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../software-checklist/">Software checklist</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

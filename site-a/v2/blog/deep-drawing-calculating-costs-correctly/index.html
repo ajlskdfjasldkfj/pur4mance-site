@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Drawing: Calculating Costs Correctly · pur4mance</title>
+<meta name="description" content="What influences deep drawing costs? Tooling, drawing stages, material, and batch size effects explained.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<article class="sec article" aria-labelledby="page-title">
+  <header class="a-head">
+    <a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a>
+    <h1 id="page-title">Deep Drawing: Calculating Costs Correctly</h1>
+    <p class="a-meta"><time datetime="2026-06-15">15 June 2026</time></p>
+    <p class="p-lede">What influences deep drawing costs? Tooling, drawing stages, material, and batch size effects explained.</p>
+  </header>
+  <div class="a-media"><figure class="plate proc"><img src="../../pages/media/deep_drawing.jpg" width="800" height="800" loading="lazy" alt="Deep Drawing: Calculating Costs Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/deep_drawing.mp4"></video></figure></div>
+  <div class="prose">
+<p>Deep drawing forms sheet metal blanks into hollow-body components: cups, housings, covers, reflectors. The process produces seamless parts with uniform wall thickness and high structural rigidity. In the cost calculation, two factors dominate: tooling cost and production quantity.</p>
+<h2>Tooling Costs as a Fixed-Cost Block</h2>
+<p>Deep drawing tools are complex to manufacture. They consist of punch, die, and blank holder and must be precisely matched. Depending on part size and complexity, tooling costs range from 5,000 to over 100,000 euros. This substantial investment only pays off at correspondingly high quantities. Divided across small batches, the tooling cost share per part quickly reaches uneconomical levels.</p>
+<h2>Draw Ratio and Drawing Stages</h2>
+<p>Not every shape can be produced in a single drawing operation. The draw ratio describes the relationship between blank diameter and drawn part circumference. If the maximum draw ratio is exceeded, the material tears. In that case, multiple drawing stages are needed, each with an intermediate annealing step to restore formability.</p>
+<p>Every additional stage means another tool, another operation, and potentially a heat treatment. This drives costs noticeably higher. Designing the geometry so that fewer stages are needed during the engineering phase saves considerably.</p>
+<h2>Material Costs and Scrap</h2>
+<p>In deep drawing, a round or rectangular blank is drawn into shape. The scrap between blank and finished part edge is waste. Material utilization rates of 60 to 80 percent are typical. The remainder is slugs and trim. With expensive materials such as stainless steel or copper alloys, this scrap can significantly increase material cost per part.</p>
+<h2>Tooling and Unit Costs in an International Manufacturing Comparison</h2>
+<p>Due to lower wages in Asia (with a focus on China, India, and Thailand) and low steel costs (extremely low energy costs compared to Europe), both unit costs and tooling costs are significantly lower. Certain grades of steel carry a premium of over 100% in Europe and/or North America compared to China. This makes it—despite higher trade barriers—extremely lucrative to use steel from China for production in Europe. While full-scale production in China is cost-effective, the total cost of ownership (TCO)—including tariffs and transportation (deep-drawn parts = a lot of empty space = more expensive transportation)—means that, particularly for complex components, producing directly in the region where the component is needed can be the more cost-effective option.</p>
+<h2>Unit Costs in Series Production</h2>
+<p>Once tooling is available, unit costs in deep drawing run low. Cycle times range from a few seconds to under a minute depending on the part. Material and wear then dominate the unit price. This structure, high fixed costs with low variable costs, makes deep drawing a classic high-volume process.</p>
+<h2>Design as a Cost Lever</h2>
+<p>The greatest savings potential lies not in production but in the development phase. Material-efficient geometries, moderate drawing depths, and tooling-compatible radii lower tool costs and reduce the number of drawing stages. Anyone who captures these relationships in the cost calculation recognizes early which design decisions affect the unit price.</p>
+  </div>
+</article>
+
+<section class="sec more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="cards">
+    <li class="card">
+      <a href="../../blog/sand-casting-when-the-process-pays-off/">
+        <figure class="plate proc"><img src="../../pages/media/sand_casting.jpg" width="800" height="800" loading="lazy" alt="Sand Casting: When the Process Pays Off: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sand_casting.mp4"></video></figure>
+        <time datetime="2026-06-13">13 June 2026</time>
+        <h3>Sand Casting: When the Process Pays Off</h3>
+        <p>Sand casting is one of the oldest casting methods and still one of the most versatile. The key advantage over die casting: significantly lower tooling costs.</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/cnc-turning-cost-drivers-and-calculation/">
+        <figure class="plate proc"><img src="../../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC Turning: Cost Drivers and Calculation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/turning.mp4"></video></figure>
+        <time datetime="2026-06-10">10 June 2026</time>
+        <h3>CNC Turning: Cost Drivers and Calculation</h3>
+        <p>CNC turning is one of the most widely used manufacturing processes for rotationally symmetric parts. But what actually determines the price?</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/forging-cost-drivers-what-shapes-the-unit-price/">
+        <figure class="plate proc"><img src="../../pages/media/forging.jpg" width="800" height="800" loading="lazy" alt="Forging Cost Drivers: What Shapes the Unit Price: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/forging.mp4"></video></figure>
+        <time datetime="2026-06-09">9 June 2026</time>
+        <h3>Forging Cost Drivers: What Shapes the Unit Price</h3>
+        <p>What drives forging costs? Material utilization, die life, and tolerances explained for cost engineers.</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

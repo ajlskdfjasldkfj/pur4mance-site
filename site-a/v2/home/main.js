@@ -1,0 +1,431 @@
+// pur4mance · home · interactions
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // other pages reuse this file: <html data-assets="../home/"> points img/… back to the home folder
+  const ASSETS = document.documentElement.dataset.assets || '';
+
+  // ---------- menu (≤1080 px) ----------
+  const bar = document.querySelector('.bar');
+  const menu = bar && bar.querySelector('.menu');
+  if (menu) {
+    const set = (open) => {
+      bar.classList.toggle('is-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menu.addEventListener('click', () => set(!bar.classList.contains('is-open')));
+    bar.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+
+  // ---------- turntable: a rendered 36-frame turn, scrubbed by drag ----------
+  // frames: img/seq/<name>-f_0001.jpg … f_0036.jpg (frame 1 = the still)
+  function turntable({ name, frameImg, still, hit, onTurn, intro, locked }) {
+    const N = 36;
+    const src = (i) => `img/seq/${name}-f_${String(i + 1).padStart(4, '0')}.jpg`;
+    const frames = new Array(N);
+    let loaded = 0, ready = false, pos = 0, shown = -1, anim = 0;
+    const load = () => {
+      if (frames[0]) return;
+      for (let i = 0; i < N; i++) {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { if (++loaded === N) { ready = true; if (intro) intro(); } };
+        im.src = src(i);
+        frames[i] = im;
+      }
+    };
+    const show = (p) => {
+      pos = ((p % N) + N) % N;
+      const i = Math.round(pos) % N;
+      if (!ready || i === shown) return;
+      shown = i;
+      frameImg.src = frames[i].src;
+      frameImg.hidden = false;
+      if (still) still.style.visibility = 'hidden';
+      if (onTurn) onTurn(i * (360 / N));
+    };
+    const turnTo = (target, ms) => {
+      cancelAnimationFrame(anim);
+      const from = pos, t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms);
+        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        show(from + (target - from) * e);
+        if (k < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    };
+    let startX = 0, startPos = 0, dragging = false;
+    hit.addEventListener('pointerdown', (e) => {
+      if (!ready || (locked && locked())) return;
+      dragging = true; startX = e.clientX; startPos = pos;
+      cancelAnimationFrame(anim);
+      hit.setPointerCapture(e.pointerId);
+      hit.classList.add('is-dragging');
+    });
+    hit.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      show(startPos - (e.clientX - startX) / 14);
+    });
+    const end = () => { dragging = false; hit.classList.remove('is-dragging'); };
+    hit.addEventListener('pointerup', end);
+    hit.addEventListener('pointercancel', end);
+    const io = new IntersectionObserver((es) => {
+      if (es.some((x) => x.isIntersecting)) { load(); io.disconnect(); }
+    }, { rootMargin: '400px' });
+    io.observe(hit);
+    return { turnTo, get pos() { return pos; }, get ready() { return ready; } };
+  }
+
+  const wide = matchMedia('(min-width: 761px)');
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    // 1 · the die casts the housing (a rendered film, played once, desktop only), 2 · the part turns on its plinth
+    // phones turn their own portrait frames: img/seq/hero-m-f_0001.jpg … f_0036.jpg
+    const desk = wide.matches;
+    const deg = hero.querySelector('.deg');
+    const vid = hero.querySelector('.cast-video');
+    const replay = hero.querySelector('.replay');
+    let casting = false, castDone = false, framesReady = false, introDone = false;
+    const t = turntable({
+      name: desk ? 'hero' : 'hero-m',
+      frameImg: hero.querySelector('.spin-frame'),
+      still: hero.querySelector('.photo'),
+      hit: hero.querySelector('.spin-hit'),
+      onTurn: (d) => { if (deg) deg.textContent = Math.round(d % 360) + '°'; },
+      intro: () => { framesReady = true; maybeIntro(); },
+      locked: () => casting,
+    });
+    const maybeIntro = () => {
+      if (reduce || introDone || !framesReady || !castDone) return;
+      introDone = true;
+      setTimeout(() => t.turnTo(36, 2800), 200);
+    };
+    const endCast = () => {
+      casting = false;
+      castDone = true;
+      vid.classList.remove('is-on');
+      if (replay) replay.hidden = false;
+      maybeIntro();
+    };
+    const playCast = () => {
+      casting = true;
+      vid.currentTime = 0;
+      vid.classList.add('is-on');
+      const p = vid.play();
+      if (p) p.catch(endCast);
+    };
+    if (desk && vid && !reduce) {
+      vid.addEventListener('ended', endCast);
+      vid.addEventListener('error', () => { if (!castDone) endCast(); });
+      vid.addEventListener('canplaythrough', () => { if (!castDone && !casting) playCast(); }, { once: true });
+      setTimeout(() => { if (!castDone && !casting) endCast(); }, 9000);
+      vid.preload = 'auto';
+      vid.src = vid.dataset.src;
+    } else {
+      castDone = true;
+    }
+    hero.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => {
+      if (t.ready && !casting) t.turnTo(Math.round(t.pos) + 9 * Number(b.dataset.turn), 700);
+    }));
+    if (desk && replay && vid) replay.addEventListener('click', () => {
+      if (casting) return;
+      const back = Math.round(t.pos / 36) * 36;
+      if (t.ready && Math.round(t.pos) !== back) { t.turnTo(back, 500); setTimeout(playCast, 520); }
+      else playCast();
+    });
+  }
+
+  const data = document.querySelector('.data2');
+  if (data && wide.matches) {
+    const t = turntable({
+      name: 'resin',
+      frameImg: data.querySelector('.d-frame'),
+      still: data.querySelector('.d-photo'),
+      hit: data.querySelector('.d-hit'),
+      intro: () => {
+        if (reduce) return;
+        const io = new IntersectionObserver((es) => {
+          if (es.some((x) => x.intersectionRatio > .5)) { t.turnTo(36, 3200); io.disconnect(); }
+        }, { threshold: [0, .5, 1] });
+        io.observe(data);
+      },
+    });
+  }
+
+  // ---------- objects on white: follow the pointer a little ----------
+  if (!reduce) {
+    document.querySelectorAll('.obj3d').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+  }
+
+  // ---------- three steps: short rendered loops, played while in view ----------
+  const loops = [...document.querySelectorAll('video.loop')];
+  if (loops.length && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) {
+          v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+          v.src = v.dataset.src;
+        }
+        const p = v.play();
+        if (p) p.catch(() => {});
+      } else if (v.getAttribute('src')) v.pause();
+    }), { threshold: 0.35 });
+    loops.forEach((v) => io.observe(v));
+  }
+
+  // ---------- objects on white: rendered sprite sheets (object + shadow) drawn on canvas ----------
+  // data-spin="name"            a 30-frame turn: once in view, on hover, tap or drag
+  // + data-loop data-frames data-cols   a seamless loop (gears turn, the coin hops...): plays while in view,
+  //                                      faster on hover, a short burst on tap, scrubbed by drag
+  document.querySelectorAll('.obj3d[data-spin]').forEach((fig, idx) => {
+    const name = fig.dataset.spin, loop = fig.hasAttribute('data-loop');
+    const N = Number(fig.dataset.frames) || 30, COLS = Number(fig.dataset.cols) || 6, ROWS = Math.ceil(N / COLS);
+    const kinds = [['o-shadow', 'shadow'], ['o-body', 'obj']];
+    const sheets = [], cvs = [], fw = [], fh = [];
+    let ready = false, pos = 0, shown = -1, anim = 0;
+    const draw = (p) => {
+      pos = p;
+      const i = ((Math.round(p) % N) + N) % N;
+      if (i === shown) return;
+      shown = i;
+      cvs.forEach((c, k) => {
+        const w = fw[k], h = fh[k];
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, w, h);
+        g.drawImage(sheets[k], (i % COLS) * w, Math.floor(i / COLS) * h, w, h, 0, 0, w, h);
+      });
+    };
+    // loop playback: the speed eases toward its goal (0 off screen, 1 in view, faster on hover or after a tap)
+    const FPS = 16;
+    let speed = 0, last = 0, ticking = false, visible = false, hover = false, burst = 0;
+    const tick = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      const goal = !visible || reduce ? 0 : t < burst ? 3 : hover ? 2.4 : 1;
+      speed += (goal - speed) * Math.min(1, dt * 3.5);
+      if (!dragging) draw((pos + speed * FPS * dt) % N);
+      if (goal === 0 && speed < 0.02) { speed = 0; ticking = false; return; }
+      requestAnimationFrame(tick);
+    };
+    const play = () => {
+      if (ticking || !ready || reduce) return;
+      ticking = true;
+      last = performance.now();
+      requestAnimationFrame(tick);
+    };
+    const turn = (frames, ms) => {
+      cancelAnimationFrame(anim);
+      const from = pos, t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms);
+        draw(from + frames * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) anim = requestAnimationFrame(step);
+        else { pos = Math.round(pos) % N; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const setup = () => {
+      kinds.forEach(([cls], k) => {
+        // each sheet keeps its own frame size (the shadow may be smaller); CSS scales both canvases to the figure
+        fw[k] = sheets[k].naturalWidth / COLS;
+        fh[k] = sheets[k].naturalHeight / ROWS;
+        const c = document.createElement('canvas');
+        c.width = fw[k]; c.height = fh[k];
+        c.className = cls;
+        c.setAttribute('aria-hidden', 'true');
+        fig.insertBefore(c, fig.querySelector('.badge'));
+        cvs[k] = c;
+      });
+      draw(0);
+      fig.classList.add('has-spin');
+      ready = true;
+      if (loop) {
+        const seen = new IntersectionObserver((es) => {
+          visible = es.some((e) => e.isIntersecting);
+          if (visible) play();
+        }, { threshold: 0.2 });
+        seen.observe(fig);
+      } else if (!reduce) {
+        const once = new IntersectionObserver((es) => {
+          if (es.some((e) => e.intersectionRatio > .6)) { setTimeout(() => turn(N, 1500), (idx % 4) * 160); once.disconnect(); }
+        }, { threshold: [0, .6, 1] });
+        once.observe(fig);
+      }
+    };
+    const load = () => {
+      let n = 0;
+      kinds.forEach(([, kind], k) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { sheets[k] = im; if (++n === 2) setup(); };
+        im.src = `${ASSETS}img/spin/${name}-${kind}.webp`;
+      });
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(fig);
+    let startX = 0, startPos = 0, dragging = false, moved = false;
+    fig.addEventListener('pointerenter', (e) => {
+      if (!ready || reduce || e.pointerType !== 'mouse' || dragging) return;
+      if (loop) { hover = true; play(); } else turn(N - (Math.round(pos) % N), 1400);
+    });
+    fig.addEventListener('pointerleave', () => { hover = false; });
+    fig.addEventListener('pointerdown', (e) => {
+      if (!ready) return;
+      dragging = true; moved = false; startX = e.clientX; startPos = pos;
+      cancelAnimationFrame(anim);
+      fig.setPointerCapture(e.pointerId);
+      fig.classList.add('is-dragging');
+    });
+    fig.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 3) moved = true;
+      // a turn follows the finger; a loop runs forward when dragged to the right
+      draw(loop ? startPos + (e.clientX - startX) / 7 : startPos - (e.clientX - startX) / 9);
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      fig.classList.remove('is-dragging');
+      pos = ((pos % N) + N) % N;
+      if (moved || e.pointerType === 'mouse' || reduce) return;
+      if (loop) { burst = performance.now() + 1200; play(); } else turn(N, 1400);
+    };
+    fig.addEventListener('pointerup', end);
+    fig.addEventListener('pointercancel', end);
+  });
+
+  // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------
+  const flow = document.querySelector('.closing-plate');
+  if (flow) {
+    const v = flow.querySelector('.closing-video');
+    const dots = [...flow.querySelectorAll('.flow-dots i')];
+    const next = flow.querySelector('.flow-next');
+    const TICK = 3, P = dots.length, DUR = TICK * P;
+    let ff = 0;
+    const ensure = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; };
+    const sync = () => {
+      const k = Math.floor((v.currentTime + 0.01) / TICK) % P;
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === k));
+    };
+    const seek = (t) => {
+      ensure();
+      if (v.readyState >= 1) v.currentTime = t;
+      else v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true });
+    };
+    v.addEventListener('timeupdate', sync);
+    v.addEventListener('seeked', sync);
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        if (reduce) return;
+        ensure();
+        const p = v.play();
+        if (p) p.catch(() => {});
+      } else if (v.getAttribute('src')) v.pause();
+    }, { threshold: 0.25 });
+    io.observe(v);
+    const advance = () => {
+      const k = Math.floor((v.currentTime + 0.01) / TICK);
+      if (reduce) { seek((((k + 1) % P) * TICK + TICK - 0.07)); return; }
+      ensure();
+      const goal = ((k + 1) * TICK) % DUR;
+      v.playbackRate = 4;
+      const p = v.play();
+      if (p) p.catch(() => {});
+      cancelAnimationFrame(ff);
+      const step = () => {
+        const t = v.currentTime;
+        if (goal === 0 ? t < 0.4 : t >= goal) { v.playbackRate = 1; sync(); return; }
+        ff = requestAnimationFrame(step);
+      };
+      ff = requestAnimationFrame(step);
+    };
+    next.addEventListener('click', advance);
+    v.addEventListener('click', advance);
+  }
+
+  // ---------- location comparison ----------
+  // Illustrative data from the live site. Top match = cheapest country that meets all active criteria.
+  const COUNTRIES = [
+    { code: 'CN', name: 'China', price: 2.38, fails: 'lead' },
+    { code: 'MX', name: 'Mexico', price: 2.71, fails: 'logistics' },
+    { code: 'CZ', name: 'Czechia', price: 2.86, fails: null },
+    { code: 'DE', name: 'Germany', price: 3.17, fails: null },
+    { code: 'US', name: 'USA', price: 3.64, fails: null },
+  ];
+  const WHY = { lead: 'Lead time 9 wks', logistics: 'Logistics 14%' };
+  const loc = document.querySelector('.loc');
+  if (loc) {
+    const switches = [...loc.querySelectorAll('.switch[data-crit]')];
+    const imgs = [...loc.querySelectorAll('.loc-img')];
+    const tags = [...loc.querySelectorAll('.tag')];
+    const cols = [...loc.querySelectorAll('.col')];
+    const country = loc.querySelector('.match-country');
+    const price = loc.querySelector('.match-price');
+    const excluded = loc.querySelector('.excluded');
+    const picked = loc.querySelector('.picked');
+    let selected = null;
+
+    const update = () => {
+      const active = new Set(switches.filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => s.dataset.crit));
+      const ok = COUNTRIES.filter((c) => !c.fails || !active.has(c.fails));
+      const top = ok.reduce((a, b) => (b.price < a.price ? b : a));
+      const sel = selected || top;
+      imgs.forEach((img) => img.classList.toggle('is-on', img.dataset.top === sel.code));
+      tags.forEach((t) => {
+        const c = COUNTRIES.find((x) => x.code === t.dataset.c);
+        t.classList.toggle('is-top', c === top && c !== sel);
+        t.classList.toggle('is-sel', c === sel);
+        t.classList.toggle('is-out', !!c.fails && active.has(c.fails));
+      });
+      cols.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === sel.code)));
+      excluded.textContent = COUNTRIES.filter((c) => c.fails && active.has(c.fails)).map((c) => `${c.code} · ${WHY[c.fails]}`).join('   ');
+      country.textContent = top.name;
+      price.textContent = '€' + top.price.toFixed(2);
+      if (sel !== top) {
+        picked.hidden = false;
+        picked.querySelector('.picked-country').textContent = sel.name;
+        picked.querySelector('.picked-price').textContent = '€' + sel.price.toFixed(2);
+        picked.querySelector('.picked-state').textContent = sel.fails && active.has(sel.fails) ? WHY[sel.fails] : 'criteria met';
+      } else picked.hidden = true;
+      imgs[0].alt = `Five price columns; the ${sel.name} column is orange`;
+    };
+
+    switches.forEach((s) => s.addEventListener('click', () => {
+      s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'));
+      selected = null;
+      update();
+    }));
+    cols.forEach((b) => b.addEventListener('click', () => {
+      const c = COUNTRIES.find((x) => x.code === b.dataset.c);
+      selected = selected === c ? null : c;
+      update();
+    }));
+    const warm = () => imgs.forEach((img) => { img.loading = 'eager'; });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '600px' });
+    io.observe(loc);
+    update();
+  }
+
+  // ---------- billing toggle ----------
+  const billing = document.querySelector('.billing:not([data-own])');  // [data-own]: the pricing page runs its own
+  if (billing) {
+    const buttons = [...billing.querySelectorAll('button')];
+    const swap = [...document.querySelectorAll('[data-yearly][data-monthly]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const mode = b.dataset.bill;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      swap.forEach((el) => { el.textContent = el.dataset[mode]; });
+    }));
+  }
+})();

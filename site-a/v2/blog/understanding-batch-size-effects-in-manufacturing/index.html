@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Understanding Batch Size Effects in Manufacturing · pur4mance</title>
+<meta name="description" content="Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<article class="sec article" aria-labelledby="page-title">
+  <header class="a-head">
+    <a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a>
+    <h1 id="page-title">Understanding Batch Size Effects in Manufacturing</h1>
+    <p class="a-meta"><time datetime="2026-07-18">18 July 2026</time></p>
+    <p class="p-lede">Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+  </header>
+  <div class="a-media"><figure class="plate proc"><img src="../../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/injection_molding.mp4"></video></figure></div>
+  <div class="prose">
+<p>A part’s unit price depends not only on the manufacturing process but also on the quantity ordered. Ordering a part in larger volumes means paying less per piece. This relationship is known as the batch size effect and is one of the most important levers in procurement.</p>
+<h2>Why Unit Price Drops with Batch Size</h2>
+<p>Every production order generates fixed costs that accrue regardless of quantity. These include setup times, programming, first article inspection, and order preparation. These fixed costs are distributed across the manufactured quantity. With 10 parts, each part carries one tenth of the fixed costs. With 1,000 parts, only one thousandth. The larger the batch, the smaller the fixed cost share per piece.</p>
+<h2>The Degressive Curve</h2>
+<p>The relationship between batch size and unit price is not linear. At very small quantities, the price drops steeply with each additional part. At medium batch sizes, the curve flattens. Beyond a certain quantity, the unit price approaches the pure variable costs asymptotically: material, machining time, and consumables. Further volume increases then yield only marginal price reductions.</p>
+<h2>Fixed Cost Shares by Process</h2>
+<p>The batch size effect varies significantly by manufacturing process. In stamping with a progressive die, tooling costs are high but cycle time is short. The break-even lies at high quantities. In CNC milling, setup costs are more moderate but machining time per part is long. Here the batch size effect is less pronounced because variable costs dominate. In die casting, the tooling investment is the decisive factor: below 10,000 parts, a tool rarely pays off. In addition, administrative and sales costs, as well as other overheads, play a significant role. Can one sales representative serve one customer with 100,000 components per year or 20 customers with 5,000 components? In the latter case, more employees are required, so the additional costs are allocated to the individual components.</p>
+<h2>Optimal Batch Size</h2>
+<p>The economically optimal lot size is not a fixed value. It results from the interplay of fixed costs, variable costs, inventory costs, capital tied up, and transportation costs. Large lots lower the unit price but increase inventory levels. Small lots offer greater flexibility but result in a higher proportion of fixed costs. In practice, the optimum lies where the sum of unit costs, inventory costs, and transportation costs is minimized.</p>
+<h2>Making Batch Size Effects Transparent</h2>
+<p>Many quotations contain a unit price without breakdown. The buyer cannot see how setup costs, tooling costs, and variable costs are composed. Without this transparency, the economically sensible order quantity cannot be determined. An algorithmic calculation that computes the unit price as a function of batch size reveals the curve and makes visible the point beyond which a larger quantity no longer pays off. This trend is extremely region-specific. In particular, the issue of allocating overhead costs is viewed differently in China. When dealing with smaller production volumes, this results in a significant advantage over European suppliers.</p>
+<p>Understanding batch size effects enables targeted optimization of order quantities and reduces procurement costs without jeopardizing supply security.</p>
+  </div>
+</article>
+
+<section class="sec more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="cards">
+    <li class="card">
+      <a href="../../blog/cnc-turning-vs-cnc-milling-when-to-use-which/">
+        <figure class="plate proc"><img src="../../pages/media/machining.jpg" width="800" height="800" loading="lazy" alt="CNC Turning vs. CNC Milling: When to Use Which?: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/machining.mp4"></video></figure>
+        <time datetime="2026-07-05">5 July 2026</time>
+        <h3>CNC Turning vs. CNC Milling: When to Use Which?</h3>
+        <p>Turning or milling? When each machining process is more economical and where the limits lie.</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/sawing-or-shearing-separation-methods/">
+        <figure class="plate proc"><img src="../../pages/media/sawing.jpg" width="800" height="800" loading="lazy" alt="Sawing or Shearing: Separation Methods: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sawing.mp4"></video></figure>
+        <time datetime="2026-06-27">27 June 2026</time>
+        <h3>Sawing or Shearing: Separation Methods</h3>
+        <p>Sawing or shearing? When each separation method is economical. Material loss, speed, and process limits compared.</p>
+      </a>
+    </li><li class="card">
+      <a href="../../blog/electroplating-what-surface-treatment-costs/">
+        <figure class="plate proc"><img src="../../pages/media/galvanizing.jpg" width="800" height="800" loading="lazy" alt="Electroplating: What Surface Treatment Costs: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/galvanizing.mp4"></video></figure>
+        <time datetime="2026-06-21">21 June 2026</time>
+        <h3>Electroplating: What Surface Treatment Costs</h3>
+        <p>Zinc plating, nickel plating, anodizing: which cost factors matter in electroplating and how to calculate them.</p>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

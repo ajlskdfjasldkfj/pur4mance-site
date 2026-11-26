@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-assets="../home/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Machine hour rate calculator · Free tool · pur4mance</title>
+<meta name="description" content="What does one hour on your machine cost? The calculator spreads depreciation, interest, floor space, energy and maintenance over the hours the machine actually runs.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="../pages/pages.css">
+<script src="../pages/pages.js" defer></script>
+<script src="../home/main.js" defer></script>
+</head>
+<body class="page page-machine-hour-rate">
+
+<header class="bar">
+  <a class="brand" href="../home/" aria-label="pur4mance home">
+    <img src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../how-it-works/">How it works</a>
+    <a href="../home/#locations">Location comparison</a>
+    <a href="../pricing/">Pricing</a>
+    <a href="../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../contact/">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../contact/">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="sec p-hero" aria-labelledby="page-title">
+  <div class="p-copy">
+    <h1 id="page-title">Machine hour rate calculator</h1>
+    <p class="p-lede">What does one hour on your machine cost? The calculator spreads depreciation, interest, floor space, energy and maintenance over the hours the machine actually runs.</p>
+    <ul class="chips" aria-label="Facts">
+      <li>Free, no sign-up</li>
+      <li>Runs only in your browser</li>
+    </ul>
+  </div>
+  <div class="p-visual"><figure class="plate proc"><img src="../pages/media/machining.jpg" width="800" height="800" loading="lazy" alt="CNC machining centre: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/machining.mp4"></video></figure></div>
+</section>
+
+<section class="sec calc-sec" aria-labelledby="calc-title">
+  <h2 id="calc-title" class="calc-title">Example values: CNC machining centre, 2 shifts. Replace them with your own.</h2>
+  <form class="calc" data-calc autocomplete="off" onsubmit="return false">
+    <div class="calc-in">
+      <fieldset>
+        <legend><span class="num-chip">01</span>Machine</legend>
+        <label><span>Replacement value in €</span><input inputmode="decimal" name="value" value="350,000"></label>
+        <label><span>Useful life in years</span><input inputmode="decimal" name="life" value="10"></label>
+        <label><span>Residual value in € <i>optional</i></span><input inputmode="decimal" name="residual" value=""></label>
+        <label><span>Imputed interest in %</span><input inputmode="decimal" name="rate" value="6"></label>
+        <p class="hint">The calculation uses the replacement value: what a comparable new machine costs today.</p>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num-chip">02</span>Running time</legend>
+        <div class="seg-field"><span>Shifts per day</span>
+          <div class="billing" data-own role="group" aria-label="Shifts per day">
+            <button type="button" data-shifts="1" aria-pressed="false">1</button>
+            <button type="button" data-shifts="2" aria-pressed="true">2</button>
+            <button type="button" data-shifts="3" aria-pressed="false">3</button>
+          </div>
+        </div>
+        <label><span>Working days per year</span><input inputmode="decimal" name="days" value="220"></label>
+        <label><span>Hours per shift</span><input inputmode="decimal" name="hours" value="8"></label>
+        <label><span>Utilisation in %</span><input inputmode="decimal" name="util" value="75"></label>
+        <p class="hint">Share of shift time in which the machine produces. Downtime, maintenance and idle time without orders do not count.</p>
+        <p class="calc-hours" data-out="hoursLine"></p>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num-chip">03</span>Floor space and energy</legend>
+        <label><span>Floor space in m²</span><input inputmode="decimal" name="area" value="30"></label>
+        <label><span>Space cost in € per m² and month</span><input inputmode="decimal" name="rent" value="8"></label>
+        <label><span>Connected load in kW</span><input inputmode="decimal" name="kw" value="30"></label>
+        <label><span>Average load in % of that</span><input inputmode="decimal" name="load" value="50"></label>
+        <label><span>Electricity in € per kWh</span><input inputmode="decimal" name="price" value="0.20"></label>
+        <p class="hint">Including operating and storage space around the machine.</p>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num-chip">04</span>Maintenance and other</legend>
+        <label><span>Maintenance in % per year</span><input inputmode="decimal" name="maint" value="4"></label>
+        <label><span>Other costs in € per year <i>optional</i></span><input inputmode="decimal" name="other" value="3,000"></label>
+        <p class="hint">Maintenance relative to the replacement value. Other costs are, for example, insurance, consumables or service contracts.</p>
+      </fieldset>
+      <fieldset>
+        <legend><span class="num-chip">05</span>Operator</legend>
+        <label><span>Labour cost in € per hour <i>optional</i></span><input inputmode="decimal" name="wage" value="45"></label>
+        <label><span>Machines per operator</span><input inputmode="decimal" name="perop" value="1"></label>
+        <p class="hint">Wage including social costs. Leave empty if you only need the machine hour rate.</p>
+      </fieldset>
+    </div>
+
+    <aside class="calc-out" aria-live="polite" aria-label="Result">
+      <p class="calc-label">Machine hour rate</p>
+      <p class="calc-rate"><strong data-out="rate"></strong><span>/ h</span></p>
+      <p class="calc-min" data-out="perMin"></p>
+      <ul class="calc-bars" data-out="bars"></ul>
+      <dl class="calc-sum">
+        <div><dt>Machine costs per year</dt><dd data-out="annual"></dd></div>
+        <div><dt>Running hours per year</dt><dd data-out="hours"></dd></div>
+        <div class="with-op"><dt>With operator</dt><dd data-out="withOp"></dd></div>
+      </dl>
+      <p class="calc-op" data-out="opLine"></p>
+      <details class="calc-levels">
+        <summary>Rate at other utilisation levels</summary>
+        <table class="tbl tbl-mini"><thead><tr><th scope="col">Utilisation</th><th scope="col">Hourly rate</th></tr></thead><tbody data-out="levels"></tbody></table>
+      </details>
+      <p class="calc-note">Non-binding estimate. The example values are assumptions, not market data.</p>
+    </aside>
+  </form>
+</section>
+
+<section class="sec split" aria-labelledby="formula-title">
+  <div class="split-media"><figure class="plate proc"><img src="../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC turning: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/turning.mp4"></video></figure></div>
+  <div class="split-copy">
+    <h2 id="formula-title">How the calculator works</h2>
+    <ul class="formula">
+      <li><b>Depreciation</b> = (replacement value − residual value) ÷ useful life</li>
+      <li><b>Interest</b> = (replacement value + residual value) ÷ 2 × interest rate. Interest is charged on the capital tied up in the machine on average.</li>
+      <li><b>Space, energy, maintenance</b>: floor space × rent × 12, load × running hours × electricity price, a percentage of the replacement value.</li>
+      <li><b>Machine hour rate</b> = annual costs ÷ running hours per year</li>
+    </ul>
+    <h3>What the rate leaves out</h3>
+    <ul class="plain">
+      <li>Remaining overheads such as administration, sales and production management. Costing adds them as a surcharge.</li>
+      <li>Material and tooling charged directly to an order</li>
+      <li>Profit and risk</li>
+      <li>The operator's wage, unless you enter it under 05</li>
+    </ul>
+    <h3>For procurement</h3>
+    <p>Suppliers rarely disclose their hourly rates. If you roughly know the investment and utilisation of a machine, you can still judge a quote: does the price fit the machining time? pur4mance calculates the same way, only automatically from the 3D model.</p>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>What is the difference between the machine hour rate and the production hour rate?</summary>
+      <p>The machine hour rate covers the machine only. Add the operator's wage and you get what many plants call the production or workplace rate. If one person runs two machines, each machine carries half the wage. That is what the field "Machines per operator" is for.</p>
+    </details>
+    <details>
+      <summary>Why does the rate go up when the machine runs less?</summary>
+      <p>Depreciation, interest, space and maintenance arise every year, no matter how much the machine produces. If it runs less, these costs are spread over fewer hours. Only energy grows with running time.</p>
+    </details>
+    <details>
+      <summary>Replacement value or purchase price?</summary>
+      <p>Cost accounting usually works with the replacement value. That way the machine earns the money for its successor over its useful life, even if prices have gone up. Depreciation in the balance sheet, by contrast, is based on the purchase price.</p>
+    </details>
+    <details>
+      <summary>Do setup times count as running time?</summary>
+      <p>That depends on how you quote. If you charge setup time at the hourly rate, it belongs in the running time. If you don't charge it, it counts like downtime and the rate for productive hours goes up.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-copy">
+    <h2 id="closing-title">An hourly rate alone does not make a part price.</h2>
+    <p class="closing-lede">pur4mance works out from the 3D model which processes, times and costs a part needs, and shows what it should cost.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Request a demo</a>
+      <a class="cta-ghost glass" href="../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+  <figure class="closing-plate">
+    <video class="closing-video" muted loop playsinline preload="none" poster="../home/img/closing-poster.jpg" data-src="../home/img/closing.mp4" width="1600" height="800"
+           aria-label="Parts move from right to left: an orange line drawing, a steel die that casts the part, the finished aluminium part"></video>
+    <div class="flow glass" role="group" aria-label="Parts">
+      <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    </div>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../how-it-works/">How it works</a>
+      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../blog/">Blog</a>
+      <a href="../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../software-checklist/">Software checklist</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="https://pur4mance.de/en/privacy-policy/">Privacy</a><a href="https://pur4mance.de/en/terms-of-use/">Terms of use</a><a href="https://pur4mance.de/en/liability/">Liability</a><a href="https://pur4mance.de/en/imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
