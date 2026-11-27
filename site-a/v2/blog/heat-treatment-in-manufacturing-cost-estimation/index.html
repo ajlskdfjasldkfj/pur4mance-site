@@ -14,7 +14,9 @@
 <script type="importmap">{"imports": {"three": "../../vendor/three/build/three.module.js"}}</script>
 <link rel="stylesheet" href="../../home/style.css">
 <link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/article.css">
 <script src="../../pages/pages.js" defer></script>
+<script src="../../pages/article.js" defer></script>
 <script src="../../home/main.js" defer></script>
 </head>
 <body class="page page-blog">
@@ -39,54 +41,64 @@
 
 <main>
 
-<article class="sec article" aria-labelledby="page-title">
-  <header class="a-head">
-    <a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a>
-    <h1 id="page-title">Heat Treatment in Manufacturing Cost Estimation</h1>
-    <p class="a-meta"><time datetime="2026-09-30">30 September 2026</time></p>
-    <p class="p-lede">Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p>
-  </header>
-  <div class="a-media"><figure class="plate proc"><img src="../../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/heat_treatment.mp4"></video></figure></div>
-  <div class="prose">
+<article class="sec ar ar-heat-treatment-in-manufa has-toc" aria-labelledby="page-title">
+  <header class="ar-hero h-left"><div class="ar-h-copy"><a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a><h1 id="page-title">Heat Treatment in Manufacturing Cost Estimation</h1><p class="ar-lede">Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p><p class="ar-meta"><time datetime="2026-09-30">30 September 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p></div><div class="ar-h-vis"><figure class="plate proc ar-m r-tall" style="--cx:36%;--cy:42%;--z:1.5;--vb:inset(14.0% 21.3% 19.3% 12.0%)"><img src="../../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/heat_treatment.mp4"></video></figure></div></header>
+  <div class="ar-grid">
+    <nav class="ar-toc" aria-label="Contents"><ol><li><a href="#common-processes"><span class="t-n" aria-hidden="true"></span>Common Processes</a></li><li><a href="#cost-structure"><span class="t-n" aria-hidden="true"></span>Cost Structure</a></li><li><a href="#impact-on-production-flow"><span class="t-n" aria-hidden="true"></span>Impact on Production Flow</a></li><li><a href="#distortion-as-a-cost-factor"><span class="t-n" aria-hidden="true"></span>Distortion as a Cost Factor</a></li><li><a href="#outsourcing"><span class="t-n" aria-hidden="true"></span>Outsourcing</a></li><li><a href="#complete-calculation"><span class="t-n" aria-hidden="true"></span>Complete Calculation</a></li></ol></nav><div class="ar-pill-wrap"><button class="ar-pill glass" type="button" aria-expanded="false" aria-controls="ar-sheet"><span class="ar-pill-ring" aria-hidden="true"><i></i></span>Contents</button><nav class="ar-sheet glass" id="ar-sheet" aria-label="Contents" hidden><ol><li><a href="#common-processes"><span class="t-n" aria-hidden="true"></span>Common Processes</a></li><li><a href="#cost-structure"><span class="t-n" aria-hidden="true"></span>Cost Structure</a></li><li><a href="#impact-on-production-flow"><span class="t-n" aria-hidden="true"></span>Impact on Production Flow</a></li><li><a href="#distortion-as-a-cost-factor"><span class="t-n" aria-hidden="true"></span>Distortion as a Cost Factor</a></li><li><a href="#outsourcing"><span class="t-n" aria-hidden="true"></span>Outsourcing</a></li><li><a href="#complete-calculation"><span class="t-n" aria-hidden="true"></span>Complete Calculation</a></li></ol></nav></div>
+    <div class="ar-body">
 <p>Many parts require heat treatment to achieve the specified mechanical properties. Hardness, wear resistance, and tensile strength are set through targeted thermal processes. In cost estimation, heat treatment generates its own costs that noticeably affect the unit price.</p>
-<h2>Common Processes</h2>
+<h2 id="common-processes"><span class="h-n" aria-hidden="true"></span>Common Processes</h2>
 <p>The most common heat treatment processes in industrial manufacturing are quenching and tempering, case hardening, induction hardening, and stress-relief annealing. Quenching and tempering combines hardening and tempering to achieve an optimal balance of strength and toughness. Case hardening produces a hard surface layer while maintaining a tough core. Induction hardening selectively hardens individual functional surfaces. Stress-relief annealing removes residual stresses after machining and stabilizes dimensional accuracy.</p>
-<h2>Cost Structure</h2>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n4 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">Quenching and tempering</div><div class="cmp-h">Case hardening</div><div class="cmp-h">Induction hardening</div><div class="cmp-h">Stress-relief annealing</div></div><div class="cmp-r"><div class="cmp-c" data-h="Quenching and tempering">achieve an optimal balance of strength and toughness</div><div class="cmp-c" data-h="Case hardening">produces a hard surface layer while maintaining a tough core</div><div class="cmp-c" data-h="Induction hardening">selectively hardens individual functional surfaces</div><div class="cmp-c" data-h="Stress-relief annealing">removes residual stresses after machining and stabilizes dimensional accuracy</div></div></div><figcaption>Hardness, wear resistance, and tensile strength are set through targeted thermal processes.</figcaption></figure>
+<h2 id="cost-structure"><span class="h-n" aria-hidden="true"></span>Cost Structure</h2>
 <p>Heat treatment costs depend on the process, batch size, and throughput time. Furnace-based processes such as quenching and tempering and case hardening are performed in batches. Costs are distributed across the parts in a batch. Small batches lead to higher unit costs because the furnace consumes energy and time regardless of fill level. Induction hardening, by contrast, is performed piece by piece and calculated by processing time.</p>
-<h2>Impact on Production Flow</h2>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n2 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">Furnace-based processes</div><div class="cmp-h">Induction hardening</div></div><div class="cmp-r"><div class="cmp-c" data-h="Furnace-based processes">Furnace-based processes such as quenching and tempering and case hardening are performed in batches.</div><div class="cmp-c" data-h="Induction hardening">Induction hardening, by contrast, is performed piece by piece and calculated by processing time.</div></div></div><figcaption>Small batches lead to higher unit costs because the furnace consumes energy and time regardless of fill level.</figcaption></figure>
+<h2 id="impact-on-production-flow"><span class="h-n" aria-hidden="true"></span>Impact on Production Flow</h2>
 <p>Heat treatment fundamentally changes the production flow. Typically, roughing occurs before hardening and finishing after hardening. This means additional setups and machining steps. The machinability of the material changes after heat treatment. Hardened steel requires hard machining with CBN tools or grinding, leading to higher hourly rates and shorter tool life.</p>
-<h2>Distortion as a Cost Factor</h2>
+<figure class="ar-fig ar-flow"><ol class="flow-row"><li><span class="fl-dot"></span>roughing</li><li><span class="fl-dot"></span>hardening</li><li><span class="fl-dot"></span>finishing</li></ol><figcaption>Typically, roughing occurs before hardening and finishing after hardening.</figcaption></figure>
+<figure class="ar-fig ar-wide ar-break"><figure class="plate proc ar-m r-wide" style="--cx:30%;--cy:40%;--z:1.4;--vb:inset(11.4% 20.0% 17.1% 8.6%)"><img src="../../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/heat_treatment.mp4"></video></figure><figcaption>Heat treatment causes distortion.</figcaption></figure>
+<h2 id="distortion-as-a-cost-factor"><span class="h-n" aria-hidden="true"></span>Distortion as a Cost Factor</h2>
 <p>Heat treatment causes distortion. Parts warp during heating and cooling, particularly with asymmetric cross-sections. This distortion must be accounted for through machining allowance in pre-machining and corrected through post-machining. In the calculation, distortion increases both pre-machining costs and finishing costs.</p>
-<h2>Outsourcing</h2>
+<h2 id="outsourcing"><span class="h-n" aria-hidden="true"></span>Outsourcing</h2>
+<blockquote class="ar-quote q-side"><p>Lead time extends by the external processing step, which must be considered for deadline-bound orders.</p></blockquote>
 <p>Many manufacturing shops do not have their own heat treatment facilities. Parts are sent to specialized heat treatment subcontractors. Beyond the pure treatment costs, transport, packaging, and lead time costs are incurred. Lead time extends by the external processing step, which must be considered for deadline-bound orders.</p>
-<h2>Complete Calculation</h2>
-<p>A complete calculation captures heat treatment not as a flat rate but as a detailed line item. This includes the process cost, the impact on upstream and downstream machining, the distortion-related effort, and logistics costs for outsourced treatment. Only this approach produces a reliable unit price that reflects the actual manufacturing effort.</p>
+
+    <section class="ar-end" aria-label="Summary"><div class="ar-end-vis"><figure class="plate proc ar-m r-sq" style="--cx:60%;--cy:60%;--z:2.2;--vb:inset(32.7% 21.8% 21.8% 32.7%)"><img src="../../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/heat_treatment.mp4"></video></figure></div><div class="ar-end-copy"><h2 id="complete-calculation"><span class="h-n" aria-hidden="true"></span>Complete Calculation</h2>
+<p class="ar-last">A complete calculation captures heat treatment not as a flat rate but as a detailed line item. This includes the process cost, the impact on upstream and downstream machining, the distortion-related effort, and logistics costs for outsourced treatment. Only this approach produces a reliable unit price that reflects the actual manufacturing effort.</p><figure class="ar-fig ar-chipfig"><ul class="ar-chips"><li>process cost</li><li>upstream and downstream machining</li><li>distortion-related effort</li><li>logistics costs</li></ul></figure></div></section>
+    </div>
   </div>
 </article>
+<div class="ar-progress" aria-hidden="true"><i></i></div>
 
-<section class="sec more" aria-labelledby="more-title">
+<section class="sec ar-more" aria-labelledby="more-title">
   <h2 id="more-title">More from the blog</h2>
-  <ul class="cards">
-    <li class="card">
+  <ul class="ar-cards">
+    <li class="ar-card ">
       <a href="../../blog/scrap-rates-cost-estimation/">
-        <figure class="plate proc"><img src="../../pages/media/xray.jpg" width="800" height="800" loading="lazy" alt="Scrap rates cost estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/xray.mp4"></video></figure>
-        <time datetime="2026-07-26">26 July 2026</time>
-        <h3>Scrap rates cost estimation</h3>
-        <p>Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:52%;--cy:46%;--z:1.35;--vb:inset(11.9% 12.4% 14.0% 13.5%)"><img src="../../pages/media/xray.jpg" width="800" height="800" loading="lazy" alt="Scrap rates cost estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/xray.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-26">26 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Scrap rates cost estimation</h3>
+          <p class="ar-card-sum">Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        </div>
       </a>
-    </li><li class="card">
+    </li><li class="ar-card ">
       <a href="../../blog/understanding-batch-size-effects-in-manufacturing/">
-        <figure class="plate proc"><img src="../../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/injection_molding.mp4"></video></figure>
-        <time datetime="2026-07-18">18 July 2026</time>
-        <h3>Understanding Batch Size Effects in Manufacturing</h3>
-        <p>Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:60%;--cy:50%;--z:1.0;--vb:inset(0.0% 0.0% 0.0% 0.0%)"><img src="../../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/injection_molding.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-18">18 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Understanding Batch Size Effects in Manufacturing</h3>
+          <p class="ar-card-sum">Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+        </div>
       </a>
-    </li><li class="card">
+    </li><li class="ar-card ">
       <a href="../../blog/cnc-turning-vs-cnc-milling-when-to-use-which/">
-        <figure class="plate proc"><img src="../../pages/media/machining.jpg" width="800" height="800" loading="lazy" alt="CNC Turning vs. CNC Milling: When to Use Which?: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/machining.mp4"></video></figure>
-        <time datetime="2026-07-05">5 July 2026</time>
-        <h3>CNC Turning vs. CNC Milling: When to Use Which?</h3>
-        <p>Turning or milling? When each machining process is more economical and where the limits lie.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:56%;--cy:44%;--z:1.2;--vb:inset(7.3% 7.3% 9.3% 9.3%)"><img src="../../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC Turning vs. CNC Milling: When to Use Which?: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/turning.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-05">5 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>CNC Turning vs. CNC Milling: When to Use Which?</h3>
+          <p class="ar-card-sum">Turning or milling? When each machining process is more economical and where the limits lie.</p>
+        </div>
       </a>
     </li>
   </ul>

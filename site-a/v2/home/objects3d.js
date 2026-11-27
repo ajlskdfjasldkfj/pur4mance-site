@@ -86,20 +86,26 @@ vec3 pageGrade( vec3 c ) {
   // ---------------------------------------------------------------- baked material
   // lightMap slot = ambient bake (sqrt-encoded), aoMap slot = sun visibility + occlusion.
   // uFreeSun / uFreeAmb fade the bake out as the object turns away from its baked pose.
-  function bakedMaterial(params, maps, u, orange) {
+  // neutral: a white part under parts that come and go (the check's ticks): their tinted shadow and orange glow are
+  // left out (red sun visibility on all channels, grey ambient). uLive: a part that moves far from its baked place
+  // is lit in real time only.
+  function bakedMaterial(params, maps, u, orange, neutral) {
     const m = new THREE.MeshStandardMaterial(params);
     m.lightMap = maps.amb;
     m.aoMap = maps.sun;
     m.userData.u = u;
-    m.customProgramCacheKey = () => (orange ? 'baked-orange' : 'baked');
+    u.uLive = u.uLive || { value: 0 };
+    m.customProgramCacheKey = () => (orange ? 'baked-orange' : neutral ? 'baked-neutral' : 'baked');
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u);
       s.fragmentShader = s.fragmentShader
         .replace('#include <common>', `#include <common>
-uniform float uFreeSun; uniform float uFreeAmb; uniform float uAmbScale; uniform vec3 uGlow; uniform vec3 uGlassCap;
+uniform float uFreeSun; uniform float uFreeAmb; uniform float uLive; uniform float uAmbScale; uniform vec3 uGlow; uniform vec3 uGlassCap;
 ${GRADE}`)
         .replace('#include <lights_fragment_begin>', `
 vec4 bkS = texture2D( aoMap, vAoMapUv );
+${neutral ? 'bkS.b = bkS.r;' : ''}
+bkS = mix( bkS, vec4( 1.0 ), uLive );
 float bkAO = bkS.g;
 vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3( 1.0 ), uFreeSun );
 ` + THREE.ShaderChunk.lights_fragment_begin.replaceAll('RE_Direct( directLight,', 'directLight.color *= sunVis; RE_Direct( directLight,'))
@@ -107,6 +113,7 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
 #if defined( RE_IndirectDiffuse )
   vec3 bkA = texture2D( lightMap, vLightMapUv ).rgb;
   bkA = bkA * bkA * uAmbScale;
+  ${neutral ? 'bkA = vec3( dot( bkA, vec3( 0.2126, 0.7152, 0.0722 ) ) );' : ''}
   iblIrradiance += ${orange ? 'getIBLIrradiance( geometryNormal ) * bkAO' : 'mix( bkA, getIBLIrradiance( geometryNormal ) * bkAO, uFreeAmb )'};
 #endif
 #if defined( RE_IndirectSpecular )
@@ -172,6 +179,187 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     return t;
   });
 
+  // ---------------------------------------------------------------- loops of the check and the mail
+  // These two do not take the one turn; a short story plays in a loop while they are in view (drag still turns them).
+  // anim(v, t): the pose at time t (s) of the loop. fit: loop times whose poses the framing must hold.
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const easeIn = (u) => { u = clamp01(u); return u * u * u; };
+  const backOut = (u, s = 1.5) => { u = clamp01(u) - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
+  const bump = (u) => (u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u));
+  const bbox = (o) => o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox);
+  // a matte material lit in real time (no bake), with the page grade: the sheet of the mail
+  const liveMat = (color, rough, clip) => {
+    const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, transparent: true, clippingPlanes: clip });
+    m.onBeforeCompile = (s) => {
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GRADE)
+        .replace('#include <colorspace_fragment>', '#include <colorspace_fragment>\ngl_FragColor.rgb = pageGrade( gl_FragColor.rgb );');
+    };
+    m.customProgramCacheKey = () => 'live-graded';
+    return m;
+  };
+  const LOOPS = {
+    // the three boxes are ticked one after another: each tick grows from its corner with a small overshoot and the
+    // box dips; all three hold, then clear together, and it starts again
+    check: {
+      T: 5.0, fit: [3.5],
+      setup(v, root) {
+        const find = (n) => root.getObjectByName(n) || root.getObjectByName(n.replace(/(\d{3})$/, '.$1'));
+        const t0 = find('tick'), t1 = find('tick001');
+        const boxes = ['box', 'box001', 'box002'].map(find);
+        if (!t0 || !t1 || boxes.some((b) => !b)) return;
+        // the model has no tick on the third box: a copy of the second, one row further
+        const t2 = t1.clone();
+        t2.material = v.mk('orange-plastic');
+        t2.position.add(t1.position).sub(t0.position);
+        t1.parent.add(t2);
+        // each tick grows from the lower corner of its short stroke
+        const CORNER = new THREE.Vector3(-0.0165, -0.011, 0.0423);
+        v.ticks = [t0, t1, t2].map((t, i) => {
+          const p = new THREE.Group();
+          t.parent.add(p);
+          p.position.copy(t.position).add(CORNER);
+          p.add(t);
+          t.position.copy(CORNER).negate();
+          return { p, y: p.position.y, box: boxes[i], by: boxes[i].position.y };
+        });
+      },
+      anim(v, t) {
+        if (!v.ticks) return;
+        v.ticks.forEach((k, i) => {
+          const on = 0.35 + i * 0.62;
+          let g = t < on ? 0 : backOut((t - on) / 0.46);
+          g *= 1 - easeIn((t - 3.95 - i * 0.08) / 0.32);
+          k.p.scale.setScalar(Math.max(g, 1e-4));
+          k.p.visible = g > 1e-3;
+          const d = -0.007 * bump((t - on + 0.04) / 0.36);
+          k.p.position.y = k.y + d;
+          k.box.position.y = k.by + d;
+        });
+      },
+    },
+    // the flap opens with its seal, a sheet slides in, the flap shuts and the seal is pressed down (a small squash),
+    // the envelope slides off a little as it is sent and comes back
+    mail: {
+      T: 6.0, fit: [0, 0.85, 1.25, 4.5],
+      setup(v, root) {
+        const flap = root.getObjectByName('flap'), seal = root.getObjectByName('seal'), env = root.getObjectByName('envelope');
+        if (!flap || !seal || !env) return;
+        const g = bbox(flap);
+        // the hinge: the wide back edge of the flap, on the top face of the envelope
+        const hinge = new THREE.Group();
+        flap.parent.add(hinge);
+        hinge.position.set(flap.position.x, flap.position.y + g.min.y, flap.position.z + g.min.z);
+        hinge.add(flap);
+        flap.position.set(0, -g.min.y, -g.min.z);
+        hinge.attach(seal);
+        const top = env.position.y + bbox(env).max.y;
+        // under the open flap: the inside of the envelope, a thin grey shape (the bake there is dark), round at the
+        // tip where the seal sat
+        const pocketM = liveMat(lin(0.74, 0.74, 0.74), 0.7);
+        pocketM.transparent = false;
+        const pocket = new THREE.Group();
+        const tri = new THREE.Mesh(flap.geometry, pocketM);
+        tri.position.copy(hinge.position).add(flap.position);
+        tri.scale.y = 0.15;
+        tri.position.y = top + 0.0006 - g.min.y * 0.15;
+        const sb = bbox(seal);
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(sb.max.x * 1.08, sb.max.x * 1.08, 0.0012, 48), pocketM);
+        disc.position.set(seal.position.x, top + 0.0006, seal.position.z + hinge.position.z);
+        pocket.add(tri, disc);
+        hinge.parent.add(pocket);
+        // the sheet is cut at the top face of the envelope (it goes inside)
+        const plane = new THREE.Plane();
+        const sheetM = liveMat(lin(1, 1, 0.995), 0.75, [plane]);
+        sheetM.emissive = lin(0.16, 0.16, 0.16);
+        const lineM = liveMat(lin(0.42, 0.42, 0.42), 0.6, [plane]);
+        const SH = 0.36;
+        const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.6, SH, 0.005), sheetM);
+        [[0.42, 0.11], [0.42, 0.07], [0.3, 0.03], [0.42, -0.01], [0.24, -0.05]].forEach(([w, y]) => {
+          const l = new THREE.Mesh(new THREE.BoxGeometry(w, 0.016, 0.002), lineM);
+          l.position.set(-0.23 + w / 2, y, 0.0035);
+          sheet.add(l);
+        });
+        // it leans back towards the camera and slides along its own height into the opening at the hinge
+        sheet.rotation.x = THREE.MathUtils.degToRad(-30);
+        hinge.parent.add(sheet);
+        const axis = new THREE.Vector3(0, 1, 0).applyEuler(sheet.rotation);
+        v.mail = { hinge, seal, sy: seal.position.y, sh: bbox(seal).max.y, sheet, sheetM, lineM, plane, top, pocket, axis, SH,
+          base: new THREE.Vector3(0, top, hinge.position.z + 0.06), env, flapMat: flap.material, sealMat: seal.material };
+      },
+      anim(v, t) {
+        const M = v.mail;
+        if (!M) return;
+        // the flap: opens 0.4-1.3 s; shuts 2.5-3.15 s, faster at the end; open, it is lit in real time only
+        const c = clamp01((t - 2.5) / 0.65);
+        const a = t < 2.5 ? ease((t - 0.4) / 0.9) : 1 - c * c * (2 - c) * 0.5 - c * c * 0.5;
+        // the seal is pressed down as the flap shuts (3.15-3.5 s): squash about its bottom
+        const press = bump((t - 3.13) / 0.36);
+        M.seal.scale.set(1 + 0.16 * press, 1 - 0.32 * press, 1 + 0.16 * press);
+        M.seal.position.y = M.sy - M.sh * 0.32 * press;
+        M.hinge.rotation.x = -THREE.MathUtils.degToRad(158) * a;
+        M.flapMat.userData.live = M.sealMat.userData.live = smooth(0.05, 0.4, a);
+        M.pocket.visible = a > 0.004;
+        // the sheet: comes in from above (1.15-1.45 s) and slides down into the envelope (1.2-2.45 s)
+        const s = ease((t - 1.2) / 1.25);
+        const fade = clamp01((t - 1.15) / 0.3) * (t > 2.45 ? 0 : 1);
+        M.sheet.visible = fade > 0;
+        M.sheet.position.copy(M.axis).multiplyScalar(M.SH / 2 + 0.03 - (M.SH + 0.06) * s).add(M.base);
+        M.sheetM.opacity = M.lineM.opacity = fade;
+        // the pressed seal: the envelope gives a little; sent: it slides off and comes back (4.0-5.2 s)
+        const up = t < 4.5 ? ease((t - 4.0) / 0.5) : 1 - ease((t - 4.5) / 0.7);
+        v.idle.position.set(0.09 * up, -0.005 * press, -0.035 * up);
+        // the shadow goes along
+        if (v.floor) {
+          if (v.floorAt === undefined) v.floorAt = v.floor.position.clone();
+          v.floor.position.copy(tV.copy(v.idle.position).setY(0).applyQuaternion(v.q)).add(v.floorAt);
+        }
+      },
+      frame(v) {
+        // the cut plane follows the top face of the envelope as the object turns
+        const M = v.mail;
+        if (!M) return;
+        M.env.parent.updateWorldMatrix(true, false);
+        M.plane.setFromNormalAndCoplanarPoint(UP, tV.set(0, M.top - 0.001, 0)).applyMatrix4(M.env.parent.matrixWorld);
+      },
+    },
+  };
+  renderer.localClippingEnabled = true;
+
+  // framing: the object and its shadow in the middle of the figure, about three quarters of it
+  // (a small render of the poses in LOOPS[name].fit; the box of its drawn pixels)
+  function fit(v, L) {
+    const W = 320, H = Math.round(W / v.aspect);
+    const rt = new THREE.WebGLRenderTarget(W, H);
+    const px = new Uint8Array(W * H * 4);
+    const boxes = [];
+    for (const t of L.fit) {
+      let x0 = W, x1 = -1, y0 = H, y1 = -1;
+      v.at = t;
+      step(v, 0, performance.now());
+      renderer.setRenderTarget(rt);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+      renderer.clear();
+      renderer.render(v.scene, v.cam);
+      renderer.readRenderTargetPixels(rt, 0, 0, W, H, px);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (px[(y * W + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      // as fractions of the frame, top down (the rows of the render target run bottom up)
+      if (x1 >= 0) boxes.push([x0 / W, 1 - (y1 + 1) / H, (x1 + 1) / W, 1 - y0 / H]);
+    }
+    renderer.setRenderTarget(null);
+    rt.dispose();
+    if (!boxes.length) return;
+    // the first pose (the one at rest) sits in the middle; the other poses must stay in the frame
+    const [b0] = boxes;
+    const cx = (b0[0] + b0[2]) / 2, cy = (b0[1] + b0[3]) / 2;
+    let z = Math.min(0.78 / (b0[2] - b0[0]), 0.74 / (b0[3] - b0[1]), 1.8);
+    for (const b of boxes) z = Math.min(z, 0.47 / Math.max(cx - b[0], b[2] - cx, cy - b[1], b[3] - cy));
+    const FW = 1000, FH = 1000 / v.aspect;
+    v.cam.setViewOffset(FW, FH, cx * FW - FW / z / 2, cy * FH - FH / z / 2, FW / z, FH / z);
+  }
+
   // ---------------------------------------------------------------- views
   const views = [];
   const tV = new THREE.Vector3(), tQ = new THREE.Quaternion(), qAll = new THREE.Quaternion(), up = new THREE.Vector3();
@@ -197,16 +385,22 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     const maps = { sun, amb };
     v.mats = [];
     let floorMesh = null;
-    root.traverse((o) => {
-      if (!o.isMesh) return;
-      const mn = ((o.material && o.material.name) || '').replace(/\.\d+$/, '');
-      if (mn === 'floor-shadow') { floorMesh = o; return; }
+    const mk = (mn) => {
       const orange = mn.startsWith('orange');
       const u = { uFreeSun: { value: 0 }, uFreeAmb: { value: 0 },
         uAmbScale: { value: Math.PI * (orange ? info.glassMax : info.ambMax) },
         uGlow: { value: GLOW }, uGlassCap: { value: GLASS_CAP } };
-      o.material = bakedMaterial(orange ? ORANGE : (MATS[mn] || MATS['satin-white']), maps, u, orange);
-      v.mats.push(o.material);
+      const m = bakedMaterial(orange ? ORANGE : (MATS[mn] || MATS['satin-white']), maps, u, orange, (v.name === 'check' || v.name === 'mail') && !orange);
+      m.userData.live = 0;
+      v.mats.push(m);
+      return m;
+    };
+    v.mk = mk;
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const mn = ((o.material && o.material.name) || '').replace(/\.\d+$/, '');
+      if (mn === 'floor-shadow') { floorMesh = o; return; }
+      o.material = mk(mn);
       // the level's bubble runs inside the clear vial: drawn over it
       if (mn === 'bubble') {
         o.material = new THREE.MeshBasicMaterial({ color: lin(1.0, 0.78, 0.5), transparent: true, opacity: 0.55, depthTest: false });
@@ -225,6 +419,8 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
       v.bubble = root.getObjectByName('bubble');
       if (v.bubble) v.bubbleX = v.bubble.position.x;
     }
+    // the clipboard ticks its boxes, the envelope takes a sheet and is sealed (loops, below)
+    if (LOOPS[v.name]) LOOPS[v.name].setup(v, root);
 
     // turn about the middle of the object
     root.updateMatrixWorld(true);
@@ -260,6 +456,8 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     await renderer.compileAsync(scene, cam);
     await calm(urgent);
     resize(v);
+    const L = LOOPS[v.name];
+    if (L) { fit(v, L); v.at = reduce ? L.fit[0] : 0; }
     v.ready = true;
     step(v, 0, performance.now());
     draw(v);
@@ -344,6 +542,7 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
 
   // one full turn about the vertical (in view, on hover, on a tap), as the sprites did
   function turn(v) {
+    if (LOOPS[v.name]) return;
     if (!v.ready) { v.turnWanted = true; return; }
     if (v.turnT) return;
     v.turnT = performance.now();
@@ -376,6 +575,11 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
       else { yaw = 2 * Math.PI * (1 - Math.pow(1 - k, 3)); moving = true; }
     }
     v.idle.rotation.set(0, yaw, 0);
+    const L = LOOPS[v.name];
+    if (L) {
+      if (!reduce) { v.at = (v.at + dt) % L.T; moving = true; }
+      L.anim(v, v.at);
+    }
     if (v.lift && !reduce) {
       const t = ((now / 1000) / 3) % 1;
       const a = t < 0.6 ? ease((t - 0.18) / 0.2) : 1 - ease((t - 0.6) / 0.16);
@@ -389,12 +593,16 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     const ang = 2 * Math.acos(Math.min(1, Math.abs(qAll.w)));
     up.copy(UP).applyQuaternion(qAll);
     const fSun = smooth(0.1, 0.7, ang), fAmb = smooth(0.12, 0.8, Math.acos(Math.min(1, up.y)));
-    for (const m of v.mats) { m.userData.u.uFreeSun.value = fSun; m.userData.u.uFreeAmb.value = fAmb; }
+    for (const m of v.mats) {
+      const k = m.userData.live || 0;
+      m.userData.u.uFreeSun.value = Math.max(fSun, k); m.userData.u.uFreeAmb.value = Math.max(fAmb, k); m.userData.u.uLive.value = k;
+    }
     // a turned object stays on the floor: its lowest box corner never goes below it
     let low = 0;
     for (const c of v.corners) low = Math.min(low, tV.copy(c).applyQuaternion(qAll).y);
     v.spinner.position.y = v.rest.y + Math.max(0, v.restLow - low);
     if (v.floor) v.floor.material.opacity = 1 - 0.75 * fSun;
+    if (L && L.frame) { v.spinner.updateMatrixWorld(true); L.frame(v); }
     return moving;
   }
 
@@ -462,7 +670,7 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     fig.insertBefore(canvas, fig.querySelector('.badge'));
     const v = { name, fig, canvas, ctx: canvas.getContext('2d'), aspect: sq ? 1 : 640 / 462, idx: i,
       q: new THREE.Quaternion(), omega: new THREE.Vector3(), grab: false, lastTouch: -1e9, turnT: 0,
-      ready: false, visible: false, near: false, dirty: true, shown: false, loading: false, introDone: false };
+      ready: false, visible: false, near: false, dirty: true, shown: false, loading: false, introDone: false, at: 0 };
     views.push(v);
     queue.push(v);
     bindInput(v);

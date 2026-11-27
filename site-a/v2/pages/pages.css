@@ -190,8 +190,8 @@
 .fields { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .fields label { display: flex; flex-direction: column; gap: 6px; }
 .fields .wide { grid-column: 1 / -1; }
-.fields span, .calc label > span, .seg-field > span { font-family: var(--mono); font-size: 10.5px; line-height: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
-.fields input, .fields textarea, .calc input {
+.fields span, .sl label, .seg-field > span { font-family: var(--mono); font-size: 10.5px; line-height: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.fields input, .fields textarea {
   width: 100%;
   font: inherit;
   font-size: 16px;
@@ -205,7 +205,7 @@
   transition: box-shadow .2s ease;
 }
 .fields textarea { resize: vertical; min-height: 140px; }
-.fields input:focus, .fields textarea:focus, .calc input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--orange); }
+.fields input:focus, .fields textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--orange); }
 .fields [aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #D24B3A; }
 .form-end { margin-top: 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .form-end .btn { margin: 0; padding: 0 40px; }
@@ -218,9 +218,66 @@
 .calc-in { grid-column: 1 / span 7; display: grid; gap: 16px; }
 .calc fieldset { margin: 0; padding: 22px 22px 18px; border: 0; border-radius: 22px; background: var(--paper-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
 .calc legend { float: left; width: 100%; grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 4px; font-size: 17px; line-height: 22px; font-weight: 500; letter-spacing: -.012em; }
-.calc label { display: flex; flex-direction: column; gap: 6px; }
-.calc label i { font-style: normal; opacity: .7; text-transform: none; letter-spacing: 0; }
-.calc input { font-variant-numeric: tabular-nums; }
+.sl label i { font-style: normal; opacity: .7; text-transform: none; letter-spacing: 0; }
+
+/* sliders: the value sits big above a thin track; orange fills up to the thumb */
+.sl { min-width: 0; display: flex; flex-direction: column; --f: 0; --th: 26px; }
+.sl-head { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.sl-val, .sl-edit {
+  min-width: 0;
+  font: inherit;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.sl-val { padding: 0 6px; margin-left: -6px; border: 0; border-radius: 8px; background: none; cursor: text; white-space: nowrap; transition: background-color .2s ease; }
+.sl-val:hover { background: rgba(255, 255, 255, .8); }
+.sl-val:focus-visible, .sl-step button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.sl.is-zero .sl-val { color: var(--ink-2); }
+.sl-edit { width: 9ch; padding: 0 6px; margin-left: -6px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--orange); outline: none; }
+.sl-step { flex: none; display: inline-flex; gap: 6px; }
+.sl-step button {
+  width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 100px;
+  display: grid; place-items: center;
+  font: inherit; font-size: 17px; line-height: 1; color: var(--ink-2);
+  background: #fff; box-shadow: inset 0 0 0 1px var(--hair);
+  cursor: pointer; touch-action: manipulation;
+  transition: color .2s ease, box-shadow .2s ease;
+}
+.sl-step button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair-2); }
+.sl input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 44px; margin: 0; padding: 0;
+  background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sl input[type=range]:focus { outline: none; }
+.sl input[type=range]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255, 178, 36, .95), var(--orange)) 0 0 / calc(var(--th) / 2 + (100% - var(--th)) * var(--f)) 100% no-repeat, var(--hair-2);
+}
+.sl input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; margin-top: -11px;
+  border: 0; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hair), 0 2px 6px rgba(17, 24, 28, .16), 0 6px 16px rgba(17, 24, 28, .08);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.sl input[type=range]:active::-webkit-slider-thumb { transform: scale(1.08); }
+.sl input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--hair), 0 0 0 5px rgba(255, 130, 0, .35), 0 2px 6px rgba(17, 24, 28, .16); }
+.sl input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: var(--hair-2); }
+.sl input[type=range]::-moz-range-progress { height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(255, 178, 36, .95), var(--orange)); }
+.sl input[type=range]::-moz-range-thumb {
+  width: 26px; height: 26px;
+  border: 0; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hair), 0 2px 6px rgba(17, 24, 28, .16), 0 6px 16px rgba(17, 24, 28, .08);
+}
+.sl input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--hair), 0 0 0 5px rgba(255, 130, 0, .35), 0 2px 6px rgba(17, 24, 28, .16); }
 .calc .hint { grid-column: 1 / -1; margin-top: 0; }
 .num-chip { height: 24px; padding: 0 9px; border-radius: 100px; display: inline-flex; align-items: center; font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .03em; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
 .seg-field { display: flex; flex-direction: column; gap: 6px; }
@@ -419,7 +476,13 @@ html .page .card h2, html .page .card h3, html .page .tool-cards h3 {
   .form h2 { font-size: 28px !important; }
   .fields { grid-template-columns: 1fr; }
   .page .calc-title { font-size: 18px !important; line-height: 25px !important; }
-  .calc fieldset { grid-template-columns: 1fr; padding: 18px 16px 14px; }
+  .calc fieldset { grid-template-columns: 1fr; padding: 18px 16px 14px; gap: 10px; }
+  .sl input[type=range]::-webkit-slider-thumb { width: 30px; height: 30px; margin-top: -13px; }
+  .sl input[type=range]::-moz-range-thumb { width: 30px; height: 30px; }
+  .sl { --th: 30px; }
+  .sl input[type=range] { height: 48px; }
+  .sl-step button { width: 40px; height: 40px; font-size: 19px; }
+  .seg-field .billing button { height: 44px; padding: 0 20px; }
   .calc-rate strong, .check-count strong { font-size: 48px; }
   .check-groups { grid-template-columns: 1fr; }
   .tool-cards, .cards { grid-template-columns: 1fr; gap: 32px; }

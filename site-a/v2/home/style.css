@@ -1421,7 +1421,7 @@ h3 { margin: 0; font-weight: 500; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2.2 / 1;
+  aspect-ratio: 3.6 / 1;
   object-fit: cover;
   object-position: 50% 100%;
   background: #EDEDEC;
@@ -1449,7 +1449,7 @@ h3 { margin: 0; font-weight: 500; }
 @media (max-width: 760px) {
   .closing { padding-top: 0; }
   .closing-copy { padding: 64px 20px 8px; }
-  .closing-video { aspect-ratio: 2 / 1; }
+  .closing-video { aspect-ratio: 2.5 / 1; }
   .flow { bottom: 10px; height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {

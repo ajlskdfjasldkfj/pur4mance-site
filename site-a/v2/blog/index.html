@@ -14,7 +14,9 @@
 <script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
 <link rel="stylesheet" href="../home/style.css">
 <link rel="stylesheet" href="../pages/pages.css">
+<link rel="stylesheet" href="../pages/article.css">
 <script src="../pages/pages.js" defer></script>
+<script src="../pages/article.js" defer></script>
 <script src="../home/main.js" defer></script>
 </head>
 <body class="page page-blog">
@@ -39,109 +41,138 @@
 
 <main>
 
-<section class="sec p-hero p-hero-text" aria-labelledby="page-title">
+<section class="sec p-hero p-hero-text bl-hero" aria-labelledby="page-title">
   <div class="p-copy">
     <h1 id="page-title">Manufacturing knowledge and calculation tips</h1>
     <p class="p-lede">Process and manufacturing knowledge.</p>
   </div>
 </section>
 
-<section class="sec blog-list" aria-label="Articles">
-  <ul class="cards">
-    <li class="card">
+<section class="sec bl-feat-sec" aria-label="Latest article">
+  <ul class="bl-feat">
+    <li class="ar-card is-feat">
       <a href="../blog/tolerances-and-their-impact-on-manufacturing-cost/">
-        <figure class="plate proc"><img src="../pages/media/inspection.jpg" width="800" height="800" loading="lazy" alt="Tolerances and Their Impact on Manufacturing Cost: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/inspection.mp4"></video></figure>
-        <time datetime="2026-10-20">20 October 2026</time>
-        <h2>Tolerances and Their Impact on Manufacturing Cost</h2>
-        <p>Tight tolerances and fine finishes drive manufacturing costs. What IT grades, Ra and Rz mean and which values suit which part.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:52%;--cy:48%;--z:1.5;--vb:inset(16.0% 16.0% 17.3% 17.3%)"><img src="../pages/media/inspection.jpg" width="800" height="800" loading="lazy" alt="Tolerances and Their Impact on Manufacturing Cost: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/inspection.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-10-20">20 October 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>4</b> min read</span></p>
+          <h2>Tolerances and Their Impact on Manufacturing Cost</h2>
+          <p class="ar-card-sum">Tight tolerances and fine finishes drive manufacturing costs. What IT grades, Ra and Rz mean and which values suit which part.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+  </ul>
+</section>
+
+<section class="sec bl-list" aria-label="Articles">
+  <ul class="ar-cards bl-cards">
+    <li class="ar-card ">
       <a href="../blog/calculating-multi-stage-manufacturing-correctly/">
-        <figure class="plate proc"><img src="../pages/media/blasting.jpg" width="800" height="800" loading="lazy" alt="Calculating Multi-Stage Manufacturing Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/blasting.mp4"></video></figure>
-        <time datetime="2026-10-01">1 October 2026</time>
-        <h2>Calculating Multi-Stage Manufacturing Correctly</h2>
-        <p>Parts often pass through multiple manufacturing stages. How to capture each stage&#x27;s cost and combine them into a reliable unit price.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:52%;--cy:34%;--z:1.0;--vb:inset(0.0% 0.0% 0.0% 0.0%)"><img src="../pages/media/blasting.jpg" width="800" height="800" loading="lazy" alt="Calculating Multi-Stage Manufacturing Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/blasting.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-10-01">1 October 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>Calculating Multi-Stage Manufacturing Correctly</h2>
+          <p class="ar-card-sum">Parts often pass through multiple manufacturing stages. How to capture each stage&#x27;s cost and combine them into a reliable unit price.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/heat-treatment-in-manufacturing-cost-estimation/">
-        <figure class="plate proc"><img src="../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/heat_treatment.mp4"></video></figure>
-        <time datetime="2026-09-30">30 September 2026</time>
-        <h2>Heat Treatment in Manufacturing Cost Estimation</h2>
-        <p>Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:36%;--cy:42%;--z:1.5;--vb:inset(14.0% 21.3% 19.3% 12.0%)"><img src="../pages/media/heat_treatment.jpg" width="800" height="800" loading="lazy" alt="Heat Treatment in Manufacturing Cost Estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/heat_treatment.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-09-30">30 September 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h2>Heat Treatment in Manufacturing Cost Estimation</h2>
+          <p class="ar-card-sum">Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/scrap-rates-cost-estimation/">
-        <figure class="plate proc"><img src="../pages/media/xray.jpg" width="800" height="800" loading="lazy" alt="Scrap rates cost estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/xray.mp4"></video></figure>
-        <time datetime="2026-07-26">26 July 2026</time>
-        <h2>Scrap rates cost estimation</h2>
-        <p>Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:52%;--cy:46%;--z:1.35;--vb:inset(11.9% 12.4% 14.0% 13.5%)"><img src="../pages/media/xray.jpg" width="800" height="800" loading="lazy" alt="Scrap rates cost estimation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/xray.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-26">26 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>Scrap rates cost estimation</h2>
+          <p class="ar-card-sum">Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/understanding-batch-size-effects-in-manufacturing/">
-        <figure class="plate proc"><img src="../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/injection_molding.mp4"></video></figure>
-        <time datetime="2026-07-18">18 July 2026</time>
-        <h2>Understanding Batch Size Effects in Manufacturing</h2>
-        <p>Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:60%;--cy:50%;--z:1.0;--vb:inset(0.0% 0.0% 0.0% 0.0%)"><img src="../pages/media/injection_molding.jpg" width="800" height="800" loading="lazy" alt="Understanding Batch Size Effects in Manufacturing: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/injection_molding.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-18">18 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>Understanding Batch Size Effects in Manufacturing</h2>
+          <p class="ar-card-sum">Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/cnc-turning-vs-cnc-milling-when-to-use-which/">
-        <figure class="plate proc"><img src="../pages/media/machining.jpg" width="800" height="800" loading="lazy" alt="CNC Turning vs. CNC Milling: When to Use Which?: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/machining.mp4"></video></figure>
-        <time datetime="2026-07-05">5 July 2026</time>
-        <h2>CNC Turning vs. CNC Milling: When to Use Which?</h2>
-        <p>Turning or milling? When each machining process is more economical and where the limits lie.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:56%;--cy:44%;--z:1.2;--vb:inset(7.3% 7.3% 9.3% 9.3%)"><img src="../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC Turning vs. CNC Milling: When to Use Which?: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/turning.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-05">5 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>CNC Turning vs. CNC Milling: When to Use Which?</h2>
+          <p class="ar-card-sum">Turning or milling? When each machining process is more economical and where the limits lie.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/sawing-or-shearing-separation-methods/">
-        <figure class="plate proc"><img src="../pages/media/sawing.jpg" width="800" height="800" loading="lazy" alt="Sawing or Shearing: Separation Methods: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sawing.mp4"></video></figure>
-        <time datetime="2026-06-27">27 June 2026</time>
-        <h2>Sawing or Shearing: Separation Methods</h2>
-        <p>Sawing or shearing? When each separation method is economical. Material loss, speed, and process limits compared.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:74%;--cy:26%;--z:1.7;--vb:inset(10.7% 10.7% 30.5% 30.5%)"><img src="../pages/media/sawing.jpg" width="800" height="800" loading="lazy" alt="Sawing or Shearing: Separation Methods: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sawing.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-27">27 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h2>Sawing or Shearing: Separation Methods</h2>
+          <p class="ar-card-sum">Sawing or shearing? When each separation method is economical. Material loss, speed, and process limits compared.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/electroplating-what-surface-treatment-costs/">
-        <figure class="plate proc"><img src="../pages/media/galvanizing.jpg" width="800" height="800" loading="lazy" alt="Electroplating: What Surface Treatment Costs: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/galvanizing.mp4"></video></figure>
-        <time datetime="2026-06-21">21 June 2026</time>
-        <h2>Electroplating: What Surface Treatment Costs</h2>
-        <p>Zinc plating, nickel plating, anodizing: which cost factors matter in electroplating and how to calculate them.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:55%;--cy:62%;--z:1.6;--vb:inset(23.2% 16.9% 14.2% 20.6%)"><img src="../pages/media/galvanizing.jpg" width="800" height="800" loading="lazy" alt="Electroplating: What Surface Treatment Costs: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/galvanizing.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-21">21 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>Electroplating: What Surface Treatment Costs</h2>
+          <p class="ar-card-sum">Zinc plating, nickel plating, anodizing: which cost factors matter in electroplating and how to calculate them.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/deep-drawing-calculating-costs-correctly/">
-        <figure class="plate proc"><img src="../pages/media/deep_drawing.jpg" width="800" height="800" loading="lazy" alt="Deep Drawing: Calculating Costs Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/deep_drawing.mp4"></video></figure>
-        <time datetime="2026-06-15">15 June 2026</time>
-        <h2>Deep Drawing: Calculating Costs Correctly</h2>
-        <p>What influences deep drawing costs? Tooling, drawing stages, material, and batch size effects explained.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:58%;--z:1.0;--vb:inset(0.0% 0.0% 0.0% 0.0%)"><img src="../pages/media/deep_drawing.jpg" width="800" height="800" loading="lazy" alt="Deep Drawing: Calculating Costs Correctly: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/deep_drawing.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-15">15 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>Deep Drawing: Calculating Costs Correctly</h2>
+          <p class="ar-card-sum">What influences deep drawing costs? Tooling, drawing stages, material, and batch size effects explained.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/sand-casting-when-the-process-pays-off/">
-        <figure class="plate proc"><img src="../pages/media/sand_casting.jpg" width="800" height="800" loading="lazy" alt="Sand Casting: When the Process Pays Off: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sand_casting.mp4"></video></figure>
-        <time datetime="2026-06-13">13 June 2026</time>
-        <h2>Sand Casting: When the Process Pays Off</h2>
-        <p>Sand casting is one of the oldest casting methods and still one of the most versatile. The key advantage over die casting: significantly lower tooling costs.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:62%;--cy:40%;--z:1.2;--vb:inset(6.7% 6.3% 10.0% 10.3%)"><img src="../pages/media/sand_casting.jpg" width="800" height="800" loading="lazy" alt="Sand Casting: When the Process Pays Off: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sand_casting.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-13">13 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h2>Sand Casting: When the Process Pays Off</h2>
+          <p class="ar-card-sum">Sand casting is one of the oldest casting methods and still one of the most versatile. The key advantage over die casting: significantly lower tooling costs.</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/cnc-turning-cost-drivers-and-calculation/">
-        <figure class="plate proc"><img src="../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC Turning: Cost Drivers and Calculation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/turning.mp4"></video></figure>
-        <time datetime="2026-06-10">10 June 2026</time>
-        <h2>CNC Turning: Cost Drivers and Calculation</h2>
-        <p>CNC turning is one of the most widely used manufacturing processes for rotationally symmetric parts. But what actually determines the price?</p>
+        <figure class="plate proc ar-m r-card" style="--cx:56%;--cy:44%;--z:1.25;--vb:inset(8.8% 8.8% 11.2% 11.2%)"><img src="../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC Turning: Cost Drivers and Calculation: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/turning.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-10">10 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h2>CNC Turning: Cost Drivers and Calculation</h2>
+          <p class="ar-card-sum">CNC turning is one of the most widely used manufacturing processes for rotationally symmetric parts. But what actually determines the price?</p>
+        </div>
       </a>
     </li>
-    <li class="card">
+    <li class="ar-card ">
       <a href="../blog/forging-cost-drivers-what-shapes-the-unit-price/">
-        <figure class="plate proc"><img src="../pages/media/forging.jpg" width="800" height="800" loading="lazy" alt="Forging Cost Drivers: What Shapes the Unit Price: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/forging.mp4"></video></figure>
-        <time datetime="2026-06-09">9 June 2026</time>
-        <h2>Forging Cost Drivers: What Shapes the Unit Price</h2>
-        <p>What drives forging costs? Material utilization, die life, and tolerances explained for cost engineers.</p>
+        <figure class="plate proc ar-m r-card" style="--cx:48%;--cy:46%;--z:1.0;--vb:inset(0.0% 0.0% 0.0% 0.0%)"><img src="../pages/media/forging.jpg" width="800" height="800" loading="lazy" alt="Forging Cost Drivers: What Shapes the Unit Price: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/forging.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-09">9 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h2>Forging Cost Drivers: What Shapes the Unit Price</h2>
+          <p class="ar-card-sum">What drives forging costs? Material utilization, die life, and tolerances explained for cost engineers.</p>
+        </div>
       </a>
     </li>
   </ul>

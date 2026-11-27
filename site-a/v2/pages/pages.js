@@ -44,11 +44,83 @@
     };
     const shiftBtns = $$('[data-shifts]', calc);
     let shifts = 2;
-    shiftBtns.forEach((b) => b.addEventListener('click', () => { shifts = Number(b.dataset.shifts); press(shiftBtns, b); run(); }));
+    shiftBtns.forEach((b) => b.addEventListener('click', () => { shifts = Number(b.dataset.shifts); press(shiftBtns, b); update(); }));
+
+    // sliders: each one walks a list of values ("10000 5000 100000 ..." = from, step, up to, step, ..., max)
+    const round = (x) => Math.round(x * 1e6) / 1e6;
+    const sliders = $$('.sl', calc).map((el) => {
+      const range = $('input[type=range]', el);
+      const label = $('label', el);
+      const sc = el.dataset.scale.split(' ').map(Number);
+      const list = [sc[0]];
+      for (let i = 1; i < sc.length; i += 2) {
+        for (let x = list[list.length - 1]; x < sc[i + 1] - 1e-9;) { x = round(x + sc[i]); list.push(x); }
+      }
+      const dec = Math.max(0, ...sc.filter((_, i) => i % 2).map((st) => (String(st).split('.')[1] || '').length));
+      const fmt = el.dataset.fmt, unit = el.dataset.unit;
+      const nf = new Intl.NumberFormat('en-GB', { maximumFractionDigits: dec });
+      const show = (v) => (fmt === 'eur' ? (dec ? eur : eur0).format(v)
+        : fmt === 'pct' ? `${nf.format(v)}%` : unit ? `${nf.format(v)} ${unit}` : nf.format(v));
+      const near = (v) => list.reduce((best, x, i) => (Math.abs(x - v) < Math.abs(list[best] - v) ? i : best), 0);
+      const head = document.createElement('div');
+      head.className = 'sl-head';
+      head.innerHTML = '<button type="button" class="sl-val"></button>'
+        + '<span class="sl-step" aria-hidden="true"><button type="button" tabindex="-1" data-d="-1">−</button><button type="button" tabindex="-1" data-d="1">+</button></span>';
+      range.before(head);
+      const val = $('.sl-val', head);
+      label.id = `${range.id}-l`;
+      val.id = `${range.id}-v`;
+      val.setAttribute('aria-labelledby', `${label.id} ${val.id}`);
+      range.min = 0; range.max = list.length - 1; range.step = 1;
+      const s = { name: range.name, v: Number(el.dataset.v), min: list[0], max: list[list.length - 1] };
+      s.set = (v, idx) => {
+        s.v = Math.min(s.max, Math.max(s.min, v));
+        const i = idx ?? near(s.v);
+        range.value = i;
+        const text = show(s.v);
+        val.textContent = text;
+        range.setAttribute('aria-valuetext', text);
+        el.style.setProperty('--f', (i / (list.length - 1)).toFixed(4));
+        el.classList.toggle('is-zero', s.v === 0);
+      };
+      range.addEventListener('input', () => { const i = Number(range.value); s.set(list[i], i); update(); });
+      $$('[data-d]', head).forEach((b) => b.addEventListener('click', () => {
+        const d = Number(b.dataset.d);
+        const next = d > 0 ? list.find((x) => x > s.v + 1e-9) : [...list].reverse().find((x) => x < s.v - 1e-9);
+        if (next !== undefined) { s.set(next); update(); }
+      }));
+      // fine-tuning: tap the value to type an exact one
+      val.addEventListener('click', () => {
+        const ed = document.createElement('input');
+        ed.className = 'sl-edit';
+        ed.setAttribute('inputmode', 'decimal');
+        ed.setAttribute('aria-labelledby', label.id);
+        ed.value = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 6 }).format(s.v);
+        val.hidden = true;
+        val.after(ed);
+        ed.focus(); ed.select();
+        let done = false;
+        const close = (keep) => {
+          if (done) return;
+          done = true;
+          if (keep && ed.value.trim() !== '') { s.set(num(ed.value)); update(); }
+          ed.remove();
+          val.hidden = false;
+          val.focus();
+        };
+        ed.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); close(true); }
+          if (e.key === 'Escape') close(false);
+        });
+        ed.addEventListener('blur', () => close(true));
+      });
+      s.set(s.v);
+      return s;
+    });
     const out = (k) => $(`[data-out="${k}"]`, calc);
     const LEVELS = [50, 60, 70, 80, 90];
     const run = () => {
-      const v = Object.fromEntries($$('input', calc).map((i) => [i.name, num(i.value)]));
+      const v = Object.fromEntries(sliders.map((x) => [x.name, x.v]));
       const hoursAt = (u) => shifts * v.days * v.hours * u / 100;
       const H = hoursAt(v.util);
       const costs = [
@@ -84,8 +156,6 @@
         return `<tr${u === v.util ? ' class="is-now"' : ''}><td>${int.format(u)}%</td><td>${eur.format(r)} / h</td></tr>`;
       }).join('');
     };
-    calc.addEventListener('input', run);
-    run();
     // small screens: a pill with the rate while the inputs are in view and the result panel is not
     const pill = document.createElement('a');
     pill.className = 'calc-pill plastic';
@@ -93,9 +163,8 @@
     out('rate').closest('.calc-out').id = 'calc-result';
     document.body.append(pill);
     const paint = () => { pill.innerHTML = `Machine hour rate <b>${out('rate').textContent}</b>`; };
-    calc.addEventListener('input', paint);
-    shiftBtns.forEach((b) => b.addEventListener('click', paint));
-    paint();
+    function update() { run(); paint(); }
+    update();
     let inputsIn = false, resultIn = false;
     const show = () => pill.classList.toggle('is-on', inputsIn && !resultIn);
     new IntersectionObserver(([e]) => { inputsIn = e.isIntersecting; show(); }).observe($('.calc-in', calc));

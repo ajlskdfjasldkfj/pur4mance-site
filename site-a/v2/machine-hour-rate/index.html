@@ -47,7 +47,9 @@
       <li>Runs only in your browser</li>
     </ul>
   </div>
-  <div class="p-visual"><figure class="plate proc"><img src="../pages/media/machining.jpg" width="800" height="800" loading="lazy" alt="CNC machining centre: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/machining.mp4"></video></figure></div>
+  <div class="p-visual">
+    <figure class="obj3d p-obj p-obj-sq" data-spin="rate-hour" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/rate-hour-shadow.webp" width="900" height="900" alt=""><img class="o-body" src="../home/img/rate-hour-obj.webp" width="900" height="900" alt="A white stopwatch; one hour of its dial is an orange slice"></figure>
+  </div>
 </section>
 
 <section class="sec calc-sec" aria-labelledby="calc-title">
@@ -56,10 +58,10 @@
     <div class="calc-in">
       <fieldset>
         <legend><span class="num-chip">01</span>Machine</legend>
-        <label><span>Replacement value in €</span><input inputmode="decimal" name="value" value="350,000"></label>
-        <label><span>Useful life in years</span><input inputmode="decimal" name="life" value="10"></label>
-        <label><span>Residual value in € <i>optional</i></span><input inputmode="decimal" name="residual" value=""></label>
-        <label><span>Imputed interest in %</span><input inputmode="decimal" name="rate" value="6"></label>
+        <div class="sl" data-scale="10000 5000 100000 10000 500000 25000 1000000 50000 2000000" data-v="350000" data-fmt="eur"><label for="c-value">Replacement value in €</label><input type="range" id="c-value" name="value"></div>
+        <div class="sl" data-scale="1 1 30" data-v="10" data-fmt="unit" data-unit="years"><label for="c-life">Useful life in years</label><input type="range" id="c-life" name="life"></div>
+        <div class="sl" data-scale="0 5000 100000 10000 500000 25000 1000000" data-v="0" data-fmt="eur"><label for="c-residual">Residual value in € <i>optional</i></label><input type="range" id="c-residual" name="residual"></div>
+        <div class="sl" data-scale="0 0.5 15" data-v="6" data-fmt="pct"><label for="c-rate">Imputed interest in %</label><input type="range" id="c-rate" name="rate"></div>
         <p class="hint">The calculation uses the replacement value: what a comparable new machine costs today.</p>
       </fieldset>
       <fieldset>
@@ -71,31 +73,31 @@
             <button type="button" data-shifts="3" aria-pressed="false">3</button>
           </div>
         </div>
-        <label><span>Working days per year</span><input inputmode="decimal" name="days" value="220"></label>
-        <label><span>Hours per shift</span><input inputmode="decimal" name="hours" value="8"></label>
-        <label><span>Utilisation in %</span><input inputmode="decimal" name="util" value="75"></label>
+        <div class="sl" data-scale="100 1 365" data-v="220" data-fmt="unit" data-unit="days"><label for="c-days">Working days per year</label><input type="range" id="c-days" name="days"></div>
+        <div class="sl" data-scale="1 0.5 12" data-v="8" data-fmt="unit" data-unit="h"><label for="c-hours">Hours per shift</label><input type="range" id="c-hours" name="hours"></div>
+        <div class="sl" data-scale="10 1 100" data-v="75" data-fmt="pct"><label for="c-util">Utilisation in %</label><input type="range" id="c-util" name="util"></div>
         <p class="hint">Share of shift time in which the machine produces. Downtime, maintenance and idle time without orders do not count.</p>
         <p class="calc-hours" data-out="hoursLine"></p>
       </fieldset>
       <fieldset>
         <legend><span class="num-chip">03</span>Floor space and energy</legend>
-        <label><span>Floor space in m²</span><input inputmode="decimal" name="area" value="30"></label>
-        <label><span>Space cost in € per m² and month</span><input inputmode="decimal" name="rent" value="8"></label>
-        <label><span>Connected load in kW</span><input inputmode="decimal" name="kw" value="30"></label>
-        <label><span>Average load in % of that</span><input inputmode="decimal" name="load" value="50"></label>
-        <label><span>Electricity in € per kWh</span><input inputmode="decimal" name="price" value="0.20"></label>
+        <div class="sl" data-scale="1 1 50 5 200 10 500" data-v="30" data-fmt="unit" data-unit="m²"><label for="c-area">Floor space in m²</label><input type="range" id="c-area" name="area"></div>
+        <div class="sl" data-scale="0 0.5 30" data-v="8" data-fmt="eur"><label for="c-rent">Space cost in € per m² and month</label><input type="range" id="c-rent" name="rent"></div>
+        <div class="sl" data-scale="1 1 50 5 200 10 500" data-v="30" data-fmt="unit" data-unit="kW"><label for="c-kw">Connected load in kW</label><input type="range" id="c-kw" name="kw"></div>
+        <div class="sl" data-scale="0 5 100" data-v="50" data-fmt="pct"><label for="c-load">Average load in % of that</label><input type="range" id="c-load" name="load"></div>
+        <div class="sl" data-scale="0.05 0.01 0.6" data-v="0.2" data-fmt="eur"><label for="c-price">Electricity in € per kWh</label><input type="range" id="c-price" name="price"></div>
         <p class="hint">Including operating and storage space around the machine.</p>
       </fieldset>
       <fieldset>
         <legend><span class="num-chip">04</span>Maintenance and other</legend>
-        <label><span>Maintenance in % per year</span><input inputmode="decimal" name="maint" value="4"></label>
-        <label><span>Other costs in € per year <i>optional</i></span><input inputmode="decimal" name="other" value="3,000"></label>
+        <div class="sl" data-scale="0 0.5 15" data-v="4" data-fmt="pct"><label for="c-maint">Maintenance in % per year</label><input type="range" id="c-maint" name="maint"></div>
+        <div class="sl" data-scale="0 250 10000 1000 50000 2500 100000" data-v="3000" data-fmt="eur"><label for="c-other">Other costs in € per year <i>optional</i></label><input type="range" id="c-other" name="other"></div>
         <p class="hint">Maintenance relative to the replacement value. Other costs are, for example, insurance, consumables or service contracts.</p>
       </fieldset>
       <fieldset>
         <legend><span class="num-chip">05</span>Operator</legend>
-        <label><span>Labour cost in € per hour <i>optional</i></span><input inputmode="decimal" name="wage" value="45"></label>
-        <label><span>Machines per operator</span><input inputmode="decimal" name="perop" value="1"></label>
+        <div class="sl" data-scale="0 1 120" data-v="45" data-fmt="eur"><label for="c-wage">Labour cost in € per hour <i>optional</i></label><input type="range" id="c-wage" name="wage"></div>
+        <div class="sl" data-scale="1 1 6" data-v="1" data-fmt="n"><label for="c-perop">Machines per operator</label><input type="range" id="c-perop" name="perop"></div>
         <p class="hint">Wage including social costs. Leave empty if you only need the machine hour rate.</p>
       </fieldset>
     </div>
@@ -121,7 +123,7 @@
 </section>
 
 <section class="sec split" aria-labelledby="formula-title">
-  <div class="split-media"><figure class="plate proc"><img src="../pages/media/turning.jpg" width="800" height="800" loading="lazy" alt="CNC turning: how the part is made, as a looped animation"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/turning.mp4"></video></figure></div>
+  <figure class="obj3d split-obj" data-spin="rate-spread" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/rate-spread-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/rate-spread-obj.webp" width="900" height="900" loading="lazy" alt="A block of five white layers cut into equal slices; one slice is orange"></figure>
   <div class="split-copy">
     <h2 id="formula-title">How the calculator works</h2>
     <ul class="formula">
