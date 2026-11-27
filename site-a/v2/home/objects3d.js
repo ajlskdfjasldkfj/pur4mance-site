@@ -1,4 +1,4 @@
-// pur4mance Ã‚Â· objects on white in real time (three.js): free, once, mail, check, level
+// pur4mance · objects on white in real time (three.js): free, once, mail, check, level
 // The light of the Blender studio is baked into each object (3d/bake_glb.py, Cycles on the CPU):
 //   img/models/NAME.glb          the parts, one UV atlas, and a floor plane for the shadow
 //   img/models/NAME-sun.jpg      R / B: sun visibility (red / blue light), G: occlusion between the parts
@@ -8,7 +8,8 @@
 // At run time: one sun (no shadow map), the studio HDR for reflections, AgX like Blender, and the page grade
 // (grade.py) at the end of the shader. No post effects. One WebGL context for all objects: each object is drawn
 // in turn and copied to its own 2D canvas in the figure, so the page keeps its layers. Only objects in view are drawn,
-// and only while something moves. Drag turns an object about any axis (trackball, with inertia); on touch a sideways
+// and only while something moves. The heavy first steps (light, textures, shaders, a first frame) run one by one
+// in idle time while the page is not scrolling, so they are done before an object comes into view. Drag turns an object about any axis (trackball, with inertia); on touch a sideways
 // drag or a short hold takes it, a vertical swipe scrolls the page. The still images stay as the poster and fallback.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
@@ -19,6 +20,16 @@ const MODELS = BASE + 'img/models/';
 export const BAKED = new Set(['free', 'once', 'mail', 'check', 'level']);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
+
+// idle time while the page does not scroll (a scroll frame must not wait for a texture upload or a shader);
+// urgent(): the object is close to the screen, the step runs now
+let lastScroll = -1e9;
+['scroll', 'wheel', 'touchmove'].forEach((t) => addEventListener(t, () => { lastScroll = performance.now(); }, { passive: true, capture: true }));
+const calm = (urgent) => new Promise((res) => {
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 500 }) : setTimeout(go, 60));
+  const go = () => { if ((urgent && urgent()) || performance.now() - lastScroll > 350) res(); else setTimeout(later, 100); };
+  later();
+});
 
 // ---------------------------------------------------------------- renderer (one, off screen)
 let renderer = null;
@@ -134,9 +145,12 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
 
   // ---------------------------------------------------------------- shared resources (loaded with the first object)
   let shared = null;
-  const getShared = () => shared || (shared = (() => {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = new HDRLoader().loadAsync(MODELS + 'studio.hdr').then((t) => {
+  const getShared = (urgent) => shared || (shared = (() => {
+    const env = fetch(MODELS + 'studio.hdr').then((r) => r.arrayBuffer()).then(async (buf) => {
+      await calm(urgent);
+      const t = new HDRLoader().createDataTexture(buf);
+      await calm(urgent);
+      const pmrem = new THREE.PMREMGenerator(renderer);
       t.mapping = THREE.EquirectangularReflectionMapping;
       const e = pmrem.fromEquirectangular(t).texture;
       t.dispose();
@@ -146,11 +160,15 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     const info = fetch(MODELS + 'baked.json').then((r) => r.json());
     return Promise.all([env, info]);
   })());
-  const texLoader = new THREE.TextureLoader();
-  const tex = (url, color) => texLoader.loadAsync(url).then((t) => {
+  // the images are decoded off the main thread (ImageBitmap); Safari keeps the plain image loader
+  const bitmaps = typeof createImageBitmap !== 'undefined' && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const texLoader = bitmaps ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none' }) : new THREE.TextureLoader();
+  const tex = (url, color) => texLoader.loadAsync(url).then((img) => {
+    const t = bitmaps ? new THREE.Texture(img) : img;
     t.flipY = false;
     t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     t.anisotropy = 4;
+    t.needsUpdate = true;
     return t;
   });
 
@@ -162,12 +180,13 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
   const ease = (u) => { u = Math.min(1, Math.max(0, u)); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
 
   async function build(v) {
-    const [[env, all]] = await Promise.all([getShared()]);
-    const info = all[v.name];
-    const [gltf, sun, amb, floor] = await Promise.all([
-      new GLTFLoader().loadAsync(MODELS + v.name + '.glb'),
+    const urgent = () => v.near;
+    const [[env, all], gltf, sun, amb, floor] = await Promise.all([getShared(urgent),
+      fetch(MODELS + v.name + '.glb').then((r) => r.arrayBuffer()).then(async (buf) => { await calm(urgent); return new GLTFLoader().parseAsync(buf, MODELS); }),
       tex(MODELS + v.name + '-sun.jpg'), tex(MODELS + v.name + '-amb.jpg'), tex(MODELS + v.name + '-floor.webp', true),
     ]);
+    await calm(urgent);
+    const info = all[v.name];
     const scene = new THREE.Scene();
     scene.environment = env;
     const light = new THREE.DirectionalLight(SUN_COLOR, 5.4);
@@ -233,10 +252,18 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     cam.updateProjectionMatrix();
     v.scene = scene;
     v.cam = cam;
-    renderer.compile(scene, cam);
-    v.ready = true;
-    if (v.turnWanted) { v.turnWanted = false; turn(v); }
+    // upload the textures, compile the shaders (in parallel where the driver can) and draw a first frame,
+    // each in its own idle slot
+    await calm(urgent);
+    [sun, amb, floor].forEach((t) => renderer.initTexture(t));
+    await calm(urgent);
+    await renderer.compileAsync(scene, cam);
+    await calm(urgent);
     resize(v);
+    v.ready = true;
+    step(v, 0, performance.now());
+    draw(v);
+    if (v.turnWanted) { v.turnWanted = false; turn(v); }
     v.dirty = true;
     wake();
   }
@@ -378,6 +405,25 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     last = performance.now();
     raf = requestAnimationFrame(loop);
   }
+  function draw(v) {
+    const w = v.canvas.width, h = v.canvas.height;
+    if (!w || !h || lost) return;
+    if (w > glW || h > glH) {
+      glW = Math.max(glW, w); glH = Math.max(glH, h);
+      renderer.setPixelRatio(1);
+      renderer.setSize(glW, glH, false);
+    }
+    renderer.setViewport(0, 0, w, h);
+    renderer.setScissor(0, 0, w, h);
+    renderer.setScissorTest(true);
+    renderer.clear();
+    renderer.render(v.scene, v.cam);
+    // the drawing sits at the bottom left of the WebGL canvas
+    const g = v.ctx;
+    g.clearRect(0, 0, w, h);
+    g.drawImage(glc, 0, glH - h, w, h, 0, 0, w, h);
+    if (!v.shown) { v.shown = true; v.fig.classList.add('has-gl3'); }
+  }
   function loop(now) {
     raf = 0;
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
@@ -389,28 +435,24 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
       if (!moving && !v.dirty) continue;
       v.dirty = false;
       again = again || moving;
-      const w = v.canvas.width, h = v.canvas.height;
-      if (!w || !h) continue;
-      if (w > glW || h > glH) {
-        glW = Math.max(glW, w); glH = Math.max(glH, h);
-        renderer.setPixelRatio(1);
-        renderer.setSize(glW, glH, false);
-      }
-      renderer.setViewport(0, 0, w, h);
-      renderer.setScissor(0, 0, w, h);
-      renderer.setScissorTest(true);
-      renderer.clear();
-      renderer.render(v.scene, v.cam);
-      // the drawing sits at the bottom left of the WebGL canvas
-      const g = v.ctx;
-      g.clearRect(0, 0, w, h);
-      g.drawImage(glc, 0, glH - h, w, h, 0, 0, w, h);
-      if (!v.shown) { v.shown = true; v.fig.classList.add('has-gl3'); }
+      draw(v);
     }
     if (again) raf = requestAnimationFrame(loop);
   }
 
-  // ---------------------------------------------------------------- start: each object is loaded when it comes near
+  // ---------------------------------------------------------------- start: the objects are built one after the other
+  // in idle time, in page order; one that comes near the screen goes first
+  const queue = [];
+  let building = false;
+  const next = () => {
+    if (building) return;
+    const v = queue.find((x) => x.near) || queue[0];
+    if (!v) return;
+    queue.splice(queue.indexOf(v), 1);
+    building = true;
+    v.loading = true;
+    build(v).catch((err) => console.warn('3D object', v.name, err)).then(() => { building = false; next(); });
+  };
   figs.forEach((fig, i) => {
     const name = fig.dataset.spin;
     const sq = fig.hasAttribute('data-loop');
@@ -420,14 +462,14 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     fig.insertBefore(canvas, fig.querySelector('.badge'));
     const v = { name, fig, canvas, ctx: canvas.getContext('2d'), aspect: sq ? 1 : 640 / 462, idx: i,
       q: new THREE.Quaternion(), omega: new THREE.Vector3(), grab: false, lastTouch: -1e9, turnT: 0,
-      ready: false, visible: false, dirty: true, shown: false, loading: false, introDone: false };
+      ready: false, visible: false, near: false, dirty: true, shown: false, loading: false, introDone: false };
     views.push(v);
+    queue.push(v);
     bindInput(v);
+    // near: about one screen from view; its build steps no longer wait for the scroll to stop
     new IntersectionObserver((es) => {
-      for (const e of es) {
-        if (e.isIntersecting && !v.loading) { v.loading = true; build(v).catch((err) => console.warn('3D object', name, err)); }
-      }
-    }, { rootMargin: '400px 0px' }).observe(fig);
+      for (const e of es) { v.near = e.isIntersecting; if (v.near && !v.loading) next(); }
+    }, { rootMargin: '100% 0px' }).observe(fig);
     new IntersectionObserver((es) => {
       for (const e of es) {
         v.visible = e.isIntersecting;
@@ -442,4 +484,5 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
     new ResizeObserver(() => { resize(v); wake(); }).observe(fig);
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { views.forEach((v) => { v.dirty = true; }); wake(); } });
+  calm().then(next);
 }

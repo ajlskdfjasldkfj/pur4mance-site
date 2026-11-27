@@ -176,12 +176,48 @@
   // data-spin="name"            a 30-frame turn: once in view, on hover, tap or drag
   // + data-loop data-frames data-cols   a seamless loop (gears turn, the coin hops...): plays while in view,
   //                                      faster on hover, a short burst on tap, scrubbed by drag
+  // A sheet is decoded once, off the main thread (a worker), and cut into one small bitmap per frame at the size
+  // the figure shows. Drawing a big sheet straight from an <img> makes the browser decode it again for every frame.
+  const SLICER = `self.onmessage = async (m) => {
+    const { id, url, cols, rows, n, max } = m.data;
+    try {
+      const full = await createImageBitmap(await (await fetch(url)).blob());
+      const fw = full.width / cols, fh = full.height / rows;
+      const w = Math.min(fw, max), h = Math.round(fh * w / fw);
+      const frames = [];
+      for (let i = 0; i < n; i++) {
+        frames.push(await createImageBitmap(full, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh,
+          w < fw ? { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' } : {}));
+      }
+      full.close();
+      self.postMessage({ id, frames }, frames);
+    } catch (e) { self.postMessage({ id, error: String(e) }); }
+  };`;
+  let slicer = null, slicerFailed = false, sliceId = 0;
+  const waiting = new Map();
+  const getSlicer = () => {
+    if (slicer || slicerFailed) return slicer;
+    try {
+      slicer = new Worker(URL.createObjectURL(new Blob([SLICER], { type: 'text/javascript' })));
+      slicer.onmessage = (m) => { const cb = waiting.get(m.data.id); waiting.delete(m.data.id); if (cb) cb(m.data); };
+    } catch (e) { slicerFailed = true; slicer = null; }
+    return slicer;
+  };
+  // resolves to the frames as ImageBitmaps, or to null (then the sheet is drawn from an <img> as before)
+  const sliceSheet = (url, cols, rows, n, max) => new Promise((res) => {
+    const w = 'createImageBitmap' in window && getSlicer();
+    if (!w) { res(null); return; }
+    const id = ++sliceId;
+    waiting.set(id, (d) => res(d.error ? null : d.frames));
+    w.postMessage({ id, url: new URL(url, document.baseURI).href, cols, rows, n, max });
+  });
+
   document.querySelectorAll('.obj3d[data-spin]').forEach((fig, idx) => {
     if (isBaked(fig)) return;
     const name = fig.dataset.spin, loop = fig.hasAttribute('data-loop');
     const N = Number(fig.dataset.frames) || 30, COLS = Number(fig.dataset.cols) || 6, ROWS = Math.ceil(N / COLS);
     const kinds = [['o-shadow', 'shadow'], ['o-body', 'obj']];
-    const sheets = [], cvs = [], fw = [], fh = [];
+    const sheets = [], frames = [], cvs = [], ctxs = [], fw = [], fh = [];
     let ready = false, pos = 0, shown = -1, anim = 0;
     const draw = (p) => {
       pos = p;
@@ -189,10 +225,10 @@
       if (i === shown) return;
       shown = i;
       cvs.forEach((c, k) => {
-        const w = fw[k], h = fh[k];
-        const g = c.getContext('2d');
+        const w = fw[k], h = fh[k], g = ctxs[k];
         g.clearRect(0, 0, w, h);
-        g.drawImage(sheets[k], (i % COLS) * w, Math.floor(i / COLS) * h, w, h, 0, 0, w, h);
+        if (frames[k]) g.drawImage(frames[k][i], 0, 0);
+        else g.drawImage(sheets[k], (i % COLS) * w, Math.floor(i / COLS) * h, w, h, 0, 0, w, h);
       });
     };
     // loop playback: the speed eases toward its goal (0 off screen, 1 in view, faster on hover or after a tap)
@@ -213,12 +249,12 @@
       last = performance.now();
       requestAnimationFrame(tick);
     };
-    const turn = (frames, ms) => {
+    const turn = (count, ms) => {
       cancelAnimationFrame(anim);
       const from = pos, t0 = performance.now();
       const step = (t) => {
         const k = Math.min(1, (t - t0) / ms);
-        draw(from + frames * (1 - Math.pow(1 - k, 3)));
+        draw(from + count * (1 - Math.pow(1 - k, 3)));
         if (k < 1) anim = requestAnimationFrame(step);
         else { pos = Math.round(pos) % N; }
       };
@@ -227,14 +263,15 @@
     const setup = () => {
       kinds.forEach(([cls], k) => {
         // each sheet keeps its own frame size (the shadow may be smaller); CSS scales both canvases to the figure
-        fw[k] = sheets[k].naturalWidth / COLS;
-        fh[k] = sheets[k].naturalHeight / ROWS;
+        if (frames[k]) { fw[k] = frames[k][0].width; fh[k] = frames[k][0].height; }
+        else { fw[k] = sheets[k].naturalWidth / COLS; fh[k] = sheets[k].naturalHeight / ROWS; }
         const c = document.createElement('canvas');
         c.width = fw[k]; c.height = fh[k];
         c.className = cls;
         c.setAttribute('aria-hidden', 'true');
         fig.insertBefore(c, fig.querySelector('.badge'));
         cvs[k] = c;
+        ctxs[k] = c.getContext('2d');
       });
       draw(0);
       fig.classList.add('has-spin');
@@ -252,16 +289,24 @@
         once.observe(fig);
       }
     };
-    const load = () => {
-      let n = 0;
-      kinds.forEach(([, kind], k) => {
-        const im = new Image();
-        im.decoding = 'async';
-        im.onload = () => { sheets[k] = im; if (++n === 2) setup(); };
-        im.src = `${ASSETS}img/spin/${name}-${kind}.webp`;
-      });
+    const loadImg = (k, kind) => new Promise((res) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { sheets[k] = im; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(res); };
+      im.onerror = () => res();
+      im.src = `${ASSETS}img/spin/${name}-${kind}.webp`;
+    });
+    const load = (box) => {
+      // frames as large as the figure is on this screen (device pixels), never larger than rendered
+      const max = Math.ceil(Math.max(120, box.width) * Math.min(window.devicePixelRatio || 1, 3));
+      Promise.all(kinds.map(([, kind], k) => sliceSheet(`${ASSETS}img/spin/${name}-${kind}.webp`, COLS, ROWS, N, max)
+        .then((f) => (f ? (frames[k] = f) : loadImg(k, kind)))))
+        .then(() => { if (kinds.every((x, k) => frames[k] || sheets[k])) setup(); });
     };
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '300px' });
+    const io = new IntersectionObserver((es) => {
+      const e = es.find((x) => x.isIntersecting);
+      if (e) { load(e.boundingClientRect); io.disconnect(); }
+    }, { rootMargin: '1500px 0px' });
     io.observe(fig);
     let startX = 0, startPos = 0, dragging = false, moved = false;
     fig.addEventListener('pointerenter', (e) => {
@@ -294,28 +339,29 @@
     fig.addEventListener('pointercancel', end);
   });
 
-  // ---------- data: the resin block in real-time 3D (viewer3d.js, three.js), loaded when the block comes near ----------
-  // The still (<img class="d-photo">) stays as the poster and as the fallback without WebGL.
-  const cube = document.querySelector('.data2 [data-model]');
-  if (cube && 'IntersectionObserver' in window) {
-    const near = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      near.disconnect();
-      import(new URL(`${ASSETS}viewer3d.js`, document.baseURI).href).catch(() => {});
-    }, { rootMargin: '900px 0px' });
-    near.observe(cube);
-  }
-
-  // ---------- objects on white in real time (objects3d.js, three.js), loaded when the first one comes near ----------
+  // ---------- real-time 3D: the resin block (viewer3d.js) and the objects on white (objects3d.js), three.js ----------
+  // Both modules start in idle time after the page has loaded (or at once when their block comes near), so the
+  // WebGL start, the light, the models and the shaders are ready before the visitor scrolls to them.
   // The still images stay as the poster and as the fallback without WebGL.
+  const modules = [];
   const baked = [...document.querySelectorAll('.obj3d[data-spin]')].filter(isBaked);
-  if (baked.length && 'IntersectionObserver' in window) {
-    const near = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      near.disconnect();
-      import(new URL(`${ASSETS}objects3d.js`, document.baseURI).href).catch(() => {});
-    }, { rootMargin: '900px 0px' });
-    baked.forEach((f) => near.observe(f));
+  if (baked.length) modules.push({ file: 'objects3d.js', els: baked });
+  const cube = document.querySelector('.data2 [data-model]');
+  if (cube) modules.push({ file: 'viewer3d.js', els: [cube] });
+  if (modules.length && 'IntersectionObserver' in window) {
+    const idle = (fn, ms) => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : fn()), ms);
+    const go = (m) => {
+      if (m.done) return;
+      m.done = true;
+      if (m.io) m.io.disconnect();
+      import(new URL(`${ASSETS}${m.file}`, document.baseURI).href).catch(() => {});
+    };
+    modules.forEach((m) => {
+      m.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(m); }, { rootMargin: '900px 0px' });
+      m.els.forEach((el) => m.io.observe(el));
+    });
+    const later = () => modules.forEach((m, i) => idle(() => go(m), 300 + i * 700));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   }
 
   // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------

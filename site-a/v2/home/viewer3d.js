@@ -3,6 +3,8 @@
 // Drag turns the block about any axis (trackball, with inertia); it lifts off the floor while it turns
 // and settles back after a pause. On touch, a sideways drag or a short hold takes the block;
 // a vertical swipe scrolls the page. The three fact plates on the ring follow the turn.
+// The heavy first steps (light, model, shaders, a first frame) run one by one in idle time while the page is not
+// scrolling, so they are done before the block comes into view.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { HDRLoader } from '../vendor/three/examples/jsm/loaders/HDRLoader.js';
@@ -12,12 +14,21 @@ const MODELS = BASE + 'img/models/';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
+// idle time while the page does not scroll; urgent(): the block is close to the screen, the step runs now
+let lastScroll = -1e9;
+['scroll', 'wheel', 'touchmove'].forEach((t) => addEventListener(t, () => { lastScroll = performance.now(); }, { passive: true, capture: true }));
+const calm = (urgent) => new Promise((res) => {
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 500 }) : setTimeout(go, 60));
+  const go = () => { if ((urgent && urgent()) || performance.now() - lastScroll > 350) res(); else setTimeout(later, 100); };
+  later();
+});
+
 // ---------------------------------------------------------------- renderer
 let renderer = null;
 try {
-  const probe = document.createElement('canvas');
-  if (probe.getContext('webgl2')) {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+  const c = document.createElement('canvas');
+  if (c.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' })) {
+    renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   }
 } catch (e) { renderer = null; }
 
@@ -25,7 +36,9 @@ const host = document.querySelector('.data2 [data-model]');
 if (renderer && host) start();
 
 function start() {
-  const PAD = 0.12;           // the canvas reaches past its box by this share on each side
+  // the canvas reaches past its box by these shares of the box (left, right, top, bottom), so a lifted or turned
+  // block is not cut off; more on the right, where the long shadow of the sun falls
+  const PAD = { l: 0.2, r: 0.42, t: 0.2, b: 0.2 };
   const FOV_H = 15.6;         // horizontal field of view, degrees
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -38,14 +51,18 @@ function start() {
   const canvas = renderer.domElement;
   canvas.className = 'o-gl';
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.setProperty('--pad', (PAD * 100) + '%');
+  Object.entries(PAD).forEach(([k, x]) => canvas.style.setProperty('--p' + k, (x * 100) + '%'));
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); host.classList.remove('has-gl'); lost = true; });
 
   // ---------------------------------------------------------------- light from the Blender studio
   // img/models/studio.hdr: the white-page studio of scenes.py rendered from the object's place with Cycles.
   // The sun of that studio is the directional light below.
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envReady = new HDRLoader().loadAsync(MODELS + 'studio.hdr').then((t) => {
+  const urgent = () => v.near;
+  const envReady = fetch(MODELS + 'studio.hdr').then((r) => r.arrayBuffer()).then(async (buf) => {
+    await calm(urgent);
+    const t = new HDRLoader().createDataTexture(buf);
+    await calm(urgent);
+    const pmrem = new THREE.PMREMGenerator(renderer);
     t.mapping = THREE.EquirectangularReflectionMapping;
     const env = pmrem.fromEquirectangular(t).texture;
     t.dispose();
@@ -107,7 +124,7 @@ function start() {
   };
 
   // ---------------------------------------------------------------- scene
-  const v = { t: 0, w: 0, h: 0, cw: 0, ch: 0, ready: false, visible: false, dirty: true, seed: 0 };
+  const v = { t: 0, w: 0, h: 0, cw: 0, ch: 0, ready: false, visible: false, near: false, dirty: true, seed: 0 };
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(20, 1, 0.1, 60);
   const stage = new THREE.Group();     // on the floor, under the centre
@@ -130,22 +147,43 @@ function start() {
   v.grab = false; v.lastTouch = -1e9; v.hover = 0; v.hoverGoal = 0; v.lift = 0; v.tiltX = 0; v.tiltY = 0;
   v.pointer = { x: 0, y: 0 };
 
+  // the layout sets the size of the block in its box (--cube-zoom) and may move the picture sideways
+  // (--cube-shift, a share of the box width, plus = to the left), e.g. to keep the long shadow on a phone screen
+  const look = { zoom: 1, shift: 0, r: 0.31, rMax: 420, tilt: 30, y: -10, ringW: 1000 };
+  function readLayout() {
+    const num = (cs, k, d) => { const x = parseFloat(cs.getPropertyValue(k)); return Number.isFinite(x) ? x : d; };
+    const cs = getComputedStyle(host);
+    look.zoom = num(cs, '--cube-zoom', 1);
+    look.shift = num(cs, '--cube-shift', 0);
+    if (ring) {
+      const rs = getComputedStyle(ring);
+      look.r = num(rs, '--ring-r', 0.31);
+      look.rMax = num(rs, '--ring-max', 420);
+      look.tilt = num(rs, '--ring-tilt', 30);
+      look.y = num(rs, '--ring-y', -10);
+      look.ringW = ring.clientWidth;
+    }
+  }
   function fitCamera() {
-    const a = v.cw / v.ch;
-    // the horizontal field is fixed: a wider box crops floor above and below
-    const tanH = Math.tan(THREE.MathUtils.degToRad(FOV_H) / 2) * (1 + 2 * PAD);
-    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / a));
-    camera.aspect = a;
+    // the camera frames the box (the horizontal field is fixed: a wider box crops floor above and below);
+    // the canvas is a window around it, with the padding
+    const bw = v.cw / (1 + PAD.l + PAD.r), bh = v.ch / (1 + PAD.t + PAD.b);
+    const tanH = Math.tan(THREE.MathUtils.degToRad(FOV_H) / 2) / look.zoom;
+    camera.aspect = bw / bh;
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / camera.aspect));
+    camera.setViewOffset(bw, bh, (look.shift - PAD.l) * bw, -PAD.t * bh, v.cw, v.ch);
     camera.updateProjectionMatrix();
-    // the floor shadow fades out before the canvas edge
+    // the floor shadow (it falls to the right) fades out before the canvas edge and before the edge of the page
     const dist = camera.position.distanceTo(v.target);
-    const half = dist * tanH * 0.92;
+    const half = dist * tanH * (1 + 2 * (Math.min(PAD.r, v.roomR) + look.shift)) * 0.92;
     const span = Math.max(v.size.x, v.size.z);
     fade.set(Math.min(span * 0.6, half * 0.5), Math.min(span * 1.6, half));
   }
 
   async function load() {
-    const [info, env, gltf] = await Promise.all([manifest, envReady, new GLTFLoader().loadAsync(MODELS + 'resin.glb')]);
+    const glb = fetch(MODELS + 'resin.glb').then((r) => r.arrayBuffer()).then(async (buf) => { await calm(urgent); return new GLTFLoader().parseAsync(buf, MODELS); });
+    const [info, env, gltf] = await Promise.all([manifest, envReady, glb]);
+    await calm(urgent);
     const cam = info.resin;
     scene.environment = env;
     const root = gltf.scene;
@@ -193,9 +231,16 @@ function start() {
     camera.lookAt(v.target);
     camera.updateMatrixWorld();
 
+    // shaders (in parallel where the driver can), then a first frame: shadow map, refraction buffer, uploads
     v.ready = true;
     resize();
-    renderer.compile(scene, camera);
+    await calm(urgent);
+    await renderer.compileAsync(scene, camera);
+    await calm(urgent);
+    step(0, performance.now());
+    renderer.render(scene, camera);
+    if (!shown) { shown = true; host.classList.add('has-gl'); }
+    v.dirty = true;
     wake();
   }
 
@@ -205,12 +250,17 @@ function start() {
     if (!r.width || !r.height) return;
     v.w = r.width; v.h = r.height;
     const dpr = Math.min(DPR, r.width * r.height > 300000 ? 1.5 : 2);
-    v.cw = Math.round(r.width * (1 + 2 * PAD) * dpr);
-    v.ch = Math.round(r.height * (1 + 2 * PAD) * dpr);
+    v.cw = Math.round(r.width * (1 + PAD.l + PAD.r) * dpr);
+    v.ch = Math.round(r.height * (1 + PAD.t + PAD.b) * dpr);
+    // room on the right of the box up to the page edge, as a share of the box width
+    v.roomR = Math.max(0.05, (document.documentElement.clientWidth - r.right - 6) / r.width);
     if (canvas.width !== v.cw || canvas.height !== v.ch) renderer.setSize(v.cw, v.ch, false);
+    readLayout();
+    platesKey = '';
     if (v.ready) { fitCamera(); v.dirty = true; }
   }
-  new ResizeObserver(() => { resize(); wake(); }).observe(host);
+  const ro = new ResizeObserver(() => { resize(); wake(); });
+  ro.observe(host);
 
   // ---------------------------------------------------------------- input
   const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpQ2 = new THREE.Quaternion();
@@ -291,9 +341,10 @@ function start() {
   const sec = host.closest('.data2');
   const plates = sec ? [...sec.querySelectorAll('.d-facts > div')] : [];
   const ring = sec && sec.querySelector('.d-ring');
+  if (ring) ro.observe(ring);
   const PLATE_AT = [Math.PI, -Math.PI / 3, Math.PI / 3];  // back, front left, front right
   const up = new THREE.Vector3();
-  let yaw = 0, prevTwist = 0;
+  let yaw = 0, prevTwist = 0, platesKey = '';
   function placePlates() {
     if (!plates.length) return;
     // twist of the block about the vertical (continuous) and its tip towards the viewer
@@ -305,14 +356,17 @@ function start() {
     prevTwist = tw; yaw += d;
     up.set(0, 1, 0).applyQuaternion(tmpQ2);
     const tip = Math.asin(Math.max(-1, Math.min(1, up.z)));
-    const W = ring ? ring.clientWidth : 1000;
-    const R = Math.min(420, W * 0.31);
-    const tilt = THREE.MathUtils.degToRad(30) + tip * 0.45;
+    // the plates are only restyled when the turn has changed
+    const key = yaw.toFixed(4) + ' ' + tip.toFixed(4);
+    if (key === platesKey) return;
+    platesKey = key;
+    const R = Math.min(look.rMax, look.ringW * look.r);
+    const tilt = THREE.MathUtils.degToRad(look.tilt) + tip * 0.45;
     plates.forEach((el, i) => {
       const a = PLATE_AT[i] + yaw;
       const x = R * Math.sin(a), z = R * Math.cos(a);
       el.style.setProperty('--px', x.toFixed(1) + 'px');
-      el.style.setProperty('--py', (z * Math.sin(tilt) * 0.95 - 10).toFixed(1) + 'px');
+      el.style.setProperty('--py', (z * Math.sin(tilt) * 0.95 + look.y).toFixed(1) + 'px');
       el.style.setProperty('--ps', (1 + (z / R) * 0.1).toFixed(3));
       el.style.setProperty('--po', (0.74 + 0.26 * (z / R + 1) / 2).toFixed(3));
       el.style.setProperty('--pz', z < -R * 0.2 ? 1 : 3);
@@ -389,10 +443,11 @@ function start() {
 
   // ---------------------------------------------------------------- start
   host.insertBefore(canvas, host.firstChild);
+  load().catch((err) => { console.warn('3D view', err); });
+  new IntersectionObserver((es) => { v.near = es.some((e) => e.isIntersecting); }, { rootMargin: '100% 0px' }).observe(host);
   new IntersectionObserver((es) => {
     es.forEach((e) => {
       v.visible = e.isIntersecting;
-      if (v.visible && !v.loading) { v.loading = true; load().catch((err) => { console.warn('3D view', err); }); }
       if (v.visible) { resize(); v.dirty = true; }
     });
     wake();

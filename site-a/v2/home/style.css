@@ -1460,12 +1460,13 @@ h3 { margin: 0; font-weight: 500; }
 .plan-obj .o-shadow { -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 96%); mask-image: linear-gradient(90deg, #000 72%, transparent 96%); }
 
 /* ---------- data: the resin block in real-time 3D (viewer3d.js) ---------- */
-/* the canvas reaches past its box by --pad on each side, so a lifted or turned block is not cut off */
+/* the canvas reaches past its box by --pl, --pr, --pt, --pb, so a lifted or turned block and its shadow are not cut off */
 .o-gl {
   position: absolute;
-  inset: calc(var(--pad, 0%) * -1);
-  width: calc(100% + 2 * var(--pad, 0%));
-  height: calc(100% + 2 * var(--pad, 0%));
+  left: calc(var(--pl, 0%) * -1);
+  top: calc(var(--pt, 0%) * -1);
+  width: calc(100% + var(--pl, 0%) + var(--pr, 0%));
+  height: calc(100% + var(--pt, 0%) + var(--pb, 0%));
   display: block;
   z-index: 1;
   pointer-events: none;
@@ -1477,12 +1478,21 @@ h3 { margin: 0; font-weight: 500; }
 .data2 { position: relative; margin-top: 168px; padding: 0 var(--gutter); background: #fff; }
 .d-copy { max-width: 660px; margin: 0 auto; text-align: center; }
 .d-copy .head-lede { margin: 22px auto 0; max-width: 520px; color: var(--ink-2); }
-.d-ring { position: relative; height: clamp(560px, 44vw, 640px); margin-top: 0; }
+/* the ring: radius (share of the ring width, max px), tilt (deg) and height of the plates are read by viewer3d.js;
+   --ring-dy moves the block and the plates down a little, so the plate behind the block stays clear of it */
+.d-ring {
+  --ring-r: .36; --ring-max: 470; --ring-tilt: 42; --ring-y: -10; --ring-dy: 40px;
+  position: relative;
+  height: clamp(680px, 48vw, 690px);
+  margin-top: 28px;
+}
+/* --cube-zoom: the block's size in its box (viewer3d.js) */
 .d-cube {
+  --cube-zoom: 1.5;
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(540px, 52vw);
+  top: calc(50% + var(--ring-dy));
+  width: min(540px, 40vw);
   aspect-ratio: 1;
   margin: 0;
   transform: translate(-50%, -50%);
@@ -1492,7 +1502,7 @@ h3 { margin: 0; font-weight: 500; }
 .d-cube.has-gl .d-photo { visibility: hidden; }
 /* plates: placed on a tilted ring around the block; viewer3d.js moves them as the block turns.
    The values here are the rest pose (back, front left, front right). */
-.d-facts { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.d-facts { position: absolute; inset: var(--ring-dy) 0 calc(-1 * var(--ring-dy)); margin: 0; pointer-events: none; }
 .d-facts > div {
   --px: 0px; --py: 0px; --ps: 1; --po: 1; --pz: 3; --pr: 0deg; --glow: 0;
   position: absolute;
@@ -1519,9 +1529,9 @@ h3 { margin: 0; font-weight: 500; }
   opacity: var(--glow);
   pointer-events: none;
 }
-.d-facts > div:nth-child(1) { --py: -206px; --ps: .9; --po: .74; --pz: 1; --glow: 1; }
-.d-facts > div:nth-child(2) { --px: -364px; --py: 96px; --ps: 1.05; --po: .9; --pr: 12deg; }
-.d-facts > div:nth-child(3) { --px: 364px; --py: 96px; --ps: 1.05; --po: .9; --pr: -12deg; }
+.d-facts > div:nth-child(1) { --py: -309px; --ps: .9; --po: .74; --pz: 1; --glow: 1; }
+.d-facts > div:nth-child(2) { --px: -407px; --py: 139px; --ps: 1.05; --po: .9; --pr: 12deg; }
+.d-facts > div:nth-child(3) { --px: 407px; --py: 139px; --ps: 1.05; --po: .9; --pr: -12deg; }
 .d-facts > div.is-front { background-color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 130, 0, .95), 0 18px 44px -12px rgba(255, 120, 0, .32); }
 .d-facts dt { font-size: 44px; line-height: 44px; letter-spacing: -.05em; }
 .d-facts dd { margin: 10px 0 0; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
@@ -1545,11 +1555,16 @@ h3 { margin: 0; font-weight: 500; }
 }
 .d-hint svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1080px) {
-  .d-ring { height: 600px; }
-  .d-cube { width: min(440px, 50vw); }
+  .d-ring { --ring-r: .44; --ring-y: -40; height: 680px; }
+  .d-cube { width: min(440px, 46vw); }
   .d-facts > div { width: 214px; }
-  .d-facts > div:nth-child(2) { --px: -290px; }
-  .d-facts > div:nth-child(3) { --px: 290px; }
+  .d-facts > div:nth-child(1) { --py: -301px; }
+  .d-facts > div:nth-child(2) { --px: -353px; --py: 90px; }
+  .d-facts > div:nth-child(3) { --px: 353px; --py: 90px; }
+}
+@media (max-width: 900px) {
+  .d-ring { --ring-r: .46; }
+  .d-facts > div { width: 196px; }
 }
 /* phone: the block on top, the plates in a column under it; they still lean and light up with the turn */
 @media (max-width: 760px) {
@@ -1557,7 +1572,7 @@ h3 { margin: 0; font-weight: 500; }
   .d-copy { text-align: left; }
   .d-copy .head-lede { margin-left: 0; }
   .d-ring { height: auto; margin-top: 8px; display: flex; flex-direction: column; align-items: stretch; }
-  .d-cube { position: relative; left: auto; top: auto; transform: none; width: min(100%, 420px); align-self: center; }
+  .d-cube { --cube-zoom: 1.42; --cube-shift: .07; position: relative; left: auto; top: auto; transform: none; width: min(100%, 420px); align-self: center; }
   .d-facts { position: static; display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
   .d-facts > div, .d-facts > div:nth-child(n) {
     position: relative;
