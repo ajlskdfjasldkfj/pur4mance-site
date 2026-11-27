@@ -137,9 +137,14 @@
     });
   }
 
+  // objects drawn in real time with the baked studio light (objects3d.js); the others stay sprite sheets
+  const BAKED = new Set(['free', 'once', 'mail', 'check', 'level']);
+  const isBaked = (el) => BAKED.has(el.dataset.spin || '');
+
   // ---------- objects on white: follow the pointer a little ----------
   if (!reduce) {
     document.querySelectorAll('.obj3d').forEach((el) => {
+      if (isBaked(el)) return;   // the real-time objects turn by themselves
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -172,6 +177,7 @@
   // + data-loop data-frames data-cols   a seamless loop (gears turn, the coin hops...): plays while in view,
   //                                      faster on hover, a short burst on tap, scrubbed by drag
   document.querySelectorAll('.obj3d[data-spin]').forEach((fig, idx) => {
+    if (isBaked(fig)) return;
     const name = fig.dataset.spin, loop = fig.hasAttribute('data-loop');
     const N = Number(fig.dataset.frames) || 30, COLS = Number(fig.dataset.cols) || 6, ROWS = Math.ceil(N / COLS);
     const kinds = [['o-shadow', 'shadow'], ['o-body', 'obj']];
@@ -298,6 +304,18 @@
       import(new URL(`${ASSETS}viewer3d.js`, document.baseURI).href).catch(() => {});
     }, { rootMargin: '900px 0px' });
     near.observe(cube);
+  }
+
+  // ---------- objects on white in real time (objects3d.js, three.js), loaded when the first one comes near ----------
+  // The still images stay as the poster and as the fallback without WebGL.
+  const baked = [...document.querySelectorAll('.obj3d[data-spin]')].filter(isBaked);
+  if (baked.length && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      import(new URL(`${ASSETS}objects3d.js`, document.baseURI).href).catch(() => {});
+    }, { rootMargin: '900px 0px' });
+    baked.forEach((f) => near.observe(f));
   }
 
   // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------

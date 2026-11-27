@@ -1405,6 +1405,9 @@ h3 { margin: 0; font-weight: 500; }
 .obj3d[data-spin] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .obj3d.is-dragging { cursor: grabbing; }
 .obj3d.has-spin > img { visibility: hidden; }
+/* real-time objects (objects3d.js): the canvas holds object and shadow; the stills stay as poster and fallback */
+.obj3d.has-gl3 > img { visibility: hidden; }
+.plan-obj .o-gl3 { -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 96%); mask-image: linear-gradient(90deg, #000 72%, transparent 96%); }
 
 .closing-copy { position: static; padding: 0 var(--gutter); }
 .closing { padding-top: clamp(72px, 8vw, 120px); }
