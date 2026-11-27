@@ -1,10 +1,10 @@
 /* pur4mance · blog index and article pages · loaded after pages.css, only on blog pages (see blog_look.py) */
 
-/* ---------- process loops with a crop: --cx / --cy focus, --z zoom ---------- */
+/* ---------- symbol loops, fitted whole: --cx / --cy focus, --z gentle zoom ---------- */
 .ar-m { border-radius: 24px; }
 .plate.proc.ar-m > img,
 .plate.proc.ar-m > .loop {
-  object-fit: cover;
+  object-fit: contain;
   object-position: var(--cx, 50%) var(--cy, 50%);
   transform: scale(var(--z, 1));
   transform-origin: var(--cx, 50%) var(--cy, 50%);

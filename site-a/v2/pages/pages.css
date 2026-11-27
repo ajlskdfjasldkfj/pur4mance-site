@@ -62,10 +62,11 @@
 .chips-lg { margin-top: 44px; }
 .chips-lg li { min-height: 40px; padding: 8px 18px; font-size: 15px; }
 
-/* ---------- process tiles: a looped render on white ---------- */
+/* ---------- symbol tiles: a looped render on white (media/sym-NAME), always shown whole ---------- */
 .plate.proc { aspect-ratio: 1; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
-.plate.proc > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.plate.proc .loop { z-index: 1; }
+.plate.proc > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.plate.proc > .loop { z-index: 1; object-fit: contain; }
+.plate.proc.proc-wide { aspect-ratio: 1200 / 960; }
 .plate.proc.is-empty { display: grid; place-items: center; background: var(--paper-2); box-shadow: none; }
 .proc-wait { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--ink-2); }
 .proc-grid {
@@ -83,6 +84,7 @@
 .plate-obj { aspect-ratio: 1200 / 960; display: grid; place-items: center; }
 .plate-obj > .obj3d { width: 74%; aspect-ratio: 1; }
 .plate.proc.plate-obj > .obj3d { width: 92%; aspect-ratio: 900 / 650; }
+.plate.proc.plate-obj > .obj3d.obj-sq { width: 84%; aspect-ratio: 1; }
 .how-page .steps { margin-top: 24px; }
 .steps4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .steps4 li:nth-child(2) { margin-top: 48px; }
