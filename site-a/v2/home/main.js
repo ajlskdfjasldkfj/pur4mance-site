@@ -137,6 +137,19 @@
     });
   }
 
+  // ---------- objects on white: follow the pointer a little ----------
+  if (!reduce) {
+    document.querySelectorAll('.obj3d').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+  }
+
   // ---------- three steps: short rendered loops, played while in view ----------
   const loops = [...document.querySelectorAll('video.loop')];
   if (loops.length && !reduce) {
@@ -154,16 +167,137 @@
     loops.forEach((v) => io.observe(v));
   }
 
-  // ---------- objects on white: real-time 3D (viewer3d.js, three.js), loaded when the first object comes near ----------
-  // The stills (<img>) stay as the poster and as the fallback without WebGL.
-  const gl3d = document.querySelectorAll('.obj3d[data-spin], [data-model]');
-  if (gl3d.length && 'IntersectionObserver' in window) {
+  // ---------- objects on white: rendered sprite sheets (object + shadow) drawn on canvas ----------
+  // data-spin="name"            a 30-frame turn: once in view, on hover, tap or drag
+  // + data-loop data-frames data-cols   a seamless loop (gears turn, the coin hops...): plays while in view,
+  //                                      faster on hover, a short burst on tap, scrubbed by drag
+  document.querySelectorAll('.obj3d[data-spin]').forEach((fig, idx) => {
+    const name = fig.dataset.spin, loop = fig.hasAttribute('data-loop');
+    const N = Number(fig.dataset.frames) || 30, COLS = Number(fig.dataset.cols) || 6, ROWS = Math.ceil(N / COLS);
+    const kinds = [['o-shadow', 'shadow'], ['o-body', 'obj']];
+    const sheets = [], cvs = [], fw = [], fh = [];
+    let ready = false, pos = 0, shown = -1, anim = 0;
+    const draw = (p) => {
+      pos = p;
+      const i = ((Math.round(p) % N) + N) % N;
+      if (i === shown) return;
+      shown = i;
+      cvs.forEach((c, k) => {
+        const w = fw[k], h = fh[k];
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, w, h);
+        g.drawImage(sheets[k], (i % COLS) * w, Math.floor(i / COLS) * h, w, h, 0, 0, w, h);
+      });
+    };
+    // loop playback: the speed eases toward its goal (0 off screen, 1 in view, faster on hover or after a tap)
+    const FPS = 16;
+    let speed = 0, last = 0, ticking = false, visible = false, hover = false, burst = 0;
+    const tick = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      const goal = !visible || reduce ? 0 : t < burst ? 3 : hover ? 2.4 : 1;
+      speed += (goal - speed) * Math.min(1, dt * 3.5);
+      if (!dragging) draw((pos + speed * FPS * dt) % N);
+      if (goal === 0 && speed < 0.02) { speed = 0; ticking = false; return; }
+      requestAnimationFrame(tick);
+    };
+    const play = () => {
+      if (ticking || !ready || reduce) return;
+      ticking = true;
+      last = performance.now();
+      requestAnimationFrame(tick);
+    };
+    const turn = (frames, ms) => {
+      cancelAnimationFrame(anim);
+      const from = pos, t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms);
+        draw(from + frames * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) anim = requestAnimationFrame(step);
+        else { pos = Math.round(pos) % N; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const setup = () => {
+      kinds.forEach(([cls], k) => {
+        // each sheet keeps its own frame size (the shadow may be smaller); CSS scales both canvases to the figure
+        fw[k] = sheets[k].naturalWidth / COLS;
+        fh[k] = sheets[k].naturalHeight / ROWS;
+        const c = document.createElement('canvas');
+        c.width = fw[k]; c.height = fh[k];
+        c.className = cls;
+        c.setAttribute('aria-hidden', 'true');
+        fig.insertBefore(c, fig.querySelector('.badge'));
+        cvs[k] = c;
+      });
+      draw(0);
+      fig.classList.add('has-spin');
+      ready = true;
+      if (loop) {
+        const seen = new IntersectionObserver((es) => {
+          visible = es.some((e) => e.isIntersecting);
+          if (visible) play();
+        }, { threshold: 0.2 });
+        seen.observe(fig);
+      } else if (!reduce) {
+        const once = new IntersectionObserver((es) => {
+          if (es.some((e) => e.intersectionRatio > .6)) { setTimeout(() => turn(N, 1500), (idx % 4) * 160); once.disconnect(); }
+        }, { threshold: [0, .6, 1] });
+        once.observe(fig);
+      }
+    };
+    const load = () => {
+      let n = 0;
+      kinds.forEach(([, kind], k) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { sheets[k] = im; if (++n === 2) setup(); };
+        im.src = `${ASSETS}img/spin/${name}-${kind}.webp`;
+      });
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(fig);
+    let startX = 0, startPos = 0, dragging = false, moved = false;
+    fig.addEventListener('pointerenter', (e) => {
+      if (!ready || reduce || e.pointerType !== 'mouse' || dragging) return;
+      if (loop) { hover = true; play(); } else turn(N - (Math.round(pos) % N), 1400);
+    });
+    fig.addEventListener('pointerleave', () => { hover = false; });
+    fig.addEventListener('pointerdown', (e) => {
+      if (!ready) return;
+      dragging = true; moved = false; startX = e.clientX; startPos = pos;
+      cancelAnimationFrame(anim);
+      fig.setPointerCapture(e.pointerId);
+      fig.classList.add('is-dragging');
+    });
+    fig.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 3) moved = true;
+      // a turn follows the finger; a loop runs forward when dragged to the right
+      draw(loop ? startPos + (e.clientX - startX) / 7 : startPos - (e.clientX - startX) / 9);
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      fig.classList.remove('is-dragging');
+      pos = ((pos % N) + N) % N;
+      if (moved || e.pointerType === 'mouse' || reduce) return;
+      if (loop) { burst = performance.now() + 1200; play(); } else turn(N, 1400);
+    };
+    fig.addEventListener('pointerup', end);
+    fig.addEventListener('pointercancel', end);
+  });
+
+  // ---------- data: the resin block in real-time 3D (viewer3d.js, three.js), loaded when the block comes near ----------
+  // The still (<img class="d-photo">) stays as the poster and as the fallback without WebGL.
+  const cube = document.querySelector('.data2 [data-model]');
+  if (cube && 'IntersectionObserver' in window) {
     const near = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       near.disconnect();
-      import('./viewer3d.js').catch(() => {});
+      import(new URL(`${ASSETS}viewer3d.js`, document.baseURI).href).catch(() => {});
     }, { rootMargin: '900px 0px' });
-    gl3d.forEach((el) => near.observe(el));
+    near.observe(cube);
   }
 
   // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------
@@ -235,7 +369,6 @@
     const price = loc.querySelector('.match-price');
     const excluded = loc.querySelector('.excluded');
     const picked = loc.querySelector('.picked');
-    const stage = loc.querySelector('.loc-stage');
     let selected = null;
 
     const update = () => {
@@ -261,7 +394,6 @@
         picked.querySelector('.picked-state').textContent = sel.fails && active.has(sel.fails) ? WHY[sel.fails] : 'criteria met';
       } else picked.hidden = true;
       imgs[0].alt = `Five price columns; the ${sel.name} column is orange`;
-      if (stage.__api) stage.__api.select(sel.code);
     };
 
     switches.forEach((s) => s.addEventListener('click', () => {
@@ -277,7 +409,6 @@
     const warm = () => imgs.forEach((img) => { img.loading = 'eager'; });
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '600px' });
     io.observe(loc);
-    stage.addEventListener('gl-ready', update);
     update();
   }
 
