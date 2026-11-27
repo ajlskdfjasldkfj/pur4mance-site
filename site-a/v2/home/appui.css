@@ -1,0 +1,323 @@
+/* pur4mance · pieces of the app interface (new app style), rebuilt in HTML/CSS.
+   Used by: home hero widgets, home location panel, how-it-works "app flow" block.
+   Look: warm light-grey canvas, white cards with large radii, Geist text, Geist Mono codes,
+   grey bars with one orange highlight, white pill tabs. */
+
+:root {
+  --ui-canvas: #F3F2EF;
+  --ui-card: #FFFFFF;
+  --ui-line: rgba(17, 24, 28, .07);
+  --ui-track: #ECEBE8;
+  --ui-bar: #4A5156;
+  --ui-shadow: 0 1px 2px rgba(17, 24, 28, .04), 0 14px 34px -10px rgba(17, 24, 28, .12);
+  --ui-shadow-up: 0 2px 4px rgba(17, 24, 28, .05), 0 22px 48px -12px rgba(17, 24, 28, .18);
+  --ui-ease: cubic-bezier(.3, .7, .2, 1);
+}
+
+/* ---------- shared parts ---------- */
+.ui-card {
+  background: var(--ui-card);
+  border-radius: 20px;
+  box-shadow: var(--ui-shadow), inset 0 0 0 1px var(--ui-line);
+  transition: box-shadow .4s var(--ui-ease), transform .4s var(--ui-ease);
+}
+.ui-label { font-size: 12.5px; line-height: 16px; color: var(--ink-2); letter-spacing: -.003em; }
+.ui-mono { font-family: var(--mono); font-size: 10.5px; line-height: 14px; letter-spacing: .03em; color: var(--ink-2); }
+.ui-value { font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.ui-badge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: var(--ink);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--ui-line);
+  transition: background .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.ui-bar { display: block; height: 4px; border-radius: 4px; background: var(--ui-track); overflow: hidden; }
+.ui-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--w, 0) * 100%);
+  border-radius: inherit;
+  background: var(--ui-bar);
+  transition: width .9s var(--ui-ease), background .35s ease;
+}
+
+/* ---------- home hero: target price + criteria as app cards ---------- */
+.hero .widget.glass {
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--ui-shadow), inset 0 0 0 1px var(--ui-line);
+  border-radius: 20px;
+  transition: box-shadow .4s var(--ui-ease), transform .4s var(--ui-ease);
+}
+.hero .widget.glass:hover { box-shadow: var(--ui-shadow-up), inset 0 0 0 1px var(--ui-line); transform: translateY(-3px); }
+.hero .widget h2 { font-weight: 400; color: var(--ink-2); font-size: 12.5px; line-height: 15px; }
+.hero .w-price { width: 192px; }
+.hero .w-price .scale { width: 162px; }
+.hero .w-price .value { margin-top: 12px; font-size: 38px; line-height: 38px; letter-spacing: -.055em; }
+.hero .w-price .sub { color: var(--ink-2); }
+.hero .out { background: var(--paper-2); box-shadow: none; transition: background .3s ease; }
+.hero .out:hover { background: #ECEBE8; }
+.hero .grip { display: none; }
+.hero .switches li + li { border-top-color: var(--ui-line); }
+/* the marker drops onto Czechia when the card appears */
+.hero .w-price .mark-on, .hero .w-price .dot-on { animation: ui-drop .9s .6s var(--ui-ease) both; transform-box: fill-box; }
+.hero .w-price .mark-on { transform-origin: 50% 100%; animation-name: ui-grow; }
+@keyframes ui-drop { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ui-grow { from { transform: scaleY(0); } to { transform: none; } }
+
+/* ---------- home: location panel as the app's compare card ---------- */
+.loc .loc-panel.ui-card { background: var(--ui-card); padding: 22px 22px 20px; }
+.loc .loc-panel .crit { margin-top: 10px; }
+.loc .loc-panel .crit li { padding: 11px 0; border-top-color: var(--ui-line); }
+.loc .loc-panel .crit li:last-child { border-bottom: 0; }
+.ui-rank { margin: 8px -10px 0; padding: 0; list-style: none; }
+.ui-rank button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 7px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .35s ease, box-shadow .35s ease, opacity .35s ease;
+}
+.ui-rank button:hover { background: rgba(17, 24, 28, .035); }
+.ui-rank button:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 1px; }
+.ui-rank .ui-badge { grid-row: 1 / span 2; }
+.ui-rank .ui-name { font-size: 14px; line-height: 17px; letter-spacing: -.01em; align-self: end; }
+.ui-rank .ui-name small { margin-left: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .01em; color: var(--ink-2); }
+.ui-rank .ui-price { grid-row: 1; grid-column: 3; font-family: var(--mono); font-size: 12px; letter-spacing: .01em; font-variant-numeric: tabular-nums; align-self: end; }
+.ui-rank .ui-bar { grid-column: 2 / span 2; align-self: start; }
+.ui-rank li.is-top button { background: var(--ui-canvas); }
+.ui-rank li.is-top .ui-badge {
+  color: #fff;
+  background: linear-gradient(180deg, #FFA21F, #FF7A00);
+  box-shadow: 0 6px 14px -6px rgba(255, 120, 0, .8);
+}
+.ui-rank li.is-top .ui-bar i { background: var(--orange); }
+.ui-rank li.is-top .ui-name small { color: var(--orange-deep); }
+.ui-rank li.is-sel:not(.is-top) button { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.ui-rank li.is-out button { opacity: .5; }
+.ui-rank li.is-out .ui-price { text-decoration: line-through; text-decoration-thickness: 1px; }
+.ui-rank li.is-out .ui-bar i { background: #B9BDC0; }
+.loc .loc-panel .extra { margin-top: auto; padding-top: 14px; border-top-color: var(--ui-line); }
+.loc .loc-panel .ui-rank + .extra { margin-top: 14px; }
+
+/* the bars grow when the block comes on screen (main.js sets .is-live) */
+.loc:not(.is-live) .ui-rank .ui-bar i { width: 0; }
+.ui-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- how-it-works: the three steps as app screens ---------- */
+.app-flow .head { margin-bottom: 0; }
+.ui-steps {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ui-stage {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 5 / 4.4;
+  border-radius: 20px;
+  background: var(--ui-canvas);
+  display: grid;
+  place-items: center;
+  padding: 56px 28px 28px;
+  overflow: hidden;
+}
+.ui-stage .num { z-index: 2; }
+.ui-stage .ui-card { width: 100%; max-width: 330px; padding: 18px; }
+.ui-steps li:hover .ui-card { box-shadow: var(--ui-shadow-up), inset 0 0 0 1px var(--ui-line); transform: translateY(-4px); }
+.ui-steps > li > h3 { margin-top: 22px; font-size: 19px; line-height: 24px; letter-spacing: -.015em; }
+.ui-steps > li > p { margin-top: 8px; max-width: 38ch; font-size: 14.5px; line-height: 21px; color: var(--ink-2); }
+.ui-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ui-head b { font-weight: 450; font-size: 15px; line-height: 20px; letter-spacing: -.01em; }
+
+/* step 1: upload */
+.ui-drop {
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(17, 24, 28, .16);
+  padding: 18px 14px 14px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.ui-drop svg.ui-file-ico { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.ui-drop svg.ui-file-ico .fold { fill: var(--orange); stroke: var(--orange-deep); }
+.ui-chip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  row-gap: 7px;
+  align-items: center;
+  padding: 9px 10px 10px 12px;
+  border-radius: 10px;
+  background: var(--ui-canvas);
+}
+.ui-chip .ui-mono { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-chip .ui-bar { grid-column: 1 / -1; }
+.ui-chip .ui-bar i { background: var(--orange); width: 100%; transform-origin: 0 50%; }
+.ui-tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+}
+.ui-tick svg { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ui-confirm { margin: 12px 0 0; padding: 0; list-style: none; }
+.ui-confirm li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 2px;
+  font-size: 13px;
+  line-height: 16px;
+  border-top: 1px solid var(--ui-line);
+}
+.ui-confirm li { position: relative; }
+.ui-confirm li::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(17, 24, 28, .16);
+}
+.ui-confirm .ui-tick { position: relative; z-index: 1; width: 16px; height: 16px; }
+
+/* step 2: questions */
+.ui-field { margin-top: 14px; }
+.ui-field .ui-label { display: block; margin-bottom: 7px; }
+.ui-select {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--ui-canvas);
+  font-size: 13.5px;
+}
+.ui-select svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.ui-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 100px;
+  background: var(--ui-canvas);
+}
+.ui-seg::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 24, 28, .08), 0 4px 10px -4px rgba(17, 24, 28, .16);
+  transition: transform .5s var(--ui-ease);
+}
+.ui-seg[data-on="1"]::before { transform: translateX(100%); }
+.ui-seg button {
+  position: relative;
+  height: 32px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .3s ease;
+}
+.ui-seg button[aria-pressed="true"] { color: var(--ink); }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ui-chips button {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 100px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--ui-canvas);
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.ui-chips button[aria-pressed="true"] {
+  background: rgba(255, 130, 0, .12);
+  box-shadow: inset 0 0 0 1.5px var(--orange);
+  color: var(--orange-ink);
+}
+
+/* step 3: result */
+.ui-result .ui-value { margin-top: 10px; }
+.ui-result .ui-sub { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+.ui-result .scale { display: block; width: 100%; height: auto; margin: 18px 0 0; }
+.ui-locs { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--ui-line); display: grid; gap: 8px; }
+.ui-locs li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
+.ui-locs .ui-mono { color: var(--ink); }
+.ui-locs .ui-price { text-align: right; }
+.ui-locs li.is-top .ui-bar i { background: var(--orange); }
+.ui-locs li.is-top .ui-mono { font-weight: 500; }
+.ui-note { margin-top: 12px; }
+
+/* bars and the upload grow only when the block is on screen (main.js sets .is-live) */
+.ui-steps:not(.is-live) .ui-locs .ui-bar i { width: 0; }
+.ui-steps.is-live .ui-chip .ui-bar i { animation: ui-load 5.6s var(--ui-ease) infinite; }
+.ui-steps.is-live .ui-chip .ui-tick { animation: ui-pop 5.6s var(--ui-ease) infinite; }
+.ui-steps.is-live .ui-confirm li:nth-child(1) .ui-tick { animation: ui-pop1 5.6s var(--ui-ease) infinite; }
+.ui-steps.is-live .ui-confirm li:nth-child(2) .ui-tick { animation: ui-pop2 5.6s var(--ui-ease) infinite; }
+@keyframes ui-load { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+@keyframes ui-pop { 0%, 40% { transform: scale(0); } 48%, 96% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes ui-pop1 { 0%, 54% { transform: scale(0); } 62%, 96% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes ui-pop2 { 0%, 66% { transform: scale(0); } 74%, 96% { transform: scale(1); } 100% { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-steps.is-live .ui-chip .ui-bar i, .ui-steps.is-live .ui-tick { animation: none !important; }
+  .hero .w-price .mark-on, .hero .w-price .dot-on { animation: none; }
+}
+
+@media (max-width: 1100px) {
+  .ui-steps { grid-template-columns: 1fr; max-width: 560px; gap: 48px; }
+}
+@media (max-width: 760px) {
+  .hero .widget.glass { border-radius: 16px; }
+  .hero .widget.glass:hover { transform: none; }
+  .hero .w-price { width: calc(50% - 24px); }
+  .hero .w-price .scale { width: 100%; }
+  .hero .w-price .value { font-size: 28px; line-height: 30px; }
+  .loc .loc-panel.ui-card { padding: 18px 18px 16px; border-radius: 16px; }
+  .ui-steps { margin-top: 40px; gap: 44px; }
+  .ui-stage { aspect-ratio: auto; padding: 52px 16px 20px; border-radius: 16px; }
+  .ui-steps > li > h3 { margin-top: 16px; font-size: 17px; }
+  .ui-value { font-size: 40px; }
+}

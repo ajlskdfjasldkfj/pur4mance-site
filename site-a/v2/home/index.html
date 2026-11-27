@@ -14,6 +14,7 @@
 <link rel="preload" as="image" href="img/hero-desktop.jpg" media="(min-width: 761px)">
 <link rel="preload" as="image" href="img/hero-mobile.jpg" media="(max-width: 760px)">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="appui.css">
 <script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
 <script src="main.js" defer></script>
 </head>
@@ -74,7 +75,7 @@
   <div class="widgets">
     <article class="widget glass w-price" aria-label="Target price, illustrative example">
       <header>
-        <h2>Target <br>price</h2>
+        <h2>Target price<br> per part</h2>
         <span class="tools"><span class="grip" aria-hidden="true"></span><a class="out" href="#locations" aria-label="Open location comparison"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a></span>
       </header>
       <svg class="scale" viewBox="0 0 148 44" role="img" aria-label="Illustrative target prices: China €2.38, Mexico €2.71, Czechia €2.86, Germany €3.17, USA €3.64">
@@ -233,25 +234,20 @@
       </span>
     </div>
 
-    <aside class="loc-panel" aria-label="Criteria and top match">
+    <aside class="loc-panel ui-card" aria-label="Criteria and location comparison">
       <h3>Criteria</h3>
       <ul class="crit">
         <li><span>Lead time ≤&nbsp;6&nbsp;weeks</span><button class="switch" type="button" role="switch" aria-checked="true" data-crit="lead" aria-label="Lead time up to 6 weeks"></button></li>
         <li><span>Logistics costs ≤&nbsp;10%</span><button class="switch" type="button" role="switch" aria-checked="true" data-crit="logistics" aria-label="Logistics costs up to 10 percent"></button></li>
       </ul>
-      <p class="hint">Click a criterion to see how the top match changes. Click a column to compare a country.</p>
-      <div class="match" aria-live="polite">
-        <span class="match-label">Top match</span>
-        <strong class="match-country">Czechia</strong>
-        <span class="match-price">€2.86</span>
-      </div>
-      <p class="excluded" aria-live="polite"></p>
-      <div class="picked" aria-live="polite" hidden>
-        <span class="picked-label">Selected</span>
-        <strong class="picked-country"></strong>
-        <span class="picked-price"></span>
-        <span class="picked-state"></span>
-      </div>
+      <ol class="ui-rank" aria-label="Locations, cheapest first">
+        <li data-c="CN"><button type="button" aria-label="China, €2.38"><span class="ui-badge">CN</span><span class="ui-name">China<small></small></span><span class="ui-price">€2.38</span><span class="ui-bar"><i style="--w: 0.654"></i></span></button></li>
+        <li data-c="MX"><button type="button" aria-label="Mexico, €2.71"><span class="ui-badge">MX</span><span class="ui-name">Mexico<small></small></span><span class="ui-price">€2.71</span><span class="ui-bar"><i style="--w: 0.745"></i></span></button></li>
+        <li data-c="CZ"><button type="button" aria-label="Czechia, €2.86"><span class="ui-badge">CZ</span><span class="ui-name">Czechia<small></small></span><span class="ui-price">€2.86</span><span class="ui-bar"><i style="--w: 0.786"></i></span></button></li>
+        <li data-c="DE"><button type="button" aria-label="Germany, €3.17"><span class="ui-badge">DE</span><span class="ui-name">Germany<small></small></span><span class="ui-price">€3.17</span><span class="ui-bar"><i style="--w: 0.871"></i></span></button></li>
+        <li data-c="US"><button type="button" aria-label="USA, €3.64"><span class="ui-badge">US</span><span class="ui-name">USA<small></small></span><span class="ui-price">€3.64</span><span class="ui-bar"><i style="--w: 1.000"></i></span></button></li>
+      </ol>
+      <p class="match-live ui-sr" aria-live="polite"></p>
       <p class="extra">5,000 units or 100,000? One click, and target price and analysis adapt.</p>
     </aside>
   </div>

@@ -13,6 +13,7 @@
 <script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
 <script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
 <link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="../home/appui.css">
 <link rel="stylesheet" href="../pages/pages.css">
 <script src="../pages/pages.js" defer></script>
 <script src="../home/main.js" defer></script>
@@ -66,6 +67,69 @@
       <figure class="plate wide plate-obj"><span class="obj3d" data-spin="coins" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/coins-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/coins-obj.webp" width="900" height="900" loading="lazy" alt="Three stacks of white discs; an orange disc hops from one stack to the next"></span><span class="num">03</span></figure>
       <h3>Cost reduction</h3>
       <p>When you negotiate with your suppliers and optimize components, you can rely on us or go your own way.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec app-flow" aria-labelledby="flow-title">
+  <div class="head">
+    <h2 id="flow-title">Three steps to a should&#8209;cost analysis.</h2>
+  </div>
+  <ol class="ui-steps">
+    <li>
+      <figure class="ui-stage" aria-label="Upload screen: the file DIE_CASTING_05.STEP is uploaded, wall thickness and holes are confirmed">
+        <div class="ui-card" aria-hidden="true">
+          <div class="ui-head"><b>Upload 3D model</b><span class="ui-mono">STEP</span></div>
+          <div class="ui-drop">
+            <svg class="ui-file-ico" viewBox="0 0 30 30"><path d="M7 3.5h11l6 6v17H7z" /><path class="fold" d="M18 3.5v6h6z" /></svg>
+            <div class="ui-chip"><span class="ui-mono">DIE_CASTING_05.STEP</span><span class="ui-tick"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 5.2 4.3 7 7.6 3.2" /></svg></span><span class="ui-bar"><i></i></span></div>
+          </div>
+          <ul class="ui-confirm">
+            <li>Wall thickness<span class="ui-tick"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 5.2 4.3 7 7.6 3.2" /></svg></span></li>
+            <li>Holes<span class="ui-tick"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 5.2 4.3 7 7.6 3.2" /></svg></span></li>
+          </ul>
+        </div>
+        <span class="num">01</span>
+      </figure>
+      <h3>Upload 3D model</h3>
+      <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
+    </li>
+    <li>
+      <figure class="ui-stage" aria-label="Question screen: material, quantity and sub-processes">
+        <div class="ui-card">
+          <div class="ui-head"><b>Answer questions</b></div>
+          <div class="ui-field"><span class="ui-label">Material</span><div class="ui-select">Aluminium<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5" /></svg></div></div>
+          <div class="ui-field"><span class="ui-label">Quantity</span>
+            <div class="ui-seg" data-on="0" role="group" aria-label="Quantity"><button type="button" aria-pressed="true">5,000 units</button><button type="button" aria-pressed="false">100,000</button></div>
+          </div>
+          <div class="ui-field"><span class="ui-label">Sub-processes</span>
+            <div class="ui-chips"><button type="button" aria-pressed="true">Die casting</button><button type="button" aria-pressed="true">CNC milling</button><button type="button" aria-pressed="false">Surface treatments</button></div>
+          </div>
+        </div>
+        <span class="num">02</span>
+      </figure>
+      <h3>Answer questions</h3>
+      <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
+    </li>
+    <li>
+      <figure class="ui-stage" aria-label="Result screen: target price €2.86, Czechia, criteria met. Illustrative example">
+        <div class="ui-card ui-result" aria-hidden="true">
+          <div class="ui-head"><span class="ui-label">Target price per part</span><span class="ui-mono">CZ</span></div>
+          <p class="ui-value">€2.86</p>
+          <p class="ui-sub">Czechia · criteria met</p>
+          <ul class="ui-locs">
+            <li><span class="ui-mono">CN</span><span class="ui-bar"><i style="--w: .654"></i></span><span class="ui-mono ui-price">€2.38</span></li>
+            <li><span class="ui-mono">MX</span><span class="ui-bar"><i style="--w: .745"></i></span><span class="ui-mono ui-price">€2.71</span></li>
+            <li class="is-top"><span class="ui-mono">CZ</span><span class="ui-bar"><i style="--w: .786"></i></span><span class="ui-mono ui-price">€2.86</span></li>
+            <li><span class="ui-mono">DE</span><span class="ui-bar"><i style="--w: .871"></i></span><span class="ui-mono ui-price">€3.17</span></li>
+            <li><span class="ui-mono">US</span><span class="ui-bar"><i style="--w: 1"></i></span><span class="ui-mono ui-price">€3.64</span></li>
+          </ul>
+          <p class="ui-mono ui-note">Illustrative example</p>
+        </div>
+        <span class="num">03</span>
+      </figure>
+      <h3>Get your target price</h3>
+      <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
     </li>
   </ol>
 </section>

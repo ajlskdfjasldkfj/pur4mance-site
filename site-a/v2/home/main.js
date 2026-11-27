@@ -429,10 +429,8 @@
     const imgs = [...loc.querySelectorAll('.loc-img')];
     const tags = [...loc.querySelectorAll('.tag')];
     const cols = [...loc.querySelectorAll('.col')];
-    const country = loc.querySelector('.match-country');
-    const price = loc.querySelector('.match-price');
-    const excluded = loc.querySelector('.excluded');
-    const picked = loc.querySelector('.picked');
+    const rows = [...loc.querySelectorAll('.ui-rank li')];
+    const live = loc.querySelector('.match-live');
     let selected = null;
 
     const update = () => {
@@ -448,15 +446,16 @@
         t.classList.toggle('is-out', !!c.fails && active.has(c.fails));
       });
       cols.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === sel.code)));
-      excluded.textContent = COUNTRIES.filter((c) => c.fails && active.has(c.fails)).map((c) => `${c.code} · ${WHY[c.fails]}`).join('   ');
-      country.textContent = top.name;
-      price.textContent = '€' + top.price.toFixed(2);
-      if (sel !== top) {
-        picked.hidden = false;
-        picked.querySelector('.picked-country').textContent = sel.name;
-        picked.querySelector('.picked-price').textContent = '€' + sel.price.toFixed(2);
-        picked.querySelector('.picked-state').textContent = sel.fails && active.has(sel.fails) ? WHY[sel.fails] : 'criteria met';
-      } else picked.hidden = true;
+      rows.forEach((li) => {
+        const c = COUNTRIES.find((x) => x.code === li.dataset.c);
+        const out = !!c.fails && active.has(c.fails);
+        li.classList.toggle('is-top', c === top);
+        li.classList.toggle('is-sel', c === sel);
+        li.classList.toggle('is-out', out);
+        li.querySelector('small').textContent = c === top ? 'Top match' : out ? WHY[c.fails] : 'criteria met';
+        li.querySelector('button').setAttribute('aria-pressed', String(c === sel));
+      });
+      if (live) live.textContent = `Top match: ${top.name}, €${top.price.toFixed(2)}`;
       imgs[0].alt = `Five price columns; the ${sel.name} column is orange`;
     };
 
@@ -465,16 +464,42 @@
       selected = null;
       update();
     }));
-    cols.forEach((b) => b.addEventListener('click', () => {
-      const c = COUNTRIES.find((x) => x.code === b.dataset.c);
+    const pick = (code) => {
+      const c = COUNTRIES.find((x) => x.code === code);
       selected = selected === c ? null : c;
       update();
-    }));
+    };
+    cols.forEach((b) => b.addEventListener('click', () => pick(b.dataset.c)));
+    rows.forEach((li) => li.querySelector('button').addEventListener('click', () => pick(li.dataset.c)));
     const warm = () => imgs.forEach((img) => { img.loading = 'eager'; });
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '600px' });
+    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { loc.classList.add('is-live'); seen.disconnect(); } }, { threshold: .25 });
+    seen.observe(loc);
     io.observe(loc);
     update();
   }
+
+  // ---------- app screens (how-it-works): upload loop, quantity tabs, process chips ----------
+  document.querySelectorAll('.ui-steps').forEach((flow) => {
+    const seg = flow.querySelector('.ui-seg');
+    const segBtns = seg ? [...seg.querySelectorAll('button')] : [];
+    const setSeg = (i) => {
+      seg.dataset.on = String(i);
+      segBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    };
+    segBtns.forEach((b, i) => b.addEventListener('click', () => { setSeg(i); clearInterval(timer); }));
+    flow.querySelectorAll('.ui-chips button').forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    }));
+    let timer = 0;
+    const io = new IntersectionObserver((es) => {
+      const on = es.some((e) => e.isIntersecting);
+      flow.classList.toggle('is-live', on || flow.classList.contains('is-live'));
+      clearInterval(timer);
+      if (on && seg && !reduce) timer = setInterval(() => setSeg(seg.dataset.on === '1' ? 0 : 1), 2800);
+    }, { threshold: .2 });
+    io.observe(flow);
+  });
 
   // ---------- billing toggle ----------
   const billing = document.querySelector('.billing:not([data-own])');  // [data-own]: the pricing page runs its own

@@ -1478,13 +1478,15 @@ h3 { margin: 0; font-weight: 500; }
 .data2 { position: relative; margin-top: 168px; padding: 0 var(--gutter); background: #fff; }
 .d-copy { max-width: 660px; margin: 0 auto; text-align: center; }
 .d-copy .head-lede { margin: 22px auto 0; max-width: 520px; color: var(--ink-2); }
-/* the ring: radius (share of the ring width, max px), tilt (deg) and height of the plates are read by viewer3d.js;
-   --ring-dy moves the block and the plates down a little, so the plate behind the block stays clear of it */
+/* --box: the block's box. The ring (read by viewer3d.js): radius --ring-rb (share of the box width; never so wide
+   that a plate leaves the window), tilt --ring-tilt (deg); --ring-clear puts the plate behind the block just above it.
+   --ring-dy moves the block and the plates down a little, so that plate has room above */
 .d-ring {
-  --ring-r: .36; --ring-max: 470; --ring-tilt: 42; --ring-y: -10; --ring-dy: 40px;
+  --box: min(52vw, 940px);
+  --ring-rb: .72; --ring-tilt: 42; --ring-clear: .41; --ring-dy: 56px;
   position: relative;
-  height: clamp(680px, 48vw, 690px);
-  margin-top: 28px;
+  height: calc(var(--box) * .82 + 280px);
+  margin-top: 20px;
 }
 /* --cube-zoom: the block's size in its box (viewer3d.js) */
 .d-cube {
@@ -1492,7 +1494,7 @@ h3 { margin: 0; font-weight: 500; }
   position: absolute;
   left: 50%;
   top: calc(50% + var(--ring-dy));
-  width: min(540px, 40vw);
+  width: var(--box);
   aspect-ratio: 1;
   margin: 0;
   transform: translate(-50%, -50%);
@@ -1529,9 +1531,9 @@ h3 { margin: 0; font-weight: 500; }
   opacity: var(--glow);
   pointer-events: none;
 }
-.d-facts > div:nth-child(1) { --py: -309px; --ps: .9; --po: .74; --pz: 1; --glow: 1; }
-.d-facts > div:nth-child(2) { --px: -407px; --py: 139px; --ps: 1.05; --po: .9; --pr: 12deg; }
-.d-facts > div:nth-child(3) { --px: 407px; --py: 139px; --ps: 1.05; --po: .9; --pr: -12deg; }
+.d-facts > div:nth-child(1) { --py: -380px; --ps: .9; --po: .74; --pz: 1; --glow: 1; }
+.d-facts > div:nth-child(2) { --px: -467px; --py: 80px; --ps: 1.05; --po: .9; --pr: 12deg; }
+.d-facts > div:nth-child(3) { --px: 467px; --py: 80px; --ps: 1.05; --po: .9; --pr: -12deg; }
 .d-facts > div.is-front { background-color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 130, 0, .95), 0 18px 44px -12px rgba(255, 120, 0, .32); }
 .d-facts dt { font-size: 44px; line-height: 44px; letter-spacing: -.05em; }
 .d-facts dd { margin: 10px 0 0; font-size: 12.5px; line-height: 18px; color: var(--ink-2); }
@@ -1554,26 +1556,25 @@ h3 { margin: 0; font-weight: 500; }
   white-space: nowrap;
 }
 .d-hint svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1199px) {
+  .d-ring { --box: 48vw; --ring-rb: .78; }
+  .d-facts > div { width: 220px; }
+  .d-facts > div:nth-child(2) { --px: -337px; }
+  .d-facts > div:nth-child(3) { --px: 337px; }
+}
 @media (max-width: 1080px) {
-  .d-ring { --ring-r: .44; --ring-y: -40; height: 680px; }
-  .d-cube { width: min(440px, 46vw); }
-  .d-facts > div { width: 214px; }
-  .d-facts > div:nth-child(1) { --py: -301px; }
-  .d-facts > div:nth-child(2) { --px: -353px; --py: 90px; }
-  .d-facts > div:nth-child(3) { --px: 353px; --py: 90px; }
+  .d-ring { --box: 50vw; --ring-rb: .8; }
+  .d-facts > div { width: 200px; }
+  .d-facts > div:nth-child(1) { --py: -330px; }
+  .d-facts > div:nth-child(2) { --px: -336px; --py: 60px; }
+  .d-facts > div:nth-child(3) { --px: 336px; --py: 60px; }
 }
+/* tablet and phone: the block on top, the plates under it (a row, on a phone a column);
+   they still lean and light up with the turn */
 @media (max-width: 900px) {
-  .d-ring { --ring-r: .46; }
-  .d-facts > div { width: 196px; }
-}
-/* phone: the block on top, the plates in a column under it; they still lean and light up with the turn */
-@media (max-width: 760px) {
-  .data2 { margin-top: 112px; padding: 0 20px; }
-  .d-copy { text-align: left; }
-  .d-copy .head-lede { margin-left: 0; }
   .d-ring { height: auto; margin-top: 8px; display: flex; flex-direction: column; align-items: stretch; }
-  .d-cube { --cube-zoom: 1.42; --cube-shift: .07; position: relative; left: auto; top: auto; transform: none; width: min(100%, 420px); align-self: center; }
-  .d-facts { position: static; display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
+  .d-cube { --cube-zoom: 1.4; position: relative; left: auto; top: auto; transform: none; width: min(100%, 600px); align-self: center; }
+  .d-facts { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; pointer-events: auto; order: 2; margin-top: 4px; }
   .d-facts > div, .d-facts > div:nth-child(n) {
     position: relative;
     left: auto;
@@ -1584,6 +1585,14 @@ h3 { margin: 0; font-weight: 500; }
     transform: perspective(700px) translateX(calc(var(--pm, 0px) * .3)) rotateY(calc(var(--pr) * .5));
   }
   .d-hint { position: static; transform: none; align-self: center; margin: 2px 0 14px; order: 1; }
+}
+@media (max-width: 760px) {
+  .data2 { margin-top: 112px; padding: 0 20px; }
+  .d-copy { text-align: left; }
+  .d-copy .head-lede { margin-left: 0; }
+  /* the block's box is as wide as the screen; the picture moves a little left, so the long shadow stays on it */
+  .d-cube { --cube-zoom: 1.54; --cube-shift: .07; width: calc(100% + 40px); max-width: 480px; margin: 0 -20px; }
+  .d-facts { display: flex; flex-direction: column; gap: 10px; }
   .d-facts { order: 2; margin-top: 4px; }
 }
 /* the 3D canvas reaches a little past its box; never past the page */

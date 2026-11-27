@@ -95,12 +95,48 @@ function start() {
   // linear) is put behind the block, and that light is tinted too.
   const RESIN_PATH = { edge: 1.6, bottom: 14, band: 0.16, deep: [1.0, 0.9, 0.68], paper: 1.25 };
   const resinBottom = { value: new THREE.Vector2(0, 1) };   // world height of the block bottom and of the band top
+  // Edge light: the rounded edges and corners of the block catch thin bright softboxes (in view space, so they stay
+  // where the studio lights are while the block turns): a tall strip upper left, a long strip above, a narrow one
+  // on the right, plus a fine rim. Only on the bevels (object normal between two faces); warm white, before tone mapping.
+  const EDGE = { color: lin(1.0, 0.96, 0.9), strips: 14, sun: 14, rim: 2.2 };
   RESIN.onBeforeCompile = (s) => {
     s.uniforms.uResinBottom = resinBottom;
     s.uniforms.uResinDeep = { value: lin(...RESIN_PATH.deep) };
+    s.uniforms.uEdge = { value: EDGE.color };
+    s.uniforms.uSunDir = { value: SUN_DIR };
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObjN;\nvarying vec3 vEdgeN;')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvObjN = objectNormal;\nvEdgeN = normalMatrix * ( sign( objectNormal ) * step( 0.12, abs( objectNormal ) ) + 1e-5 );');
     const f = (x) => x.toFixed(3);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec2 uResinBottom;\nuniform vec3 uResinDeep;')
+      .replace('#include <common>', '#include <common>\nuniform vec2 uResinBottom;\nuniform vec3 uResinDeep;\nuniform vec3 uEdge;\nuniform vec3 uSunDir;\nvarying vec3 vObjN;\nvarying vec3 vEdgeN;')
+      .replace('#include <opaque_fragment>', `{
+          vec3 nO = abs( normalize( vObjN ) );
+          float bev = 1.0 - smoothstep( 0.86, 0.99, max( nO.x, max( nO.y, nO.z ) ) );
+          vec3 rv = reflect( - geometryViewDir, normal );
+          // three softboxes in front of the block (reflection towards the viewer): tall left, tall right, long above
+          vec2 d1 = abs( rv.xy - vec2( -0.5, 0.12 ) ) - vec2( 0.075, 0.5 );
+          vec2 d2 = abs( rv.xy - vec2( 0.56, 0.08 ) ) - vec2( 0.05, 0.45 );
+          vec2 d3 = abs( rv.xy - vec2( 0.0, 0.62 ) ) - vec2( 0.55, 0.06 );
+          float strips = step( 0.0, rv.z ) * ( 1.0 - smoothstep( 0.0, 0.035, max( d1.x, d1.y ) )
+            + 0.75 * ( 1.0 - smoothstep( 0.0, 0.03, max( d2.x, d2.y ) ) )
+            + 0.9 * ( 1.0 - smoothstep( 0.0, 0.035, max( d3.x, d3.y ) ) ) );
+          // the whole edge flashes when its middle reflects a softbox (the curved bevel alone shows only a hairline)
+          vec3 re = reflect( - geometryViewDir, normalize( vEdgeN ) );
+          vec2 e1 = abs( re.xy - vec2( -0.5, 0.12 ) ) - vec2( 0.16, 0.55 );
+          vec2 e2 = abs( re.xy - vec2( 0.56, 0.08 ) ) - vec2( 0.12, 0.5 );
+          vec2 e3 = abs( re.xy - vec2( 0.0, 0.62 ) ) - vec2( 0.6, 0.13 );
+          strips += 0.8 * step( 0.0, re.z ) * ( 1.0 - smoothstep( 0.0, 0.12, max( e1.x, e1.y ) )
+            + 0.75 * ( 1.0 - smoothstep( 0.0, 0.1, max( e2.x, e2.y ) ) )
+            + 0.9 * ( 1.0 - smoothstep( 0.0, 0.12, max( e3.x, e3.y ) ) ) );
+          // the sun of the studio as a small hard key on the edges
+          vec3 sunV = normalize( ( viewMatrix * vec4( uSunDir, 0.0 ) ).xyz );
+          float key = pow( saturate( dot( rv, sunV ) ), 40.0 );
+          float nv = saturate( abs( dot( normal, geometryViewDir ) ) );
+          float fres = 0.4 + 0.6 * pow( 1.0 - nv, 2.0 );
+          outgoingLight += uEdge * bev * ( ( ${f(EDGE.strips)} * strips + ${f(EDGE.sun)} * key ) * fres + ${f(EDGE.rim)} * pow( 1.0 - nv, 3.0 ) );
+        }
+        #include <opaque_fragment>`)
       .replace('#include <transmission_pars_fragment>', THREE.ShaderChunk.transmission_pars_fragment
         .replace('return textureBicubic( transmissionSamplerMap, fragCoord.xy, lod );',
           `vec4 ts = textureBicubic( transmissionSamplerMap, fragCoord.xy, lod );
@@ -149,7 +185,10 @@ function start() {
 
   // the layout sets the size of the block in its box (--cube-zoom) and may move the picture sideways
   // (--cube-shift, a share of the box width, plus = to the left), e.g. to keep the long shadow on a phone screen
-  const look = { zoom: 1, shift: 0, r: 0.31, rMax: 420, tilt: 30, y: -10, ringW: 1000 };
+  // The ring: radius --ring-rb (share of the block's box width) or --ring-r (share of the ring width, max --ring-max),
+  // never so wide that a plate leaves the window; tilt --ring-tilt (deg). --ring-clear (share of the box height):
+  // the plate behind the block sits just above the block's top; otherwise --ring-y moves all plates (px).
+  const look = { zoom: 1, shift: 0, r: 0.31, rb: 0, rMax: 420, tilt: 30, y: -10, clear: 0, ringW: 1000, room: 1e4, boxW: 0, boxH: 0, plateH: 0 };
   function readLayout() {
     const num = (cs, k, d) => { const x = parseFloat(cs.getPropertyValue(k)); return Number.isFinite(x) ? x : d; };
     const cs = getComputedStyle(host);
@@ -161,8 +200,15 @@ function start() {
       look.rMax = num(rs, '--ring-max', 420);
       look.tilt = num(rs, '--ring-tilt', 30);
       look.y = num(rs, '--ring-y', -10);
+      look.rb = num(rs, '--ring-rb', 0);
+      look.clear = num(rs, '--ring-clear', 0);
       look.ringW = ring.clientWidth;
+      const rr = ring.getBoundingClientRect(), mid = rr.left + rr.width / 2;
+      const plateW = Math.max(0, ...plates.map((e) => e.offsetWidth));
+      look.plateH = plates.length ? plates[0].offsetHeight : 0;
+      look.room = Math.min(mid, document.documentElement.clientWidth - mid) - plateW * 0.56 - 12;
     }
+    look.boxW = host.offsetWidth; look.boxH = host.offsetHeight;
   }
   function fitCamera() {
     // the camera frames the box (the horizontal field is fixed: a wider box crops floor above and below);
@@ -249,7 +295,9 @@ function start() {
     const r = host.getBoundingClientRect();
     if (!r.width || !r.height) return;
     v.w = r.width; v.h = r.height;
-    const dpr = Math.min(DPR, r.width * r.height > 300000 ? 1.5 : 2);
+    // a large box draws at a lower pixel ratio (the refraction pass costs per pixel)
+    const area = r.width * r.height;
+    const dpr = Math.min(DPR, area > 500000 ? 1.25 : area > 300000 ? 1.5 : 2);
     v.cw = Math.round(r.width * (1 + PAD.l + PAD.r) * dpr);
     v.ch = Math.round(r.height * (1 + PAD.t + PAD.b) * dpr);
     // room on the right of the box up to the page edge, as a share of the box width
@@ -360,13 +408,14 @@ function start() {
     const key = yaw.toFixed(4) + ' ' + tip.toFixed(4);
     if (key === platesKey) return;
     platesKey = key;
-    const R = Math.min(look.rMax, look.ringW * look.r);
-    const tilt = THREE.MathUtils.degToRad(look.tilt) + tip * 0.45;
+    const R = Math.max(0, Math.min(look.rb ? look.rb * look.boxW : Math.min(look.rMax, look.ringW * look.r), look.room));
+    const tilt0 = THREE.MathUtils.degToRad(look.tilt), tilt = tilt0 + tip * 0.45;
+    const y0 = look.clear ? R * Math.sin(tilt0) * 0.95 - look.clear * look.boxH - look.plateH / 2 - 14 : look.y;
     plates.forEach((el, i) => {
       const a = PLATE_AT[i] + yaw;
       const x = R * Math.sin(a), z = R * Math.cos(a);
       el.style.setProperty('--px', x.toFixed(1) + 'px');
-      el.style.setProperty('--py', (z * Math.sin(tilt) * 0.95 + look.y).toFixed(1) + 'px');
+      el.style.setProperty('--py', (z * Math.sin(tilt) * 0.95 + y0).toFixed(1) + 'px');
       el.style.setProperty('--ps', (1 + (z / R) * 0.1).toFixed(3));
       el.style.setProperty('--po', (0.74 + 0.26 * (z / R + 1) / 2).toFixed(3));
       el.style.setProperty('--pz', z < -R * 0.2 ? 1 : 3);
