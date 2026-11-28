@@ -1,0 +1,424 @@
+<!-- pur4mance app screens, rebuilt in HTML/CSS from the app design (Figma Userflows 3.0, v2/app-shots/).
+     Loaded by appshow.js into every [data-appshow] block. "@@/" is replaced with the folder of appshow.js.
+     Desktop screens: 1440 × 1024 px. Mobile screens: 390 × 844 px. Styles: appui.css (section "app showcase"). -->
+
+<svg id="as-sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="as-i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1.6"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.6"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.6"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.6"/></symbol>
+  <symbol id="as-i-folder" viewBox="0 0 20 20"><path d="M2.8 5.6c0-.9.7-1.6 1.6-1.6h3.4l1.8 2h6c.9 0 1.6.7 1.6 1.6v7.2c0 .9-.7 1.6-1.6 1.6H4.4c-.9 0-1.6-.7-1.6-1.6z"/></symbol>
+  <symbol id="as-i-list" viewBox="0 0 20 20"><path d="M7 5.5h10M7 10h10M7 14.5h10"/><path d="M3.4 5.5h.2M3.4 10h.2M3.4 14.5h.2" stroke-width="1.8"/></symbol>
+  <symbol id="as-i-users" viewBox="0 0 20 20"><circle cx="7.6" cy="7" r="3"/><path d="M2.6 16.4c.5-2.7 2.5-4.2 5-4.2s4.5 1.5 5 4.2"/><path d="M12.6 4.2a3 3 0 0 1 0 5.6M14.4 12.4c1.6.5 2.7 1.8 3 4"/></symbol>
+  <symbol id="as-i-factory" viewBox="0 0 20 20"><path d="M2.8 16.6V9.4l4 2.4V9.4l4 2.4V3.6h3.4v13z"/><path d="M2 16.6h16"/></symbol>
+  <symbol id="as-i-chat" viewBox="0 0 20 20"><path d="M3.4 5c0-.9.7-1.6 1.6-1.6h10c.9 0 1.6.7 1.6 1.6v7c0 .9-.7 1.6-1.6 1.6H8.2L4.8 16.4v-2.8h-.2c-.7 0-1.2-.5-1.2-1.2z"/></symbol>
+  <symbol id="as-i-tag" viewBox="0 0 20 20"><path d="M10.6 3h5.2c.7 0 1.2.5 1.2 1.2v5.2c0 .3-.1.6-.4.9l-6.7 6.7c-.5.5-1.2.5-1.7 0L3 11.8c-.5-.5-.5-1.2 0-1.7l6.7-6.7c.3-.3.6-.4.9-.4z"/><circle cx="13.6" cy="6.4" r="1.2"/></symbol>
+  <symbol id="as-i-chev" viewBox="0 0 16 16"><path d="M6.2 3.6 10.6 8l-4.4 4.4"/></symbol>
+  <symbol id="as-i-back" viewBox="0 0 16 16"><path d="M9.8 3.6 5.4 8l4.4 4.4"/></symbol>
+  <symbol id="as-i-down" viewBox="0 0 16 16"><path d="M3.6 6.2 8 10.6l4.4-4.4"/></symbol>
+  <symbol id="as-i-check" viewBox="0 0 16 16"><path d="M4.4 8.3 6.9 10.8l4.7-5.4"/></symbol>
+  <symbol id="as-i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="as-i-pen" viewBox="0 0 20 20"><path d="M12.6 4.4 15.6 7.4 7.6 15.4H4.6v-3z"/></symbol>
+  <symbol id="as-i-shape" viewBox="0 0 20 20"><rect x="3.4" y="7.4" width="8.4" height="8.4" rx="1.4"/><circle cx="12.6" cy="6.8" r="3.4"/></symbol>
+  <symbol id="as-i-menu" viewBox="0 0 16 16"><path d="M3 5.8h10M3 10.2h10"/></symbol>
+  <symbol id="as-i-user" viewBox="0 0 20 20"><circle cx="10" cy="7.4" r="3.2"/><path d="M4.2 16.4c.7-3 3-4.6 5.8-4.6s5.1 1.6 5.8 4.6"/></symbol>
+  <symbol id="as-i-cursor" viewBox="0 0 24 24"><path d="M5 2.8v16.6l4.3-4.1 2.8 6.4 2.9-1.3-2.8-6.3h6z"/></symbol>
+</svg>
+
+<!-- sidebar (cloned into every desktop screen; data-nav on the screen picks the active item) -->
+<aside class="as-side" data-tpl="side">
+  <img class="as-logo" src="@@/../../shared/logo/pur4mance-wordmark.svg" width="457" height="46" alt="">
+  <nav class="as-nav">
+    <span class="as-nav-i" data-nav="dash" data-go="dash"><svg><use href="#as-i-grid"/></svg>Dashboard</span>
+    <span class="as-nav-i"><svg><use href="#as-i-folder"/></svg>Projects</span>
+    <span class="as-nav-i"><svg><use href="#as-i-list"/></svg>BOM</span>
+    <span class="as-nav-i"><svg><use href="#as-i-users"/></svg>Teams</span>
+    <span class="as-nav-i"><svg><use href="#as-i-factory"/></svg>Suppliers</span>
+    <span class="as-nav-i"><svg><use href="#as-i-chat"/></svg>Messages</span>
+    <span class="as-nav-i" data-nav="quote" data-go="upload"><svg><use href="#as-i-tag"/></svg>Get a quote</span>
+  </nav>
+  <div class="as-acct"><span class="as-av"><svg><use href="#as-i-user"/></svg></span>Account</div>
+</aside>
+
+<!-- ===================== D01 · Dashboard ===================== -->
+<div class="as-scr as-dash" data-scr="dash" data-nav="dash">
+  <p class="as-h1" style="top:38px">Good morning</p>
+  <p class="as-sub" style="top:97px">What should your next part cost?</p>
+
+  <div class="as-card as-up" style="left:296px;top:153px;width:672px;height:321px">
+    <img class="as-fill" src="@@/img/app-ui/dash-upload.webp" alt="" loading="lazy" decoding="async">
+    <p class="as-up-t">Upload a 3D model</p>
+    <p class="as-up-p">Most accurate. We read the geometry and fill in the data.</p>
+    <span class="as-btn" data-go="upload" style="left:32px;top:238px;width:197px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Upload file</span>
+    <span class="as-mono as-up-f">STEP, IGES, STL</span>
+  </div>
+  <div class="as-card as-opt" style="left:992px;top:153px">
+    <i class="as-opt-ic"><svg><use href="#as-i-shape"/></svg></i><b>Choose a ready shape</b>
+    <p>No 3D file? Pick a shape and enter the size.</p>
+    <span class="as-link">Choose shape<svg><use href="#as-i-chev"/></svg></span>
+  </div>
+  <div class="as-card as-opt" style="left:992px;top:326px">
+    <i class="as-opt-ic"><svg><use href="#as-i-pen"/></svg></i><b>Enter data by hand</b>
+    <p>For cost engineers who know the process.</p>
+    <span class="as-link">Enter data<svg><use href="#as-i-chev"/></svg></span>
+  </div>
+
+  <div class="as-stats">
+    <div class="as-card as-stat"><span>Processes</span><em class="as-mono">calculated</em><b>40+</b></div>
+    <div class="as-card as-stat"><span>Countries</span><em class="as-mono">compared</em><b>23+</b></div>
+    <div class="as-card as-stat"><span>Server locations</span><em class="as-mono">to choose</em><b>3</b></div>
+    <div class="as-card as-stat"><span>Third-party AI</span><em class="as-mono">connected</em><b>0</b></div>
+  </div>
+
+  <p class="as-h2" style="left:296px;top:647px">Latest projects</p>
+  <span class="as-link as-viewall">View all<svg><use href="#as-i-chev"/></svg></span>
+  <div class="as-projs">
+    <div class="as-card as-proj"><img src="@@/img/app-ui/proj-housing.webp" alt="" loading="lazy" decoding="async"><b>Automotive Housing<svg><use href="#as-i-chev"/></svg></b><p>Die cast aluminium housing for the EV motor controller</p><span class="as-mono"><span>Die casting</span><span></span></span></div>
+    <div class="as-card as-proj"><img src="@@/img/app-ui/proj-caliper.webp" alt="" loading="lazy" decoding="async"><b>Brake Caliper<svg><use href="#as-i-chev"/></svg></b><p>Machined steel brake caliper for heavy-duty trucks</p><span class="as-mono"><span>Machining</span><span></span></span></div>
+    <div class="as-card as-proj"><img src="@@/img/app-ui/proj-blade.webp" alt="" loading="lazy" decoding="async"><b>Turbine Blade<svg><use href="#as-i-chev"/></svg></b><p>Investment cast nickel alloy turbine blade</p><span class="as-mono"><span>Investment casting</span><span></span></span></div>
+  </div>
+</div>
+
+<!-- ===================== A01 · Upload your 3D model ===================== -->
+<div class="as-scr as-upload" data-scr="upload" data-nav="quote">
+  <div class="as-crumb"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>ALGO CALCULATION</span><i>/</i><span>DIE CASTING</span></div>
+  <p class="as-h1">Upload your 3D model</p>
+  <p class="as-sub">We read the geometry and fill in what we can. You confirm the rest.</p>
+
+  <div class="as-card as-render" style="left:296px;top:200px;width:696px;height:560px">
+    <img class="as-fill" src="@@/img/app-ui/upload-part.webp" alt="" loading="lazy" decoding="async">
+    <div class="as-file">
+      <span class="as-mono as-file-k">STEP</span>
+      <span class="as-file-n">DIE_CASTING_05.STEP<span class="as-mono">uploaded</span></span>
+      <span class="as-ok"><svg><use href="#as-i-check"/></svg></span>
+      <span class="as-file-bar"><i></i></span>
+    </div>
+    <span class="as-tagline"><i></i><b></b><span class="as-mono">Die casting</span></span>
+    <p class="as-drop">Drop another file or <b>browse</b><i>·</i><span class="as-mono">STEP, IGES, STL</span></p>
+  </div>
+
+  <div class="as-card as-panel" style="height:617px">
+    <p class="as-panel-t">Die casting for</p>
+    <div class="as-form">
+      <span class="as-lbl">Part name</span><span class="as-in">Die-cast housing</span>
+      <span class="as-lbl">Parts per year</span><span class="as-in as-in-hot">5,000<em class="as-mono">pcs</em></span>
+      <span class="as-lbl">Material</span><span class="as-in as-sel">AlSi10Mg (Fe)<svg><use href="#as-i-down"/></svg></span>
+      <span class="as-lbl">Delivery to</span><span class="as-in as-sel">Germany<svg><use href="#as-i-down"/></svg></span>
+    </div>
+    <span class="as-btn as-btn-c" data-go="proc" style="left:25px;top:476px;width:310px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+    <span class="as-btn2" style="left:25px;top:537px;width:310px">Save draft</span>
+  </div>
+</div>
+
+<!-- ===================== A04 · Choose the processes ===================== -->
+<div class="as-scr as-proc" data-scr="proc" data-nav="quote">
+  <div class="as-crumb"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>ALGO CALCULATION</span><i>/</i><span>DIE CASTING</span></div>
+  <p class="as-h1">Choose the processes</p>
+  <p class="as-sub">Pick what happens to the part after casting.</p>
+
+  <div class="as-pgrid">
+    <div class="as-card as-pc sel" data-p="X-ray"><span class="as-pc-im as-pc-tint"><img src="@@/img/app-ui/p-xray.webp" alt="" loading="lazy" decoding="async"></span><b>X-ray</b><span class="as-tg on"></span><p>Finds cracks and pores inside the casting.</p></div>
+    <div class="as-card as-pc sel" data-p="Blasting" data-pre="off"><span class="as-pc-im"><img src="@@/img/app-ui/p-blasting.webp" alt="" loading="lazy" decoding="async"></span><b>Blasting</b><span class="as-tg on"></span><p>Cleans and smooths the surface.</p></div>
+    <div class="as-card as-pc sel" data-p="Machining" data-pre="off"><span class="as-pc-im"><img src="@@/img/app-ui/p-machining.webp" alt="" loading="lazy" decoding="async"></span><b>Machining</b><span class="as-tg on"></span><p>Drilling, milling and turning.</p></div>
+    <div class="as-card as-pc" data-p="Laser marking"><span class="as-pc-im"><img src="@@/img/app-ui/p-laser.webp" alt="" loading="lazy" decoding="async"></span><b>Laser marking</b><span class="as-tg"></span><p>Part number and batch on the part.</p></div>
+    <div class="as-card as-pc" data-p="Cleaning"><span class="as-pc-im as-pc-tint"><img src="@@/img/app-ui/p-cleaning.webp" alt="" loading="lazy" decoding="async"></span><b>Cleaning</b><span class="as-tg"></span><p>Removes oil and chips before delivery.</p></div>
+    <div class="as-card as-pc" data-p="Inspection"><span class="as-pc-im"><img src="@@/img/app-ui/p-inspection.webp" alt="" loading="lazy" decoding="async"></span><b>Inspection</b><span class="as-tg"></span><p>Checks size and shape of the parts.</p></div>
+  </div>
+
+  <div class="as-card as-panel" style="height:410px">
+    <p class="as-panel-t">Die casting for</p>
+    <div class="as-fbox"><span class="as-mono as-fbox-k">STEP</span><span>DIE_CASTING_05.STEP<small>5,000 parts per year</small></span></div>
+    <p class="as-pcount">Selected processes</p>
+    <div class="as-chips"><span>X-ray</span><span>Blasting</span><span>Machining</span></div>
+    <div class="as-addp"><svg><use href="#as-i-plus"/></svg><span>Add a custom process<small>If you can't find yours in the list</small></span></div>
+    <span class="as-btn as-btn-c" data-go="cplx" style="left:25px;top:330px;width:310px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+  </div>
+</div>
+
+<!-- ===================== A06 · How complex is the part? ===================== -->
+<div class="as-scr as-cplx" data-scr="cplx" data-nav="quote">
+  <div class="as-crumb"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>ALGO CALCULATION</span><i>/</i><span>DIE CASTING</span></div>
+  <p class="as-h1">How complex is the part?</p>
+  <p class="as-sub">Undercuts, holes, openings and parts that stick out.</p>
+
+  <div class="as-card as-q" style="top:200px;height:156px">
+    <span class="as-lbl" style="top:22px">Complexity</span>
+    <div class="as-seg" style="top:49px" data-pre="1" data-i="2"><span>Low</span><span>Medium</span><span>High</span></div>
+    <p class="as-qnote">High: cores and slides found in the 3D file.</p>
+  </div>
+  <div class="as-card as-q" style="top:377px;height:251px">
+    <span class="as-cbr" style="top:23px"><i class="as-cb on" data-pre="off"><svg><use href="#as-i-check"/></svg></i>Strong rounding of edges or polish</span>
+    <span class="as-lbl" style="top:63px">Part needs to be</span>
+    <div class="as-seg" style="top:88px" data-i="0"><span>Washed</span><span>Dried</span><span>Ionised air</span></div>
+    <span class="as-lbl" style="top:154px">Particle size</span>
+    <div class="as-seg" style="top:181px" data-i="0"><span>Coarse</span><span>Fine</span></div>
+  </div>
+  <div class="as-card as-q" style="top:649px;height:203px">
+    <span class="as-cbr" style="top:23px"><i class="as-cb"><svg><use href="#as-i-check"/></svg></i>Marked by laser or similar</span>
+    <span class="as-lbl" style="top:64px;left:24px">Length</span><span class="as-lbl" style="top:64px;left:245px">Width</span><span class="as-lbl" style="top:64px;left:466px">Lasered area</span>
+    <span class="as-in as-in-off" style="top:91px;left:24px">0<em class="as-mono">mm</em></span>
+    <span class="as-in as-in-off" style="top:91px;left:245px">0<em class="as-mono">mm</em></span>
+    <span class="as-in as-in-off" style="top:91px;left:466px">0<em class="as-mono">mm²</em></span>
+    <span class="as-cbr" style="top:158px"><i class="as-cb"><svg><use href="#as-i-check"/></svg></i>Sensitive to impact, or parts can break off easily</span>
+  </div>
+  <span class="as-btn" data-go="test" style="left:296px;top:880px;width:215px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Next: Testing</span>
+
+  <div class="as-card as-panel as-steps" style="height:621px">
+    <img class="as-steps-im" src="@@/img/app-ui/q-sliders.webp" alt="" loading="lazy" decoding="async">
+    <b class="as-steps-f">DIE_CASTING_05.STEP</b>
+    <span class="as-mono as-steps-m">AlSi10Mg<i>·</i>5,000 parts per year</span>
+    <ol>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Die casting<small>AlSi10Mg</small></li>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Processes<small>X-ray, blasting, machining</small></li>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Shape<small>Rectangle</small></li>
+      <li class="now"><i>4</i>Complexity</li>
+      <li><i>5</i>Testing</li>
+      <li><i>6</i>Holes</li>
+      <li><i>7</i>Turning</li>
+      <li><i>8</i>Milling</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===================== A07 · How do you test the parts? ===================== -->
+<div class="as-scr as-test" data-scr="test" data-nav="quote">
+  <div class="as-crumb"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>ALGO CALCULATION</span><i>/</i><span>DIE CASTING</span></div>
+  <p class="as-h1">How do you test the parts?</p>
+  <p class="as-sub">Testing adds to the cost of every part.</p>
+
+  <div class="as-card as-q" style="top:200px;height:489px">
+    <span class="as-lbl" style="top:29px;left:29px">Parts tested</span>
+    <span class="as-in" style="top:56px;left:29px;width:308px"><span class="as-ph">0</span><em class="as-mono">pcs</em></span>
+    <span class="as-lbl" style="top:29px;left:358px">Per</span>
+    <div class="as-seg" style="top:56px;left:358px;width:309px" data-i="0"><span>Day</span><span>Week</span><span>Month</span><span>Year</span></div>
+    <span class="as-lbl" style="top:128px;left:29px">Measuring method</span>
+    <div class="as-seg" style="top:155px;left:29px;width:637px" data-pre="1" data-i="0"><span>Both</span><span>Tactile</span><span>Optical</span></div>
+    <span class="as-lbl" style="top:226px;left:29px">Tactile share</span>
+    <span class="as-in" style="top:253px;left:29px;width:308px"><span class="as-ph">0</span><em class="as-mono">%</em></span>
+    <span class="as-lbl" style="top:226px;left:358px">Optical share</span>
+    <span class="as-in" style="top:253px;left:358px;width:308px"><span class="as-ph">0</span><em class="as-mono">%</em></span>
+    <hr class="as-hr" style="top:325px">
+    <div class="as-trow" style="top:347px"><b>X-ray inspection</b><small>Finds pores inside the casting</small><span class="as-tg on" data-pre="off"></span></div>
+    <div class="as-trow" style="top:414px"><b>Leak test</b><small>Needed for sealed housings</small><span class="as-tg"></span></div>
+  </div>
+  <span class="as-btn" data-go="result" style="left:296px;top:717px;width:204px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Next: Holes</span>
+  <span class="as-btn2" data-go="result" style="left:512px;top:717px;width:141px">Skip this step</span>
+
+  <div class="as-card as-panel as-steps" style="height:626px">
+    <img class="as-steps-im" src="@@/img/app-ui/q-sliders.webp" alt="" loading="lazy" decoding="async">
+    <b class="as-steps-f">DIE_CASTING_05.STEP</b>
+    <span class="as-mono as-steps-m">AlSi10Mg<i>·</i>5,000 parts per year</span>
+    <ol>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Die casting<small>AlSi10Mg</small></li>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Processes<small>X-ray, blasting, machining</small></li>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Shape<small>Housing with ribs</small></li>
+      <li class="done"><i><svg><use href="#as-i-check"/></svg></i>Complexity<small>High</small></li>
+      <li class="now"><i>5</i>Testing</li>
+      <li><i>6</i>Holes</li>
+      <li><i>7</i>Turning</li>
+      <li><i>8</i>Milling</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===================== A11 · Your target price is ready ===================== -->
+<div class="as-scr as-result" data-scr="result" data-nav="quote">
+  <div class="as-crumb as-crumb-2"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>ALGO CALCULATION</span><i>/</i><span>DIE-CAST HOUSING</span></div>
+  <div class="as-rtabs"><span class="on" data-go="result">Price &amp; emissions</span><span>Suppliers</span><span data-go="compare">Compare</span></div>
+  <p class="as-h1 as-h1-2">Your target price is ready</p>
+  <p class="as-sub as-sub-2">Die casting · AlSi10Mg · 5,000 parts per year</p>
+  <span class="as-btn2" style="left:1039px;top:137px;width:123px">Export PDF</span>
+  <span class="as-btn" data-go="sent" style="left:1176px;top:137px;width:215px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Send request</span>
+
+  <div class="as-card as-price" style="left:296px;top:218px;width:671px;height:416px">
+    <span class="as-bars-im"><img src="@@/img/app-ui/res-bars.webp" alt="" loading="lazy" decoding="async"></span>
+    <span class="as-mono as-cz" style="left:309px;top:19px">Czechia</span>
+    <span class="as-price-l">Target price per part</span>
+    <b class="as-price-v">€2.86</b>
+    <span class="as-price-s">Czechia · all criteria met</span>
+    <svg class="as-ruler" viewBox="0 0 300 62" aria-hidden="true">
+      <path class="as-sc-m" d="M3 38v-12M77.5 38v-12M152 38v-12M226.5 38v-12M297 38v-12"/>
+      <path class="as-sc-t" d="M10.5 38v-7M18 38v-7M25.5 38v-7M33 38v-7M40.5 38v-7M48 38v-7M55.5 38v-7M63 38v-7M70.5 38v-7M85 38v-7M92.5 38v-7M100 38v-7M107.5 38v-7M115 38v-7M122.5 38v-7M130 38v-7M137.5 38v-7M145 38v-7M159.5 38v-7M167 38v-7M174.5 38v-7M182 38v-7M189.5 38v-7M197 38v-7M204.5 38v-7M212 38v-7M219.5 38v-7M234 38v-7M241.5 38v-7M249 38v-7M256.5 38v-7M264 38v-7M271.5 38v-7M279 38v-7M286.5 38v-7"/>
+      <g class="as-sc-on"><path d="M115 38V7"/><circle cx="115" cy="5" r="4.2"/></g>
+      <g class="as-sc-c"><text y="58" x="7">CN</text><text y="58" x="77">MX</text><text y="58" x="115" class="on">CZ</text><text y="58" x="152">DE</text><text y="58" x="290">US</text></g>
+    </svg>
+  </div>
+
+  <div class="as-card as-cost" style="left:296px;top:659px;width:671px;height:343px">
+    <p class="as-h3">Cost breakdown</p><span class="as-mono as-cost-pp">per part</span>
+    <ul>
+      <li>Material<span class="as-bar"><i style="--w:.70"></i></span></li>
+      <li>Die casting<span class="as-bar"><i style="--w:.50"></i></span></li>
+      <li class="hot">Milling<span class="as-bar"><i style="--w:1"></i></span></li>
+      <li>Drilling<span class="as-bar"><i style="--w:.20"></i></span></li>
+      <li>Melting<span class="as-bar"><i style="--w:.20"></i></span></li>
+      <li>Leakage testing<span class="as-bar"><i style="--w:.20"></i></span></li>
+      <li>Blasting<span class="as-bar"><i style="--w:.10"></i></span></li>
+    </ul>
+  </div>
+
+  <div class="as-card as-co2" style="left:992px;top:218px;width:399px;height:340px">
+    <img src="@@/img/app-ui/res-molecule.webp" alt="" loading="lazy" decoding="async">
+    <span class="as-co2-l">CO₂ per part</span>
+    <p class="as-co2-t">Energy consumption and CO₂ emissions for every manufacturing step.</p>
+    <span class="as-co2-w">Ways to cut emissions<svg><use href="#as-i-chev"/></svg></span>
+  </div>
+
+  <div class="as-card as-sup" style="left:992px;top:583px;width:399px;height:320px">
+    <p class="as-h3">Suppliers that fit this job</p>
+    <ul>
+      <li><i class="as-sb">DE</i><b>Germany<small>Criteria met</small></b><span class="as-mono">€3.17</span></li>
+      <li class="best"><i class="as-sb">CZ</i><b>Czechia<small>Best match</small></b><span class="as-mono">€2.86</span></li>
+      <li><i class="as-sb">MX</i><b>Mexico<small>Logistics 14%</small></b><span class="as-mono">€2.71</span></li>
+    </ul>
+    <span class="as-link as-sup-all">Show all suppliers<svg><use href="#as-i-chev"/></svg></span>
+  </div>
+</div>
+
+<!-- ===================== R02 · Where should it be made? ===================== -->
+<div class="as-scr as-compare" data-scr="compare" data-nav="quote">
+  <div class="as-crumb as-crumb-2"><svg><use href="#as-i-back"/></svg><span>HOME</span><i>/</i><span>DIE-CAST HOUSING</span></div>
+  <div class="as-rtabs"><span data-go="result">Price &amp; emissions</span><span>Suppliers</span><span class="on">Compare</span></div>
+  <p class="as-h1 as-h1-2">Where should it be made?</p>
+  <p class="as-sub as-sub-3">Lowest calculated cost, matched to your criteria.</p>
+
+  <div class="as-card as-tbl" style="left:296px;top:224px;width:671px;height:520px">
+    <span class="as-bars-im as-bars-im-2"><img src="@@/img/app-ui/res-bars.webp" alt="" loading="lazy" decoding="async"></span>
+    <div class="as-th as-mono"><span>Country</span><span>Price</span><span></span><span></span></div>
+    <ul>
+      <li><i class="as-cc">CN</i><b>China</b><span>€2.38</span><span class="as-bar"><i style="--w:.654"></i></span><em>Lead time 9 wks</em></li>
+      <li><i class="as-cc">MX</i><b>Mexico</b><span>€2.71</span><span class="as-bar"><i style="--w:.745"></i></span><em>Logistics 14%</em></li>
+      <li class="best"><i class="as-cc">CZ</i><b>Czechia</b><span>€2.86</span><span class="as-bar"><i style="--w:.786"></i></span><em class="ok">Criteria met</em></li>
+      <li><i class="as-cc">DE</i><b>Germany</b><span>€3.17</span><span class="as-bar"><i style="--w:.871"></i></span><em class="ok">Criteria met</em></li>
+      <li><i class="as-cc">US</i><b>USA</b><span>€3.64</span><span class="as-bar"><i style="--w:1"></i></span><em class="ok">Criteria met</em></li>
+    </ul>
+  </div>
+
+  <div class="as-card as-crit" style="left:992px;top:224px;width:399px;height:202px">
+    <p class="as-h3">Your criteria</p>
+    <div><span>Lead time ≤ 6 weeks</span><span class="as-tg on"></span></div>
+    <div><span>Logistics costs ≤ 10%</span><span class="as-tg on"></span></div>
+    <div><span>CO₂ footprint</span><span class="as-tg"></span></div>
+  </div>
+
+  <div class="as-card as-best" style="left:992px;top:451px;width:399px;height:236px">
+    <span class="as-best-l">Best location</span>
+    <b class="as-best-v">Czechia</b>
+    <p>The cheapest location that meets all your criteria.</p>
+    <span class="as-btn" data-go="sent" style="left:25px;top:161px;width:305px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Show suppliers in Czechia</span>
+  </div>
+</div>
+
+<!-- ===================== R04 · Request sent ===================== -->
+<div class="as-scr as-sent" data-scr="sent" data-nav="quote">
+  <span class="as-tagim"><img src="@@/img/app-ui/sent-tag.webp" alt="" loading="lazy" decoding="async"></span>
+  <p class="as-sent-t">Request sent to suppliers</p>
+  <p class="as-sent-p">They see your target price and the cost breakdown.</p>
+  <div class="as-card as-sent-c">
+    <div><i class="as-sb">CZ</i><b>Czechia<small>Best match</small></b><span class="as-sentb">Sent</span></div>
+    <div><i class="as-sb">DE</i><b>Germany<small>Criteria met</small></b><span class="as-sentb">Sent</span></div>
+  </div>
+  <span class="as-btn" data-go="dash" style="left:644px;top:856px;width:229px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Back to project</span>
+  <span class="as-btn2" style="left:886px;top:856px;width:158px">Open messages</span>
+</div>
+
+<!-- ===================== mobile · M01–M06 (390 × 844) ===================== -->
+<div class="as-m" data-scr="m1">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <span class="as-m-top">New calculation<span class="as-m-dash d1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <p class="as-m-h">From 3D model to target price.</p>
+  <p class="as-m-sub" style="top:194px">Upload your part. We read the geometry.</p>
+  <div class="as-m-im" style="top:234px;height:249px"><img src="@@/img/app-ui/m-part.webp" alt="" loading="lazy" decoding="async">
+    <span class="as-m-file"><span class="as-mono">STEP</span><b>DIE_CASTING_05.STEP<small>uploaded</small></b></span></div>
+  <span class="as-m-lbl" style="top:499px">Parts per year</span>
+  <span class="as-m-in" style="top:526px">5,000<em class="as-mono">pcs</em></span>
+  <span class="as-m-lbl" style="top:590px">Material</span>
+  <span class="as-m-in" style="top:617px">AlSi10Mg (Fe)<svg><use href="#as-i-down"/></svg></span>
+  <span class="as-btn as-m-btn" data-go="m2"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+</div>
+
+<div class="as-m" data-scr="m2">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <span class="as-m-top">Technology<span class="as-m-dash d2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <p class="as-m-h">Choose the technology</p>
+  <p class="as-m-sub">Die casting fits this part best.</p>
+  <div class="as-m-grid">
+    <div class="as-card as-m-pc sel"><span class="as-m-pim"><img src="@@/img/app-ui/m-diecast.webp" alt="" loading="lazy" decoding="async"><em>Best fit</em></span><b>Die casting</b><i class="as-rad on"></i><p>Metal parts in large series.</p></div>
+    <div class="as-card as-m-pc"><span class="as-m-pim"><img src="@@/img/app-ui/m-moulding.webp" alt="" loading="lazy" decoding="async"></span><b>Moulding</b><i class="as-rad"></i><p>Plastic parts in large series.</p></div>
+    <div class="as-card as-m-pc"><span class="as-m-pim"><img src="@@/img/app-ui/m-stamping.webp" alt="" loading="lazy" decoding="async"></span><b>Stamping</b><i class="as-rad"></i><p>Sheet metal parts.</p></div>
+    <div class="as-card as-m-pc"><span class="as-m-pim"><img src="@@/img/app-ui/m-turning.webp" alt="" loading="lazy" decoding="async"></span><b>Turning</b><i class="as-rad"></i><p>Round parts from bar.</p></div>
+  </div>
+  <span class="as-btn as-m-btn" data-go="m3"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+</div>
+
+<div class="as-m" data-scr="m3">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <span class="as-m-top">Part data<span class="as-m-dash d3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <p class="as-m-h">Check the part data</p>
+  <p class="as-m-sub">Most values come from the 3D file.</p>
+  <div class="as-m-im" style="top:197px;height:150px"><img src="@@/img/app-ui/m-check.webp" alt="" loading="lazy" decoding="async"></div>
+  <span class="as-m-lbl" style="top:363px">Average wall thickness</span>
+  <span class="as-m-in as-m-need" style="top:390px">0<em class="as-mono">mm</em></span>
+  <span class="as-m-src need" style="top:446px">NEED TO FILL</span>
+  <span class="as-m-lbl" style="top:478px">Projected surface</span><span class="as-m-lbl" style="top:478px;left:201px">Part weight</span>
+  <span class="as-m-in" style="top:505px;width:172px"><span class="as-ph">—</span><em class="as-mono">cm²</em></span>
+  <span class="as-m-in" style="top:505px;left:201px;width:173px"><span class="as-ph">—</span><em class="as-mono">kg</em></span>
+  <span class="as-m-src" style="top:561px">FROM 3D FILE</span><span class="as-m-src" style="top:561px;left:201px">FROM 3D FILE</span>
+  <span class="as-m-lbl" style="top:593px">Bounding box</span>
+  <span class="as-m-in" style="top:620px"><span class="as-ph">—</span><em class="as-mono">mm</em></span>
+  <span class="as-m-src" style="top:676px">FROM 3D FILE</span>
+  <span class="as-btn as-m-btn" data-go="m4"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+</div>
+
+<div class="as-m" data-scr="m4">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <span class="as-m-top">Processes<span class="as-m-dash d4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <p class="as-m-h">Choose the processes</p>
+  <p class="as-m-sub">What happens after casting?</p>
+  <div class="as-m-grid as-m-grid-p">
+    <div class="as-card as-m-pc sel"><span class="as-m-pim as-pc-tint"><img src="@@/img/app-ui/p-xray.webp" alt="" loading="lazy" decoding="async"></span><b>X-ray</b><span class="as-tg on"></span><p>Finds cracks and pores.</p></div>
+    <div class="as-card as-m-pc sel"><span class="as-m-pim as-m-pim-w"><img src="@@/img/app-ui/p-blasting.webp" alt="" loading="lazy" decoding="async"></span><b>Blasting</b><span class="as-tg on"></span><p>Cleans the surface.</p></div>
+    <div class="as-card as-m-pc sel"><span class="as-m-pim as-m-pim-w"><img src="@@/img/app-ui/p-machining.webp" alt="" loading="lazy" decoding="async"></span><b>Machining</b><span class="as-tg on"></span><p>Drilling and milling.</p></div>
+    <div class="as-card as-m-pc"><span class="as-m-pim as-m-pim-w"><img src="@@/img/app-ui/p-inspection.webp" alt="" loading="lazy" decoding="async"></span><b>Inspection</b><span class="as-tg"></span><p>Checks size and shape.</p></div>
+  </div>
+  <span class="as-btn as-m-btn" data-go="m5"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Continue</span>
+</div>
+
+<div class="as-m" data-scr="m5">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <span class="as-m-top">Testing<span class="as-m-dash d5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <p class="as-m-h">How do you test the parts?</p>
+  <p class="as-m-sub" style="top:194px">Testing adds to the cost of every part.</p>
+  <div class="as-card as-m-card" style="top:233px;height:409px">
+    <span class="as-m-lbl" style="top:20px;left:16px">Parts tested</span>
+    <span class="as-m-in" style="top:47px;left:16px;width:326px"><span class="as-ph">0</span><em class="as-mono">pcs</em></span>
+    <span class="as-m-lbl" style="top:112px;left:16px">Per</span>
+    <div class="as-seg as-m-seg" style="top:138px" data-i="0"><span>Day</span><span>Week</span><span>Month</span><span>Year</span></div>
+    <span class="as-m-lbl" style="top:202px;left:16px">Measuring method</span>
+    <div class="as-seg as-m-seg" style="top:228px" data-i="0"><span>Both</span><span>Tactile</span><span>Optical</span></div>
+    <div class="as-trow as-m-trow" style="top:292px"><b>X-ray inspection</b><small>Finds pores inside the casting</small><span class="as-tg on"></span></div>
+    <div class="as-trow as-m-trow" style="top:349px"><b>Leak test</b><small>Needed for sealed housings</small><span class="as-tg"></span></div>
+  </div>
+  <span class="as-btn as-m-btn" data-go="m6" style="top:696px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Next: Holes</span>
+  <span class="as-btn2 as-m-btn" data-go="m6">Skip this step</span>
+</div>
+
+<div class="as-m" data-scr="m6">
+  <span class="as-m-rb as-m-back"><svg><use href="#as-i-back"/></svg></span><span class="as-m-rb as-m-menu"><svg><use href="#as-i-menu"/></svg></span>
+  <img class="as-m-logo" src="@@/../../shared/logo/pur4mance-wordmark.svg" width="457" height="46" alt="">
+  <p class="as-m-h">Your target price is ready</p>
+  <div class="as-card as-m-card as-m-price" style="top:167px;height:245px">
+    <span class="as-bars-im"><img src="@@/img/app-ui/res-bars.webp" alt="" loading="lazy" decoding="async"></span>
+    <span class="as-mono as-cz" style="left:140px;top:10px">Czechia</span>
+    <span class="as-m-pl">Target price per part</span><b class="as-m-pv">€2.86</b>
+    <span class="as-m-cl">Czechia</span><b class="as-m-cv">Criteria met</b>
+  </div>
+  <div class="as-card as-m-card as-cost as-m-cost" style="top:428px;height:201px">
+    <p class="as-h3">Cost breakdown</p>
+    <ul>
+      <li>Material<span class="as-bar"><i style="--w:.70"></i></span></li>
+      <li>Die casting<span class="as-bar"><i style="--w:.50"></i></span></li>
+      <li class="hot">Milling<span class="as-bar"><i style="--w:1"></i></span></li>
+      <li>Drilling<span class="as-bar"><i style="--w:.20"></i></span></li>
+    </ul>
+  </div>
+  <span class="as-btn as-m-btn" data-go="m1" style="top:696px"><i class="as-btn-ic"><svg><use href="#as-i-chev"/></svg></i>Send request</span>
+  <span class="as-btn2 as-m-btn">See suppliers</span>
+</div>

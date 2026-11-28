@@ -348,6 +348,9 @@
   if (baked.length) modules.push({ file: 'objects3d.js', els: baked });
   const cube = document.querySelector('.data2 [data-model]');
   if (cube) modules.push({ file: 'viewer3d.js', els: [cube] });
+  // the app showcase: the screens (appshow.html) and their logic (appshow.js), home and how-it-works
+  const shows = [...document.querySelectorAll('[data-appshow]')];
+  if (shows.length) modules.unshift({ file: 'appshow.js', els: shows });
   if (modules.length && 'IntersectionObserver' in window) {
     const idle = (fn, ms) => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : fn()), ms);
     const go = (m) => {
@@ -478,28 +481,6 @@
     io.observe(loc);
     update();
   }
-
-  // ---------- app screens (how-it-works): upload loop, quantity tabs, process chips ----------
-  document.querySelectorAll('.ui-steps').forEach((flow) => {
-    const seg = flow.querySelector('.ui-seg');
-    const segBtns = seg ? [...seg.querySelectorAll('button')] : [];
-    const setSeg = (i) => {
-      seg.dataset.on = String(i);
-      segBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    };
-    segBtns.forEach((b, i) => b.addEventListener('click', () => { setSeg(i); clearInterval(timer); }));
-    flow.querySelectorAll('.ui-chips button').forEach((b) => b.addEventListener('click', () => {
-      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-    }));
-    let timer = 0;
-    const io = new IntersectionObserver((es) => {
-      const on = es.some((e) => e.isIntersecting);
-      flow.classList.toggle('is-live', on || flow.classList.contains('is-live'));
-      clearInterval(timer);
-      if (on && seg && !reduce) timer = setInterval(() => setSeg(seg.dataset.on === '1' ? 0 : 1), 2800);
-    }, { threshold: .2 });
-    io.observe(flow);
-  });
 
   // ---------- billing toggle ----------
   const billing = document.querySelector('.billing:not([data-own])');  // [data-own]: the pricing page runs its own
