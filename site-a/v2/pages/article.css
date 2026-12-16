@@ -93,7 +93,7 @@ html .ar-body h2 {
   font-size: 31px;
   line-height: 37px;
   letter-spacing: -.028em;
-  scroll-margin-top: 32px;
+  scroll-margin-top: 20px;
 }
 .ar-body h2 + p { margin-top: 18px; }
 .h-n::before {
@@ -109,7 +109,7 @@ html .ar-body h2 {
 }
 
 /* contents */
-.ar-toc { position: sticky; top: 36px; padding-top: 4px; }
+.ar-toc { position: sticky; top: calc(var(--bar-h) + 28px); padding-top: 4px; }
 .ar-toc ol, .ar-sheet ol { counter-reset: t; list-style: none; margin: 0; padding: 0; }
 .ar-toc li, .ar-sheet li { counter-increment: t; }
 .ar-toc a, .ar-sheet a { position: relative; display: grid; grid-template-columns: 28px 1fr; padding: 8px 0 8px 14px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); transition: color .2s; }
@@ -121,7 +121,8 @@ html .ar-body h2 {
 .ar-pill-wrap { display: none; }
 
 /* reading progress */
-.ar-progress { position: fixed; z-index: 40; inset: 0 0 auto 0; height: 3px; pointer-events: none; }
+/* on the lower edge of the header */
+.ar-progress { position: fixed; z-index: 40; inset: calc(var(--bar-h) - 2px) 0 auto 0; height: 3px; pointer-events: none; }
 .ar-progress i { display: block; height: 100%; background: var(--orange); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 
 /* ---------- figures ---------- */

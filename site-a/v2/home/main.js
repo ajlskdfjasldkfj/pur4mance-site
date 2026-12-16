@@ -23,6 +23,26 @@
     document.addEventListener('pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) set(false); });
   }
 
+  // ---------- the header stays on screen ----------
+  // two observers, no scroll handler: is-stuck = the page is scrolled; is-past = the first screen's own button is gone
+  if (bar && 'IntersectionObserver' in window) {
+    const sense = document.createElement('i');
+    sense.className = 'bar-sense';
+    sense.setAttribute('aria-hidden', 'true');
+    document.body.prepend(sense);
+    const own = document.querySelector('#main > :first-child a.plastic');
+    new IntersectionObserver((es) => {
+      const on = !es[es.length - 1].isIntersecting;
+      bar.classList.toggle('is-stuck', on);
+      if (!own) bar.classList.toggle('is-past', on);
+    }).observe(sense);
+    if (own) new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      bar.classList.toggle('is-past', !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2);
+    }, { rootMargin: '-56px 0px 0px 0px' }).observe(own);
+    bar.classList.add('is-fixed');
+  }
+
   // ---------- turntable: a rendered 36-frame turn, scrubbed by drag ----------
   // frames: img/seq/<name>-f_0001.jpg … f_0036.jpg (frame 1 = the still)
   function turntable({ name, frameImg, still, hit, onTurn, intro, locked }) {

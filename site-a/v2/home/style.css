@@ -29,10 +29,11 @@
 
   --gutter: 66px;
   --hero-h: clamp(760px, 100svh, 1040px);
+  --bar-h: 64px;           /* the header while the page is scrolled */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 12px); }
 body {
   margin: 0;
   background: var(--paper);
@@ -99,6 +100,14 @@ svg { display: block; }
   color: var(--orange-ink);
 }
 .menu { display: none; }
+
+/* the header stays on screen (main.js): clear over the first screen, then a lower white strip.
+   A plain colour, no blur: a blur over the films would slow the scroll */
+.bar-sense { position: absolute; top: 0; left: 0; width: 1px; height: 12px; pointer-events: none; }
+.bar.is-fixed { position: fixed; transition: height .22s ease, background-color .22s ease, box-shadow .22s ease; }
+.bar.is-fixed .pill { transition: height .22s ease; }
+.bar.is-stuck { height: var(--bar-h); background-color: #fff; box-shadow: 0 1px 0 var(--hair); }
+.brand-mark { display: none !important; }
 
 /* ---------- hero ---------- */
 .hero {
@@ -492,10 +501,15 @@ h1 {
 /* ---------- phone ---------- */
 @media (max-width: 760px) {
   /* the first screen is exactly the visible part of the screen (browser bars open): 100svh */
-  :root { --gutter: 20px; --hero-h: max(540px, 100svh); --safe-b: env(safe-area-inset-bottom, 0px); }
+  :root { --gutter: 20px; --bar-h: 56px; --hero-h: max(540px, 100svh); --safe-b: env(safe-area-inset-bottom, 0px); }
   .bar { height: 68px; padding: 0 16px 0 20px; grid-template-columns: 1fr auto; }
   .brand img { height: 19px; }
   .bar-end .pill { display: none; }
+  /* once the button of the first screen is out of sight, the header carries it; the short logo makes room */
+  .bar.is-fixed.is-past .pill { display: inline-flex; padding: 0 18px; }
+  .bar.is-past .brand-mark { display: block !important; height: 34px; }
+  .bar.is-past .brand-word { display: none; }
+  .bar.is-fixed.is-past.is-open .nav .nav-cta { display: none; }      /* the header shows it already */
   .menu { width: 44px; height: 44px; padding: 0 14px; }
 
   /* the phone photo has the part in its middle; a little more is cut from the top than from the bottom,
@@ -612,6 +626,19 @@ h1 {
 .plastic:hover { filter: brightness(1.04) saturate(1.06); }
 .plastic:active { transform: translateY(1px); }
 .pill.plastic { font-weight: 500; }
+/* in the white strip: no glass blur, and a short shadow that stays inside the strip */
+.bar.is-stuck .pill, .bar.is-stuck .menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bar.is-stuck .pill {
+  height: 44px;
+  padding: 0 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 0 0 1px rgba(226, 104, 0, .62),
+    inset 0 -8px 14px -6px rgba(255, 232, 80, .75),
+    inset 0 -1px 0 rgba(170, 70, 0, .35),
+    0 2px 6px -1px rgba(255, 120, 0, .35);
+}
+.bar.is-stuck .menu { border-color: transparent; background: var(--paper-2); box-shadow: none; }
 .nav-cta { display: none; }
 
 /* =====================================================================
@@ -622,6 +649,8 @@ h1 {
   margin: 0 auto;
   padding: 136px var(--gutter) 0;
 }
+/* a section brings its own space above the heading, also for the header */
+.sec[id] { scroll-margin-top: calc(-12px - var(--bar-h)); }
 .sec h2, .closing h2, .data2 h2 {
   font-weight: 400;
   font-size: 58px;
@@ -1076,8 +1105,9 @@ h3 { margin: 0; font-weight: 500; }
     backdrop-filter: blur(24px) saturate(1.4);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), var(--glass-shadow);
   }
+  .bar.is-stuck.is-open .nav { top: calc(var(--bar-h) + 8px); }
   .bar.is-open .nav a { padding: 13px 14px; font-size: 17px; border-radius: 12px; }
-  .bar.is-open .nav a + a:not(.nav-cta) { border-top: 1px solid var(--hair); }
+  .bar.is-open .nav a + a:not(.nav-cta) { border-top: 1px solid var(--hair); border-radius: 0; }
   .bar.is-open .nav .nav-cta { display: flex; justify-content: center; margin-top: 8px; padding: 15px; border-radius: 100px; font-weight: 500; }
   .menu span { transition: transform .25s ease; }
   .bar.is-open .menu span:first-child { transform: translateY(3.2px) rotate(45deg); }
@@ -1111,6 +1141,11 @@ h3 { margin: 0; font-weight: 500; }
   .foot address { grid-column: 7 / span 6; }
 }
 
+/* here the header always shows the button: the panel does not repeat it */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .bar.is-open .nav .nav-cta { display: none; }
+}
+
 /* one plan per row; placed after the base .plans rule so it wins */
 @media (max-width: 900px) {
   .plans { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
@@ -1119,6 +1154,7 @@ h3 { margin: 0; font-weight: 500; }
 /* ---------- phone ---------- */
 @media (max-width: 760px) {
   .bar.is-open .nav { top: 64px; left: 12px; right: 12px; }
+  .sec[id] { scroll-margin-top: -56px; }
   .cta { font-weight: 500; }
   .sec { padding: 72px 20px 0; }
   .sec h2, .closing h2, .data2 h2 { font-size: 36px; line-height: 1.04; letter-spacing: -.045em; }

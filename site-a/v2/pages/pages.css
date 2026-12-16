@@ -188,7 +188,7 @@
 .contact-facts a { border-bottom: 1px solid var(--hair-2); }
 .contact-form-sec { padding-top: 112px; }
 /* the calls to action of the other pages land here, with the subject filled in */
-.contact-form-sec:target { scroll-margin-top: -72px; }
+.contact-form-sec[id] { scroll-margin-top: -100px; }
 .form { max-width: 880px; padding: 34px; border-radius: 26px; background: var(--paper-2); }
 .form h2 { font-size: 34px !important; }
 .fields { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -290,7 +290,7 @@
 .calc-out {
   grid-column: 9 / span 4;
   position: sticky;
-  top: 24px;
+  top: calc(var(--bar-h) + 20px);
   padding: 26px 24px 22px;
   border-radius: 26px;
   background: #fff;
@@ -308,6 +308,14 @@
 .calc-bars li i { grid-column: 1 / -1; height: 4px; margin-top: 7px; border-radius: 4px; background: var(--paper-2); position: relative; overflow: hidden; }
 .calc-bars li i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 4px; background: linear-gradient(90deg, rgba(255, 178, 36, .9), rgba(255, 118, 0, .98)); transition: width .4s cubic-bezier(.2, .8, .2, 1); }
 .calc-sum { margin: 16px 0 0; }
+/* wide screens: one line per cost, so the whole result fits under the header */
+@media (min-width: 1280px) {
+  .calc-bars { margin-top: 18px; }
+  .calc-bars li { grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 10px; }
+  .calc-bars li small { grid-column: 2; grid-row: 1; }
+  .calc-bars li .pct { grid-column: 3; grid-row: 1; }
+  .calc-bars li .pct + span { grid-column: 4; grid-row: 1; }
+}
 .calc-sum > div { padding: 9px 0; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
 .calc-sum dt { color: var(--ink-2); }
 .calc-sum dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -333,7 +341,7 @@
 .check-groups label:has(input:checked)::before { background: linear-gradient(180deg, rgba(255, 178, 36, .9), rgba(255, 118, 0, .98)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(214, 96, 0, .5), 0 3px 8px -2px rgba(255, 120, 0, .5); }
 .check-groups label:has(input:checked)::after { content: ''; position: absolute; left: 6px; top: 16px; width: 8px; height: 4.5px; border-left: 1.6px solid var(--orange-ink); border-bottom: 1.6px solid var(--orange-ink); transform: rotate(-45deg); }
 .check-groups label:has(input:focus-visible)::before { box-shadow: inset 0 0 0 1.5px var(--orange); }
-.check-progress { grid-column: 10 / span 3; position: sticky; top: 24px; padding: 24px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
+.check-progress { grid-column: 10 / span 3; position: sticky; top: calc(var(--bar-h) + 20px); padding: 24px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
 .check-count { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; }
 .check-count strong { font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .check-count span { font-size: 14px; color: var(--ink-2); }
@@ -476,6 +484,7 @@ html .page .card h2, html .page .card h3, html .page .tool-cards h3 {
   .contact-facts > div { grid-template-columns: 1fr; gap: 2px; }
   .contact-facts dd { font-size: 17px; }
   .contact-form-sec, .calc-sec { padding-top: 72px; }
+  .contact-form-sec[id] { scroll-margin-top: -68px; }
   .form { padding: 22px 18px; border-radius: 20px; }
   .form h2 { font-size: 28px !important; }
   .fields { grid-template-columns: 1fr; }
