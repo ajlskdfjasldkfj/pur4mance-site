@@ -19,6 +19,7 @@
 <script src="../home/main.js" defer></script>
 </head>
 <body class="page page-contact">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <a class="brand" href="../home/" aria-label="pur4mance home">
@@ -30,15 +31,15 @@
     <a href="../pricing/">Pricing</a>
     <a href="../knowledge/">Knowledge</a>
     <a href="../contact/" aria-current="page">Contact</a>
-    <a class="nav-cta plastic" href="../contact/">Get started free</a>
+    <a class="nav-cta plastic" href="../contact/?about=start#form">Get started free</a>
   </nav>
   <div class="bar-end">
-    <a class="pill plastic" href="../contact/">Get started free</a>
+    <a class="pill plastic" href="../contact/?about=start#form">Get started free</a>
     <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="sec p-hero contact-hero" aria-labelledby="page-title">
   <div class="p-copy">
     <h1 id="page-title">Contact us</h1>
@@ -53,7 +54,7 @@
   </div>
 </section>
 
-<section class="sec contact-form-sec" aria-labelledby="form-title">
+<section class="sec contact-form-sec" id="form" aria-labelledby="form-title">
   <form class="form" data-mailto="info@pur4mance.de" novalidate>
     <h2 id="form-title">Leave a message</h2>
     <div class="fields">

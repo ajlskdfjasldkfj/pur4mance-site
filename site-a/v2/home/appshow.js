@@ -2,7 +2,8 @@
 // Fills every [data-appshow] block with the app screens from appshow.html (HTML/CSS, no screenshots):
 // a window with the desktop screens and step tabs, a phone with the mobile screens.
 // A demo cursor walks through each screen (clicks toggles, tabs, buttons) and the show moves on by itself.
-// It pauses while the mouse is over the window, when the block is off screen and when the tab is hidden.
+// It pauses while the mouse is over the window, when the block is off screen and when the tab is hidden;
+// the button under the window stops and starts it.
 // On phones (up to 760 px) only the phone is shown: tap the dashes or swipe to change the screen.
 // Loaded by main.js when a showcase comes near the screen.
 
@@ -99,6 +100,21 @@ function restart(el) {
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')));
 }
 
+const ICONS = '<svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg>'
+  + '<svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>';
+let uid = 0;
+
+// arrow keys move along a row of tabs
+function arrows(tabs, go) {
+  tabs.forEach((b, k) => b.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const j = (k + d + tabs.length) % tabs.length;
+    tabs[j].focus(); go(j);
+  }));
+}
+
 class Show {
   constructor(host) {
     this.host = host;
@@ -113,11 +129,12 @@ class Show {
     this.pscale = host.querySelector('.as-pscale');
     this.mlabel = host.querySelector('.as-mlabel');
     this.i = -1; this.mi = -1; this.pm = -1;
-    this.inView = false; this.hover = false; this.timer = 0; this.left = 0; this.fn = null; this.t0 = 0;
+    this.inView = false; this.hover = false; this.off = false; this.timer = 0; this.left = 0; this.fn = null; this.t0 = 0;
 
     this.slides = this.names.map((n) => { const s = make(n); this.scale.append(s); return s; });
     this.cur = document.createElement('span');
     this.cur.className = 'as-cur';
+    this.cur.setAttribute('aria-hidden', 'true');
     this.cur.innerHTML = '<svg viewBox="0 0 24 24"><use href="#as-i-cursor"/></svg>';
     this.scale.append(this.cur);
     this.phones = {};
@@ -132,6 +149,11 @@ class Show {
       return b;
     });
 
+    arrows(this.mtabs, (j) => this.phoneGo(j, true));
+    this.panel(host.querySelector('.as-win'), this.tabs);
+    this.panel(host.querySelector('.as-phone'), this.mtabs);
+    this.controls(host);
+
     new ResizeObserver(() => {
       if (this.view.clientWidth) this.scale.style.setProperty('--k', this.view.clientWidth / 1440);
       if (this.pview.clientWidth) this.pscale.style.setProperty('--pk', this.pview.clientWidth / 390);
@@ -139,15 +161,8 @@ class Show {
 
     this.scale.addEventListener('click', (e) => act(e, this));
     this.pscale.addEventListener('click', (e) => act(e, this));
-    this.tabs.forEach((b, k) => {
-      b.addEventListener('click', () => this.go(k));
-      b.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        const j = (k + d + this.tabs.length) % this.tabs.length;
-        this.tabs[j].focus(); this.go(j);
-      });
-    });
+    this.tabs.forEach((b, k) => b.addEventListener('click', () => this.go(k)));
+    arrows(this.tabs, (j) => this.go(j));
     const stage = host.querySelector('.as-stage');
     stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { this.hover = true; this.sync(); } });
     stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { this.hover = false; this.sync(); } });
@@ -171,7 +186,36 @@ class Show {
     phoneMQ.addEventListener('change', () => { this.stop(); this.sync(); if (!phoneMQ.matches) this.go(this.i); else this.phoneGo(this.mi); });
   }
 
-  get running() { return this.inView && !this.hover && !document.hidden && !reduce; }
+  get running() { return this.inView && !this.hover && !this.off && !document.hidden && !reduce; }
+
+  // the window (or the phone) is the panel its tabs switch
+  panel(box, tabs) {
+    if (!box || tabs.length < 2) return;
+    box.id = `as-panel-${++uid}`;
+    box.setAttribute('role', 'tabpanel');
+    tabs.forEach((b, k) => { b.id = `${box.id}-tab-${k}`; b.setAttribute('aria-controls', box.id); });
+    box.setAttribute('aria-labelledby', tabs[0].id);
+    tabs.panel = box;
+  }
+
+  // pause / play, next to the note under the window
+  controls(host) {
+    if (reduce) return;   // nothing moves by itself then
+    const bar = document.createElement('div');
+    bar.className = 'as-ctl';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'as-pause'; b.innerHTML = ICONS;
+    b.setAttribute('aria-label', 'Pause');
+    b.addEventListener('click', () => {
+      this.off = !this.off;
+      b.classList.toggle('is-off', this.off);
+      b.setAttribute('aria-label', this.off ? 'Play' : 'Pause');
+      if (this.off) this.stop();
+      this.sync();
+    });
+    const note = host.querySelector('.as-note');
+    if (note) { note.replaceWith(bar); bar.append(b, note); } else { host.append(bar); bar.append(b); }
+  }
 
   // ---------- pausable timer ----------
   later(fn, ms) { clearTimeout(this.timer); this.fn = fn; this.left = ms; this.t0 = performance.now(); if (this.running) this.timer = setTimeout(() => this.fire(), ms); }
@@ -206,6 +250,7 @@ class Show {
     this.tabs.forEach((b, j) => {
       b.setAttribute('aria-selected', String(j === k));
       b.tabIndex = j === k ? 0 : -1;
+      if (j === k && this.tabs.panel) this.tabs.panel.setAttribute('aria-labelledby', b.id);
       if (j === k) {
         b.style.setProperty('--dur', dur + 'ms');
         const bar = b.querySelector('i');
@@ -263,7 +308,8 @@ class Show {
     this.mi = k;
     const name = this.mseq[k];
     if (this.pm === name) restart(this.phones[name]); else this.phoneShow(name);
-    this.mtabs.forEach((b, j) => b.setAttribute('aria-selected', String(j === k)));
+    this.mtabs.forEach((b, j) => { b.setAttribute('aria-selected', String(j === k)); b.tabIndex = j === k ? 0 : -1; });
+    if (this.mtabs.panel) this.mtabs.panel.setAttribute('aria-labelledby', this.mtabs[k].id);
     if (this.mlabel) this.mlabel.textContent = MLABEL[name] || '';
     if (!phoneMQ.matches || reduce) return;
     this.stop(); this.fn = null;

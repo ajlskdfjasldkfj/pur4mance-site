@@ -467,7 +467,7 @@ vec3 sunVis = mix( vec3( bkS.r, bkS.r - ( bkS.r - bkS.b ) * 0.543, bkS.b ), vec3
   }
 
   function resize(v) {
-    const r = v.fig.getBoundingClientRect();
+    const r = { width: v.canvas.offsetWidth || v.fig.offsetWidth };   // the canvas may be drawn larger than its figure
     if (!r.width) return;
     // the canvas keeps the still's proportions; CSS fits it to the figure as it does the still
     let dpr = Math.min(window.devicePixelRatio || 1, 2);

@@ -417,7 +417,7 @@ function start() {
       el.style.setProperty('--px', x.toFixed(1) + 'px');
       el.style.setProperty('--py', (z * Math.sin(tilt) * 0.95 + y0).toFixed(1) + 'px');
       el.style.setProperty('--ps', (1 + (z / R) * 0.1).toFixed(3));
-      el.style.setProperty('--po', (0.74 + 0.26 * (z / R + 1) / 2).toFixed(3));
+      el.style.setProperty('--po', (0.93 + 0.07 * (z / R + 1) / 2).toFixed(3));
       el.style.setProperty('--pz', z < -R * 0.2 ? 1 : 3);
       el.style.setProperty('--pr', (Math.sin(a) * -14).toFixed(2) + 'deg');
       el.style.setProperty('--glow', Math.pow(Math.max(0, -Math.cos(a)), 3).toFixed(3));

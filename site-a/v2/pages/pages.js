@@ -193,6 +193,12 @@
   // ---------- contact form: no server here, so it opens the visitor's email app ----------
   const form = $('form[data-mailto]');
   if (form) {
+    // the button the visitor came from (…/contact/?about=demo&plan=starter) becomes the subject
+    const ABOUT = { start: 'Get started free', demo: 'Request a demo', calculation: 'Request a calculation' };
+    const PLAN = { free: 'Free', starter: 'Starter', enterprise: 'Enterprise', standard: 'Standard', detailed: 'Detailed', pro: 'Pro' };
+    const q = new URLSearchParams(location.search);
+    const about = ABOUT[q.get('about')];
+    if (about && !form.elements.subject.value) form.elements.subject.value = [about, PLAN[q.get('plan')]].filter(Boolean).join(' · ');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));

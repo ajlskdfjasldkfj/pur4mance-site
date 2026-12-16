@@ -8,14 +8,19 @@
   const bar = document.querySelector('.bar');
   const menu = bar && bar.querySelector('.menu');
   if (menu) {
+    const isOpen = () => bar.classList.contains('is-open');
     const set = (open) => {
       bar.classList.toggle('is-open', open);
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      // the links stand before the button in the document: move the focus into the open menu
+      if (open) { const first = bar.querySelector('.nav a'); if (first) first.focus({ preventScroll: true }); }
     };
-    menu.addEventListener('click', () => set(!bar.classList.contains('is-open')));
+    menu.addEventListener('click', () => set(!isOpen()));
     bar.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => set(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); menu.focus(); } });
+    bar.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) set(false); });
   }
 
   // ---------- turntable: a rendered 36-frame turn, scrubbed by drag ----------
@@ -42,8 +47,14 @@
       shown = i;
       frameImg.src = frames[i].src;
       frameImg.hidden = false;
-      if (still) still.style.visibility = 'hidden';
       if (onTurn) onTurn(i * (360 / N));
+    };
+    // at rest on the first frame the full-size still under it (same pose) shows again: sharp on large and retina screens
+    const rest = () => {
+      if (!still || shown !== 0) return;
+      (still.decode ? still.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (shown === 0 && !dragging) frameImg.hidden = true;
+      });
     };
     const turnTo = (target, ms) => {
       cancelAnimationFrame(anim);
@@ -52,7 +63,7 @@
         const k = Math.min(1, (t - t0) / ms);
         const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         show(from + (target - from) * e);
-        if (k < 1) anim = requestAnimationFrame(step);
+        if (k < 1) anim = requestAnimationFrame(step); else rest();
       };
       anim = requestAnimationFrame(step);
     };
@@ -68,7 +79,7 @@
       if (!dragging) return;
       show(startPos - (e.clientX - startX) / 14);
     });
-    const end = () => { dragging = false; hit.classList.remove('is-dragging'); };
+    const end = () => { dragging = false; hit.classList.remove('is-dragging'); rest(); };
     hit.addEventListener('pointerup', end);
     hit.addEventListener('pointercancel', end);
     const io = new IntersectionObserver((es) => {
@@ -367,15 +378,23 @@
     if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   }
 
+  // the hint goes once the block has been turned
+  const ring = document.querySelector('.d-ring');
+  if (ring) ring.querySelector('.d-cube').addEventListener('pointerdown', () => ring.classList.add('is-used'), { once: true });
+
   // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------
   const flow = document.querySelector('.closing-plate');
   if (flow) {
     const v = flow.querySelector('.closing-video');
     const dots = [...flow.querySelectorAll('.flow-dots i')];
     const next = flow.querySelector('.flow-next');
+    const toggle = flow.querySelector('.flow-play');
+    let stopped = false;   // by the visitor
     const TICK = 3, P = dots.length, DUR = TICK * P;
     let ff = 0;
-    const ensure = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; };
+    // the larger film where the block is drawn with more pixels than the small one has
+    const big = v.dataset.src2x && v.offsetWidth * Math.min(window.devicePixelRatio || 1, 2) > 1500;
+    const ensure = () => { if (!v.getAttribute('src')) v.src = big ? v.dataset.src2x : v.dataset.src; };
     const sync = () => {
       const k = Math.floor((v.currentTime + 0.01) / TICK) % P;
       dots.forEach((d, i) => d.classList.toggle('is-on', i === k));
@@ -389,7 +408,7 @@
     v.addEventListener('seeked', sync);
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) {
-        if (reduce) return;
+        if (reduce || stopped) return;
         ensure();
         const p = v.play();
         if (p) p.catch(() => {});
@@ -407,13 +426,23 @@
       cancelAnimationFrame(ff);
       const step = () => {
         const t = v.currentTime;
-        if (goal === 0 ? t < 0.4 : t >= goal) { v.playbackRate = 1; sync(); return; }
+        if (goal === 0 ? t < 0.4 : t >= goal) { v.playbackRate = 1; sync(); if (stopped) v.pause(); return; }
         ff = requestAnimationFrame(step);
       };
       ff = requestAnimationFrame(step);
     };
     next.addEventListener('click', advance);
     v.addEventListener('click', advance);
+    if (toggle) {
+      toggle.hidden = reduce;   // nothing moves by itself then
+      toggle.addEventListener('click', () => {
+        stopped = !stopped;
+        toggle.classList.toggle('is-off', stopped);
+        toggle.setAttribute('aria-label', stopped ? 'Play' : 'Pause');
+        if (stopped) v.pause();
+        else { ensure(); const p = v.play(); if (p) p.catch(() => {}); }
+      });
+    }
   }
 
   // ---------- location comparison ----------
@@ -426,9 +455,35 @@
     { code: 'US', name: 'USA', price: 3.64, fails: null },
   ];
   const WHY = { lead: 'Lead time 9 wks', logistics: 'Logistics 14%' };
+  // The criteria are shared: the switches on the hero card and in the comparison block always agree.
+  const crit = { lead: true, logistics: true };
+  const onCrit = [];
+  const critSwitches = [...document.querySelectorAll('.switch[data-crit]')];
+  const isOut = (c) => !!c.fails && crit[c.fails];
+  const topMatch = () => COUNTRIES.filter((c) => !isOut(c)).reduce((a, b) => (b.price < a.price ? b : a));
+  critSwitches.forEach((s) => s.addEventListener('click', () => {
+    crit[s.dataset.crit] = !crit[s.dataset.crit];
+    critSwitches.forEach((x) => x.setAttribute('aria-checked', String(crit[x.dataset.crit])));
+    onCrit.forEach((fn) => fn());
+  }));
+
+  // hero card: the marker moves to the country that wins under the chosen criteria
+  const card = document.querySelector('.hero .w-price');
+  if (card) {
+    const X = { CN: 12, MX: 45, CZ: 60, DE: 91, US: 138 };   // marks on the scale (its SVG units)
+    const value = card.querySelector('.value'), sub = card.querySelector('.sub'), pin = card.querySelector('.pin-on');
+    const codes = [...card.querySelectorAll('.codes text')];
+    onCrit.push(() => {
+      const top = topMatch();
+      value.textContent = `€${top.price.toFixed(2)}`;
+      sub.textContent = `${top.name} · criteria met`;
+      pin.style.transform = `translateX(${X[top.code] - X.CZ}px)`;
+      codes.forEach((t) => t.classList.toggle('on', t.textContent === top.code));
+    });
+  }
+
   const loc = document.querySelector('.loc');
   if (loc) {
-    const switches = [...loc.querySelectorAll('.switch[data-crit]')];
     const imgs = [...loc.querySelectorAll('.loc-img')];
     const tags = [...loc.querySelectorAll('.tag')];
     const cols = [...loc.querySelectorAll('.col')];
@@ -437,36 +492,30 @@
     let selected = null;
 
     const update = () => {
-      const active = new Set(switches.filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => s.dataset.crit));
-      const ok = COUNTRIES.filter((c) => !c.fails || !active.has(c.fails));
-      const top = ok.reduce((a, b) => (b.price < a.price ? b : a));
+      const top = topMatch();
       const sel = selected || top;
       imgs.forEach((img) => img.classList.toggle('is-on', img.dataset.top === sel.code));
       tags.forEach((t) => {
         const c = COUNTRIES.find((x) => x.code === t.dataset.c);
         t.classList.toggle('is-top', c === top && c !== sel);
         t.classList.toggle('is-sel', c === sel);
-        t.classList.toggle('is-out', !!c.fails && active.has(c.fails));
+        t.classList.toggle('is-out', isOut(c));
       });
-      cols.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === sel.code)));
       rows.forEach((li) => {
         const c = COUNTRIES.find((x) => x.code === li.dataset.c);
-        const out = !!c.fails && active.has(c.fails);
+        const out = isOut(c);
         li.classList.toggle('is-top', c === top);
         li.classList.toggle('is-sel', c === sel);
         li.classList.toggle('is-out', out);
         li.querySelector('small').textContent = c === top ? 'Top match' : out ? WHY[c.fails] : 'criteria met';
         li.querySelector('button').setAttribute('aria-pressed', String(c === sel));
       });
-      if (live) live.textContent = `Top match: ${top.name}, €${top.price.toFixed(2)}`;
+      if (live) live.textContent = `Top match: ${top.name}, €${top.price.toFixed(2)}`
+        + (sel !== top ? `. ${sel.name}, €${sel.price.toFixed(2)}` : '');
       imgs[0].alt = `Five price columns; the ${sel.name} column is orange`;
     };
 
-    switches.forEach((s) => s.addEventListener('click', () => {
-      s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'));
-      selected = null;
-      update();
-    }));
+    onCrit.push(() => { selected = null; update(); });
     const pick = (code) => {
       const c = COUNTRIES.find((x) => x.code === code);
       selected = selected === c ? null : c;
