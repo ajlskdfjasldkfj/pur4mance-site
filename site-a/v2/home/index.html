@@ -115,23 +115,42 @@
   </div>
 </section>
 
-<!-- ============ 1b · the app ============ -->
-<section class="sec appshow" id="app" aria-labelledby="app-title">
+<!-- ============ 1b · how it works: three steps in the app ============ -->
+<section class="sec appshow" id="how" aria-labelledby="how-title">
   <div class="head">
-    <h2 id="app-title">How does target price calculation work?</h2>
-    <p class="head-lede">You upload your 3D CAD data and answer a few basic questions about material and batch size. pur4mance analyses the part geometry and delivers a complete cost breakdown.</p>
+    <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
   </div>
 
   <div class="as" data-appshow="dash,upload,proc,cplx,test,result,compare,sent" data-m="m1,m1,m4,m3,m5,m6,m6,m6" data-mobile="m1,m2,m3,m4,m5,m6">
-    <div class="as-tabs" role="tablist" aria-label="App screens">
-      <button type="button" role="tab" aria-selected="true">Dashboard<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Upload<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Processes<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Complexity<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Testing<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Target price<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Compare<i></i></button>
-      <button type="button" role="tab" aria-selected="false" tabindex="-1">Request sent<i></i></button>
+    <ol class="as-parts">
+      <li data-on="upload,dash,m1,m2,m3">
+        <h3><button type="button"><i>1</i>Upload 3D model</button></h3>
+        <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
+      </li>
+      <li data-on="proc,cplx,test,m4,m5">
+        <h3><button type="button"><i>2</i>Answer questions</button></h3>
+        <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
+      </li>
+      <li data-on="result,compare,sent,m6">
+        <h3><button type="button"><i>3</i>Get your target price</button></h3>
+        <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
+      </li>
+    </ol>
+    <div class="as-tabs as-tabs-parts" role="tablist" aria-label="App screens">
+      <div class="as-tabg" role="presentation">
+        <button type="button" role="tab" aria-selected="true">Dashboard<i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Upload<i></i></button>
+      </div>
+      <div class="as-tabg" role="presentation">
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Processes<i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Complexity<i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Testing<i></i></button>
+      </div>
+      <div class="as-tabg" role="presentation">
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Target price<i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Compare<i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Request sent<i></i></button>
+      </div>
     </div>
     <div class="as-stage" role="region" aria-label="The pur4mance app: dashboard, upload of the 3D model, questions, target price, location comparison and request to suppliers">
       <div class="as-win"><div class="as-chrome" aria-hidden="true"><i></i><i></i><i></i></div><div class="as-view"><div class="as-scale"></div></div></div>
@@ -140,6 +159,11 @@
     <div class="as-mtabs" role="tablist" aria-label="App screens"></div>
     <p class="as-mlabel"></p>
     <p class="as-note">Illustrative example</p>
+  </div>
+
+  <div class="processes">
+    <p class="processes-count"><strong>40+</strong> calculated processes</p>
+    <p class="processes-list">CNC turning&nbsp;· CNC milling&nbsp;· Punching&nbsp;· Bending&nbsp;· Deep drawing&nbsp;· Die casting&nbsp;· Sand casting&nbsp;· Injection moulding&nbsp;· Forging&nbsp;· Sawing&nbsp;· Laser cutting&nbsp;· Surface treatments</p>
   </div>
 </section>
 
@@ -195,36 +219,6 @@
       </ul>
       <a class="btn plastic" href="../contact/?about=start#form">Get started free</a>
     </article>
-  </div>
-</section>
-
-<!-- ============ 4 · how it works ============ -->
-<section class="sec how" id="how" aria-labelledby="how-title">
-  <div class="head">
-    <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
-  </div>
-
-  <ol class="steps">
-    <li>
-      <figure class="plate wide"><img src="img/upload.jpg" width="1200" height="960" loading="lazy" alt="A white sensor bracket in front of a large orange plastic file"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-upload.mp4"></video><span class="num">01</span></figure>
-      <h3>Upload 3D model</h3>
-      <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
-    </li>
-    <li>
-      <figure class="plate wide"><img src="img/questions.jpg" width="1200" height="960" loading="lazy" alt="A white panel with three orange plastic sliders"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-questions.mp4"></video><span class="num">02</span></figure>
-      <h3>Answer questions</h3>
-      <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
-    </li>
-    <li>
-      <figure class="plate wide"><img src="img/price.jpg" width="1200" height="960" loading="lazy" alt="A white price tag reading €2.86 with an orange ring through its hole"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/step-price.mp4"></video><span class="num">03</span></figure>
-      <h3>Get your target price</h3>
-      <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
-    </li>
-  </ol>
-
-  <div class="processes">
-    <p class="processes-count"><strong>40+</strong> calculated processes</p>
-    <p class="processes-list">CNC turning · CNC milling · Punching · Bending · Deep drawing · Die casting · Sand casting · Injection moulding · Forging · Sawing · Laser cutting · Surface treatments</p>
   </div>
 </section>
 
@@ -384,10 +378,6 @@
     <details>
       <summary>What makes pur4mance different from other costing tools?</summary>
       <p>No complex implementation, no manufacturing expertise, no high annual budget. A complete analysis takes seconds instead of hours, the software runs as SaaS starting at zero euros per month, and CO₂ accounting is built in.</p>
-    </details>
-    <details>
-      <summary>How does target price calculation work?</summary>
-      <p>You upload your 3D CAD data and answer a few basic questions about material and batch size. pur4mance analyses the part geometry and delivers a complete cost breakdown.</p>
     </details>
     <details>
       <summary>Which manufacturing processes are covered?</summary>

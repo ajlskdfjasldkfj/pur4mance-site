@@ -128,6 +128,7 @@ class Show {
     this.pview = host.querySelector('.as-pview');
     this.pscale = host.querySelector('.as-pscale');
     this.mlabel = host.querySelector('.as-mlabel');
+    this.parts = [...host.querySelectorAll('.as-parts li')].map((li) => ({ li, on: li.dataset.on.split(',') }));
     this.i = -1; this.mi = -1; this.pm = -1;
     this.inView = false; this.hover = false; this.off = false; this.timer = 0; this.left = 0; this.fn = null; this.t0 = 0;
 
@@ -163,6 +164,7 @@ class Show {
     this.pscale.addEventListener('click', (e) => act(e, this));
     this.tabs.forEach((b, k) => b.addEventListener('click', () => this.go(k)));
     arrows(this.tabs, (j) => this.go(j));
+    this.parts.forEach((p) => p.li.querySelector('button').addEventListener('click', () => this.partGo(p)));
     const stage = host.querySelector('.as-stage');
     stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { this.hover = true; this.sync(); } });
     stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { this.hover = false; this.sync(); } });
@@ -229,6 +231,25 @@ class Show {
     if (run && this.fn) { this.t0 = performance.now(); this.timer = setTimeout(() => this.fire(), this.left); }
   }
 
+  // ---------- the steps above the window: the one on screen is marked, a click opens its first screen ----------
+  part(name) {
+    const k = this.parts.findIndex((p) => p.on.includes(name));
+    this.parts.forEach((p, j) => {
+      p.li.classList.toggle('is-done', j < k);
+      p.li.classList.toggle('is-now', j === k);
+      if (j === k) p.li.setAttribute('aria-current', 'step'); else p.li.removeAttribute('aria-current');
+    });
+    return k;
+  }
+  partGo(p) {
+    const phone = phoneMQ.matches, seq = phone ? this.mseq : this.names;
+    const k = seq.indexOf(p.on.find((n) => seq.includes(n)));
+    if (k < 0) return;
+    if (!phone) { this.go(k); return; }
+    this.phoneGo(k, true);
+    this.host.querySelector('.as-stage').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   // ---------- desktop window ----------
   goName(name, byVisitor) {
     if (phoneMQ.matches || name.startsWith('m')) { this.phoneGo(this.mseq.indexOf(name) < 0 ? this.mi + 1 : this.mseq.indexOf(name), byVisitor); return; }
@@ -245,6 +266,7 @@ class Show {
     pre(next);
     restart(next);
     this.i = k;
+    if (!phoneMQ.matches) this.part(this.names[k]);
     const script = SCRIPTS[this.names[k]] || { start: 0, steps: [] };
     const dur = script.start + script.steps.reduce((t, s) => t + MOVE + (s.c ? 260 : 0) + s.w, 0) + 400;
     this.tabs.forEach((b, j) => {
@@ -253,6 +275,8 @@ class Show {
       if (j === k && this.tabs.panel) this.tabs.panel.setAttribute('aria-labelledby', b.id);
       if (j === k) {
         b.style.setProperty('--dur', dur + 'ms');
+        const row = b.closest('.as-tabs');   // a row wider than the screen (tablet): keep the tab in view
+        if (row.scrollWidth > row.clientWidth + 1) row.scrollTo({ left: row.scrollLeft + b.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientWidth / 3, behavior: reduce ? 'auto' : 'smooth' });
         const bar = b.querySelector('i');
         bar.style.animation = 'none';
         requestAnimationFrame(() => { bar.style.animation = ''; });
@@ -310,7 +334,11 @@ class Show {
     if (this.pm === name) restart(this.phones[name]); else this.phoneShow(name);
     this.mtabs.forEach((b, j) => { b.setAttribute('aria-selected', String(j === k)); b.tabIndex = j === k ? 0 : -1; });
     if (this.mtabs.panel) this.mtabs.panel.setAttribute('aria-labelledby', this.mtabs[k].id);
-    if (this.mlabel) this.mlabel.textContent = MLABEL[name] || '';
+    const step = phoneMQ.matches ? this.part(name) : -1;
+    if (this.mlabel) {
+      this.mlabel.textContent = MLABEL[name] || '';
+      if (step >= 0) this.mlabel.dataset.step = step + 1;
+    }
     if (!phoneMQ.matches || reduce) return;
     this.stop(); this.fn = null;
     this.later(() => this.phoneGo(this.mi + 1), byVisitor ? PHONE_DWELL * 2 : PHONE_DWELL);
