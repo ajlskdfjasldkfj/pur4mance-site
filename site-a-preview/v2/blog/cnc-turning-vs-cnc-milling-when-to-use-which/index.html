@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CNC Turning vs. CNC Milling: When to Use Which? · pur4mance</title>
+<meta name="description" content="Turning or milling? When each machining process is more economical and where the limits lie.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<script type="importmap">{"imports": {"three": "../../vendor/three/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../home/appui.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/article.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../pages/article.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img class="brand-word" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+    <img class="brand-mark" src="../../../shared/logo/pur4mance-mark.svg" alt="" width="200" height="200">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/?about=start#form">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/?about=start#form">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="sec ar ar-cnc-turning-vs-cnc-milli has-toc" aria-labelledby="page-title">
+  <header class="ar-hero h-pair"><div class="ar-h-copy"><a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a><h1 id="page-title">CNC Turning vs. CNC Milling: When to Use Which?</h1><p class="ar-lede">Turning or milling? When each machining process is more economical and where the limits lie.</p><p class="ar-meta"><time datetime="2026-07-05">5 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p></div><div class="ar-h-pair"><div class="ar-h-pair-i"><figure class="plate proc ar-m r-tall" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-turning.jpg" width="720" height="720" loading="lazy" alt="CNC turning: a white shaft turns in a chuck; the tool takes off an orange sleeve of stock"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-turning.mp4"></video></figure><p class="ar-tag">CNC turning</p></div><div class="ar-h-pair-i"><figure class="plate proc ar-m r-tall" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-milling.jpg" width="720" height="720" loading="lazy" alt="CNC milling: an orange end mill runs round a groove in a white block"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-milling.mp4"></video></figure><p class="ar-tag">CNC milling</p></div></div></header>
+  <div class="ar-grid">
+    <nav class="ar-toc" aria-label="Contents"><ol><li><a href="#geometry-as-the-selection-criterion"><span class="t-n" aria-hidden="true"></span>Geometry as the Selection Criterion</a></li><li><a href="#machine-hourly-rates-china-and-europe"><span class="t-n" aria-hidden="true"></span>Machine Hourly Rates China and Europe</a></li><li><a href="#machining-time-and-material-removal"><span class="t-n" aria-hidden="true"></span>Machining Time and Material Removal</a></li><li><a href="#setups-and-complete-machining"><span class="t-n" aria-hidden="true"></span>Setups and Complete Machining</a></li><li><a href="#tooling-costs"><span class="t-n" aria-hidden="true"></span>Tooling Costs</a></li><li><a href="#what-matters-in-the-calculation"><span class="t-n" aria-hidden="true"></span>What Matters in the Calculation?</a></li></ol></nav><div class="ar-pill-wrap"><button class="ar-pill glass" type="button" aria-expanded="false" aria-controls="ar-sheet"><span class="ar-pill-ring" aria-hidden="true"><i></i></span>Contents</button><nav class="ar-sheet glass" id="ar-sheet" aria-label="Contents" hidden><ol><li><a href="#geometry-as-the-selection-criterion"><span class="t-n" aria-hidden="true"></span>Geometry as the Selection Criterion</a></li><li><a href="#machine-hourly-rates-china-and-europe"><span class="t-n" aria-hidden="true"></span>Machine Hourly Rates China and Europe</a></li><li><a href="#machining-time-and-material-removal"><span class="t-n" aria-hidden="true"></span>Machining Time and Material Removal</a></li><li><a href="#setups-and-complete-machining"><span class="t-n" aria-hidden="true"></span>Setups and Complete Machining</a></li><li><a href="#tooling-costs"><span class="t-n" aria-hidden="true"></span>Tooling Costs</a></li><li><a href="#what-matters-in-the-calculation"><span class="t-n" aria-hidden="true"></span>What Matters in the Calculation?</a></li></ol></nav></div>
+    <div class="ar-body">
+<p>CNC turning and CNC milling are the two pillars of machining. Which process is used depends primarily on part geometry. But costs also play a role, and here there are differences.</p>
+<h2 id="geometry-as-the-selection-criterion"><span class="h-n" aria-hidden="true"></span>Geometry as the Selection Criterion</h2>
+<p>The basic rule is straightforward: rotationally symmetric parts are turned, prismatic parts are milled. A shaft belongs on the lathe, a housing on the milling machine. In practice, however, many parts combine features of both worlds: turned parts with milled features, milled parts with hole patterns. Modern turning centers with live tooling and milling machines with rotary tables increasingly blur the boundaries. In addition, shafts can have polygonal sections that are not round but rather 4-, 6-, or even 8-sided. These contours cannot be produced using turning alone, but a separate milling operation would be too costly. To address this, hybrid technologies and cutting methods have been developed that can produce polygonal geometries on lathes, making them significantly more cost-effective than a separate milling process.</p>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n2 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">turned</div><div class="cmp-h">milled</div></div><div class="cmp-r"><div class="cmp-c" data-h="turned">rotationally symmetric parts are turned</div><div class="cmp-c" data-h="milled">prismatic parts are milled</div></div><div class="cmp-r"><div class="cmp-c" data-h="turned">A shaft belongs on the lathe</div><div class="cmp-c" data-h="milled">a housing on the milling machine</div></div></div><figcaption>In practice, however, many parts combine features of both worlds</figcaption></figure>
+<figure class="ar-fig ar-wide ar-chart ar-narrow"><div class="sv-wrap" role="img" aria-label="4-, 6-, or even 8-sided"><svg class="sv sv-d" viewBox="0 0 720 190" aria-hidden="true"><circle cx="120.0" cy="83.0" r="67.6" class="sv-ghost"/><polygon points="166.0,129.0 74.0,129.0 74.0,37.0 166.0,37.0" class="sv-poly"/><circle cx="120.0" cy="83.0" r="3.0" class="sv-pin"/><circle cx="360.0" cy="83.0" r="67.6" class="sv-ghost"/><polygon points="416.3,115.5 360.0,148.0 303.7,115.5 303.7,50.5 360.0,18.0 416.3,50.5" class="sv-poly"/><circle cx="360.0" cy="83.0" r="3.0" class="sv-pin"/><circle cx="600.0" cy="83.0" r="67.6" class="sv-ghost"/><polygon points="660.1,107.9 624.9,143.1 575.1,143.1 539.9,107.9 539.9,58.1 575.1,22.9 624.9,22.9 660.1,58.1" class="sv-poly"/><circle cx="600.0" cy="83.0" r="3.0" class="sv-pin"/><text x="360.0" y="186.0" class="sv-l" text-anchor="middle">4-, 6-, or even 8-sided</text></svg><svg class="sv sv-m" viewBox="0 0 358 150" aria-hidden="true"><circle cx="59.7" cy="63.0" r="43.3" class="sv-ghost"/><polygon points="89.1,92.5 30.2,92.5 30.2,33.5 89.1,33.5" class="sv-poly"/><circle cx="59.7" cy="63.0" r="2.6" class="sv-pin"/><circle cx="179.0" cy="63.0" r="43.3" class="sv-ghost"/><polygon points="215.1,83.8 179.0,104.7 142.9,83.8 142.9,42.2 179.0,21.3 215.1,42.2" class="sv-poly"/><circle cx="179.0" cy="63.0" r="2.6" class="sv-pin"/><circle cx="298.3" cy="63.0" r="43.3" class="sv-ghost"/><polygon points="336.8,78.9 314.3,101.5 282.4,101.5 259.8,78.9 259.8,47.1 282.4,24.5 314.3,24.5 336.8,47.1" class="sv-poly"/><circle cx="298.3" cy="63.0" r="2.6" class="sv-pin"/><text x="179.0" y="146.0" class="sv-l" text-anchor="middle">4-, 6-, or even 8-sided</text></svg></div><figcaption>These contours cannot be produced using turning alone, but a separate milling operation would be too costly.</figcaption></figure>
+<h2 id="machine-hourly-rates-china-and-europe"><span class="h-n" aria-hidden="true"></span>Machine Hourly Rates China and Europe</h2>
+<p>CNC lathes typically cost between 45 and 75 euros per hour, although Chinese machines in particular are significantly cheaper (starting at around 25 euros). CNC milling machines start at similar rates for 3-axis machines, but rise to 85 to 130 euros for 5-axis machining centers. Here, too, Chinese providers are significantly cheaper. Turning-milling centers, which combine both processes, are even more expensive. The hourly rate alone says little, however: what matters is machining time per part.</p>
+<figure class="ar-fig ar-wide ar-chart"><div class="sv-wrap" role="img" aria-label="CNC lathes: 45 and 75 euros; Chinese machines: starting at around 25 euros; 5-axis machining centers: 85 to 130 euros"><svg class="sv sv-d" viewBox="0 0 720 226" aria-hidden="true"><text x="0.0" y="16.0" class="sv-head" text-anchor="start">per hour</text><text x="0.0" y="52.0" class="sv-l" text-anchor="start">CNC lathes</text><text x="720.0" y="52.0" class="sv-v" text-anchor="end">45 and 75 euros</text><rect x="0" y="64.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="231.4" y="64.0" width="154.3" height="10.0" rx="5.0" class="sv-bar"/><text x="0.0" y="116.0" class="sv-l" text-anchor="start">Chinese machines</text><text x="720.0" y="116.0" class="sv-v" text-anchor="end">starting at around 25 euros</text><rect x="0" y="128.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="128.6" y="128.0" width="102.9" height="10.0" rx="5.0" class="sv-bar sv-open" fill="url(#fade)"/><text x="0.0" y="180.0" class="sv-l" text-anchor="start">5-axis machining centers</text><text x="720.0" y="180.0" class="sv-v" text-anchor="end">85 to 130 euros</text><rect x="0" y="192.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="437.1" y="192.0" width="231.4" height="10.0" rx="5.0" class="sv-bar"/><defs><linearGradient id="fade"><stop offset="0" stop-color="#FF8200"/><stop offset="1" stop-color="#FF8200" stop-opacity="0"/></linearGradient></defs></svg><svg class="sv sv-m" viewBox="0 0 358 194" aria-hidden="true"><text x="0.0" y="13.8" class="sv-head" text-anchor="start">per hour</text><text x="0.0" y="44.7" class="sv-l" text-anchor="start">CNC lathes</text><text x="358.0" y="44.7" class="sv-v" text-anchor="end">45 and 75 euros</text><rect x="0" y="55.0" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="115.1" y="55.0" width="76.7" height="8.6" rx="4.3" class="sv-bar"/><text x="0.0" y="99.8" class="sv-l" text-anchor="start">Chinese machines</text><text x="358.0" y="99.8" class="sv-v" text-anchor="end">starting at around 25 euros</text><rect x="0" y="110.1" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="63.9" y="110.1" width="51.1" height="8.6" rx="4.3" class="sv-bar sv-open" fill="url(#fade)"/><text x="0.0" y="154.8" class="sv-l" text-anchor="start">5-axis machining centers</text><text x="358.0" y="154.8" class="sv-v" text-anchor="end">85 to 130 euros</text><rect x="0" y="165.1" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="217.4" y="165.1" width="115.1" height="8.6" rx="4.3" class="sv-bar"/><defs><linearGradient id="fade"><stop offset="0" stop-color="#FF8200"/><stop offset="1" stop-color="#FF8200" stop-opacity="0"/></linearGradient></defs></svg></div><figcaption>The hourly rate alone says little, however: what matters is machining time per part.</figcaption></figure>
+<h2 id="machining-time-and-material-removal"><span class="h-n" aria-hidden="true"></span>Machining Time and Material Removal</h2>
+<p>For rotationally symmetric parts, turning often achieves a higher material removal rate per unit of time than milling. The tool is in continuous engagement, while in milling each cutting edge is only intermittently in contact. For cylindrical contours, turning is therefore generally faster and cheaper. As soon as pockets, slots, or freeform surfaces are added, milling becomes the more suitable process. Due to the often low rigidity of these machines, a European machining center is significantly faster when performing the same machining operations.</p>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n2"><div class="cmp-r cmp-head"><div class="cmp-k"></div><div class="cmp-h">turning</div><div class="cmp-h">milling</div></div><div class="cmp-r"><div class="cmp-k"></div><div class="cmp-c" data-h="turning">The tool is in continuous engagement</div><div class="cmp-c" data-h="milling">in milling each cutting edge is only intermittently in contact</div></div><div class="cmp-r"><div class="cmp-k">Tooling Costs</div><div class="cmp-c" data-h="turning">Turning tools (indexable inserts) are generally cheaper than milling cutters</div><div class="cmp-c" data-h="milling">especially for larger cutter diameters or special tools</div></div></div><figcaption>As soon as pockets, slots, or freeform surfaces are added, milling becomes the more suitable process.</figcaption></figure>
+<figure class="ar-fig ar-wide ar-break"><figure class="plate proc ar-m r-wide" style="--cx:50%;--cy:48%;--z:1.25;--vb:inset(9.6% 10.0% 10.4% 10.0%)"><img src="../../pages/media/sym-milling.jpg" width="720" height="720" loading="lazy" alt="CNC milling: an orange end mill runs round a groove in a white block"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-milling.mp4"></video></figure><figcaption>Every setup costs non-productive time and carries the risk of positioning errors.</figcaption></figure>
+<h2 id="setups-and-complete-machining"><span class="h-n" aria-hidden="true"></span>Setups and Complete Machining</h2>
+<p>Every setup costs non-productive time and carries the risk of positioning errors. The trend therefore moves toward complete machining. In many cases turn-mill centers process a part in a single clamping regardless of whether it needs turning and milling operations. This saves setup time and improves accuracy. The higher machine hourly rate is compensated by fewer clampings and shorter lead time.</p>
+<h2 id="tooling-costs"><span class="h-n" aria-hidden="true"></span>Tooling Costs</h2>
+<p>Turning tools (indexable inserts) are generally cheaper than milling cutters, especially for larger cutter diameters or special tools. However, turning tools wear faster on hard materials because they are in continuous engagement. Material-dependent tooling costs per part differ between the two methods and must be included in the calculation.</p>
+
+    <section class="ar-end" aria-label="Summary"><div class="ar-end-vis"><figure class="plate proc ar-m r-sq" style="--cx:50%;--cy:48%;--z:1.15;--vb:inset(6.3% 6.5% 6.8% 6.5%)"><img src="../../pages/media/sym-turn-vs-mill.jpg" width="720" height="720" loading="lazy" alt="A white cylinder and a white cube on a beam over an orange pivot"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-turn-vs-mill.mp4"></video></figure></div><div class="ar-end-copy"><h2 id="what-matters-in-the-calculation"><span class="h-n" aria-hidden="true"></span>What Matters in the Calculation?</h2>
+<p class="ar-last">Process selection follows not from habit but from a comparison of machining time, machine hourly rate, tooling costs, and number of setups. For parts with mixed geometry, it is worth comparing separate turning and milling with complete machining on a turn-mill center.</p><figure class="ar-fig ar-chipfig"><ul class="ar-chips"><li>machining time</li><li>machine hourly rate</li><li>tooling costs</li><li>number of setups</li></ul></figure></div></section>
+    </div>
+  </div>
+</article>
+<div class="ar-progress" aria-hidden="true"><i></i></div>
+
+<section class="sec ar-more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="ar-cards">
+    <li class="ar-card ">
+      <a href="../../blog/sawing-or-shearing-separation-methods/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-sawing.jpg" width="720" height="720" loading="lazy" alt="Sawing: a white circular saw blade cuts an orange slice off a white bar"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-sawing.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-27">27 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h3>Sawing or Shearing: Separation Methods</h3>
+          <p class="ar-card-sum">Sawing or shearing? When each separation method is economical. Material loss, speed, and process limits compared.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/electroplating-what-surface-treatment-costs/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-surface.jpg" width="720" height="720" loading="lazy" alt="Surface treatment: a thin orange coating grows along the threads of a white bolt"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-surface.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-21">21 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Electroplating: What Surface Treatment Costs</h3>
+          <p class="ar-card-sum">Zinc plating, nickel plating, anodizing: which cost factors matter in electroplating and how to calculate them.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/deep-drawing-calculating-costs-correctly/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-deep-drawing.jpg" width="720" height="720" loading="lazy" alt="Deep drawing: a white punch draws a flat blank into a deep cup that turns orange"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-deep-drawing.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-06-15">15 June 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Deep Drawing: Calculating Costs Correctly</h3>
+          <p class="ar-card-sum">What influences deep drawing costs? Tooling, drawing stages, material, and batch size effects explained.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/?about=start#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../ai-negotiation/">AI negotiation</a>
+      <a href="../../ai-agent/">AI agent</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../blog/">Blog</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2 profile</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms and conditions</a><a href="../../liability/">Liability</a><a href="../../imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heat Treatment in Manufacturing Cost Estimation · pur4mance</title>
+<meta name="description" content="Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<script type="importmap">{"imports": {"three": "../../vendor/three/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../home/appui.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/article.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../pages/article.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img class="brand-word" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+    <img class="brand-mark" src="../../../shared/logo/pur4mance-mark.svg" alt="" width="200" height="200">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/?about=start#form">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/?about=start#form">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="sec ar ar-heat-treatment-in-manufa has-toc" aria-labelledby="page-title">
+  <header class="ar-hero h-left"><div class="ar-h-copy"><a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a><h1 id="page-title">Heat Treatment in Manufacturing Cost Estimation</h1><p class="ar-lede">Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p><p class="ar-meta"><time datetime="2026-09-30">30 September 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p></div><div class="ar-h-vis"><figure class="plate proc ar-m r-tall" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-heat-treatment.jpg" width="720" height="720" loading="lazy" alt="Heat treatment: a zone of a white round bar glows orange and cools again"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-heat-treatment.mp4"></video></figure></div></header>
+  <div class="ar-grid">
+    <nav class="ar-toc" aria-label="Contents"><ol><li><a href="#common-processes"><span class="t-n" aria-hidden="true"></span>Common Processes</a></li><li><a href="#cost-structure"><span class="t-n" aria-hidden="true"></span>Cost Structure</a></li><li><a href="#impact-on-production-flow"><span class="t-n" aria-hidden="true"></span>Impact on Production Flow</a></li><li><a href="#distortion-as-a-cost-factor"><span class="t-n" aria-hidden="true"></span>Distortion as a Cost Factor</a></li><li><a href="#outsourcing"><span class="t-n" aria-hidden="true"></span>Outsourcing</a></li><li><a href="#complete-calculation"><span class="t-n" aria-hidden="true"></span>Complete Calculation</a></li></ol></nav><div class="ar-pill-wrap"><button class="ar-pill glass" type="button" aria-expanded="false" aria-controls="ar-sheet"><span class="ar-pill-ring" aria-hidden="true"><i></i></span>Contents</button><nav class="ar-sheet glass" id="ar-sheet" aria-label="Contents" hidden><ol><li><a href="#common-processes"><span class="t-n" aria-hidden="true"></span>Common Processes</a></li><li><a href="#cost-structure"><span class="t-n" aria-hidden="true"></span>Cost Structure</a></li><li><a href="#impact-on-production-flow"><span class="t-n" aria-hidden="true"></span>Impact on Production Flow</a></li><li><a href="#distortion-as-a-cost-factor"><span class="t-n" aria-hidden="true"></span>Distortion as a Cost Factor</a></li><li><a href="#outsourcing"><span class="t-n" aria-hidden="true"></span>Outsourcing</a></li><li><a href="#complete-calculation"><span class="t-n" aria-hidden="true"></span>Complete Calculation</a></li></ol></nav></div>
+    <div class="ar-body">
+<p>Many parts require heat treatment to achieve the specified mechanical properties. Hardness, wear resistance, and tensile strength are set through targeted thermal processes. In cost estimation, heat treatment generates its own costs that noticeably affect the unit price.</p>
+<h2 id="common-processes"><span class="h-n" aria-hidden="true"></span>Common Processes</h2>
+<p>The most common heat treatment processes in industrial manufacturing are quenching and tempering, case hardening, induction hardening, and stress-relief annealing. Quenching and tempering combines hardening and tempering to achieve an optimal balance of strength and toughness. Case hardening produces a hard surface layer while maintaining a tough core. Induction hardening selectively hardens individual functional surfaces. Stress-relief annealing removes residual stresses after machining and stabilizes dimensional accuracy.</p>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n4 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">Quenching and tempering</div><div class="cmp-h">Case hardening</div><div class="cmp-h">Induction hardening</div><div class="cmp-h">Stress-relief annealing</div></div><div class="cmp-r"><div class="cmp-c" data-h="Quenching and tempering">achieve an optimal balance of strength and toughness</div><div class="cmp-c" data-h="Case hardening">produces a hard surface layer while maintaining a tough core</div><div class="cmp-c" data-h="Induction hardening">selectively hardens individual functional surfaces</div><div class="cmp-c" data-h="Stress-relief annealing">removes residual stresses after machining and stabilizes dimensional accuracy</div></div></div><figcaption>Hardness, wear resistance, and tensile strength are set through targeted thermal processes.</figcaption></figure>
+<h2 id="cost-structure"><span class="h-n" aria-hidden="true"></span>Cost Structure</h2>
+<p>Heat treatment costs depend on the process, batch size, and throughput time. Furnace-based processes such as quenching and tempering and case hardening are performed in batches. Costs are distributed across the parts in a batch. Small batches lead to higher unit costs because the furnace consumes energy and time regardless of fill level. Induction hardening, by contrast, is performed piece by piece and calculated by processing time.</p>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n2 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">Furnace-based processes</div><div class="cmp-h">Induction hardening</div></div><div class="cmp-r"><div class="cmp-c" data-h="Furnace-based processes">Furnace-based processes such as quenching and tempering and case hardening are performed in batches.</div><div class="cmp-c" data-h="Induction hardening">Induction hardening, by contrast, is performed piece by piece and calculated by processing time.</div></div></div><figcaption>Small batches lead to higher unit costs because the furnace consumes energy and time regardless of fill level.</figcaption></figure>
+<h2 id="impact-on-production-flow"><span class="h-n" aria-hidden="true"></span>Impact on Production Flow</h2>
+<p>Heat treatment fundamentally changes the production flow. Typically, roughing occurs before hardening and finishing after hardening. This means additional setups and machining steps. The machinability of the material changes after heat treatment. Hardened steel requires hard machining with CBN tools or grinding, leading to higher hourly rates and shorter tool life.</p>
+<figure class="ar-fig ar-flow"><ol class="flow-row"><li><span class="fl-dot"></span>roughing</li><li><span class="fl-dot"></span>hardening</li><li><span class="fl-dot"></span>finishing</li></ol><figcaption>Typically, roughing occurs before hardening and finishing after hardening.</figcaption></figure>
+<figure class="ar-fig ar-wide ar-break"><figure class="plate proc ar-m r-wide" style="--cx:50%;--cy:48%;--z:1.25;--vb:inset(9.6% 10.0% 10.4% 10.0%)"><img src="../../pages/media/sym-heat-treatment.jpg" width="720" height="720" loading="lazy" alt="Heat treatment: a zone of a white round bar glows orange and cools again"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-heat-treatment.mp4"></video></figure><figcaption>Heat treatment causes distortion.</figcaption></figure>
+<h2 id="distortion-as-a-cost-factor"><span class="h-n" aria-hidden="true"></span>Distortion as a Cost Factor</h2>
+<p>Heat treatment causes distortion. Parts warp during heating and cooling, particularly with asymmetric cross-sections. This distortion must be accounted for through machining allowance in pre-machining and corrected through post-machining. In the calculation, distortion increases both pre-machining costs and finishing costs.</p>
+<h2 id="outsourcing"><span class="h-n" aria-hidden="true"></span>Outsourcing</h2>
+<blockquote class="ar-quote q-side"><p>Lead time extends by the external processing step, which must be considered for deadline-bound orders.</p></blockquote>
+<p>Many manufacturing shops do not have their own heat treatment facilities. Parts are sent to specialized heat treatment subcontractors. Beyond the pure treatment costs, transport, packaging, and lead time costs are incurred. Lead time extends by the external processing step, which must be considered for deadline-bound orders.</p>
+
+    <section class="ar-end" aria-label="Summary"><div class="ar-end-vis"><figure class="plate proc ar-m r-sq" style="--cx:50%;--cy:48%;--z:1.15;--vb:inset(6.3% 6.5% 6.8% 6.5%)"><img src="../../pages/media/sym-heat-treatment.jpg" width="720" height="720" loading="lazy" alt="Heat treatment: a zone of a white round bar glows orange and cools again"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-heat-treatment.mp4"></video></figure></div><div class="ar-end-copy"><h2 id="complete-calculation"><span class="h-n" aria-hidden="true"></span>Complete Calculation</h2>
+<p class="ar-last">A complete calculation captures heat treatment not as a flat rate but as a detailed line item. This includes the process cost, the impact on upstream and downstream machining, the distortion-related effort, and logistics costs for outsourced treatment. Only this approach produces a reliable unit price that reflects the actual manufacturing effort.</p><figure class="ar-fig ar-chipfig"><ul class="ar-chips"><li>process cost</li><li>upstream and downstream machining</li><li>distortion-related effort</li><li>logistics costs</li></ul></figure></div></section>
+    </div>
+  </div>
+</article>
+<div class="ar-progress" aria-hidden="true"><i></i></div>
+
+<section class="sec ar-more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="ar-cards">
+    <li class="ar-card ">
+      <a href="../../blog/scrap-rates-cost-estimation/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-scrap.jpg" width="720" height="720" loading="lazy" alt="A row of white bushings; one orange bushing tilts out of the row"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-scrap.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-26">26 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Scrap rates cost estimation</h3>
+          <p class="ar-card-sum">Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/understanding-batch-size-effects-in-manufacturing/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-batch.jpg" width="720" height="720" loading="lazy" alt="White stacks of parts grow while an orange block shrinks"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-batch.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-18">18 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Understanding Batch Size Effects in Manufacturing</h3>
+          <p class="ar-card-sum">Why unit price decreases with larger batch sizes and when the effect levels off. Batch size effects clearly explained.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/cnc-turning-vs-cnc-milling-when-to-use-which/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-turn-vs-mill.jpg" width="720" height="720" loading="lazy" alt="A white cylinder and a white cube on a beam over an orange pivot"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-turn-vs-mill.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-05">5 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>CNC Turning vs. CNC Milling: When to Use Which?</h3>
+          <p class="ar-card-sum">Turning or milling? When each machining process is more economical and where the limits lie.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/?about=start#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../ai-negotiation/">AI negotiation</a>
+      <a href="../../ai-agent/">AI agent</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../blog/">Blog</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2 profile</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms and conditions</a><a href="../../liability/">Liability</a><a href="../../imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

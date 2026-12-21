@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-assets="../home/">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI agent · Variants on request, your 3D data stays in-house · pur4mance</title>
+<meta name="description" content="An AI agent changes only volume and country and sends a calculation order to the pur4mance API. The 3D model stays on the server. Available in a pilot.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="../home/appui.css">
+<link rel="stylesheet" href="../pages/pages.css">
+<script src="../pages/pages.js" defer></script>
+<script src="../home/main.js" defer></script>
+</head>
+<body class="page page-ai-agent">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../home/" aria-label="pur4mance home">
+    <img class="brand-word" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+    <img class="brand-mark" src="../../shared/logo/pur4mance-mark.svg" alt="" width="200" height="200">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../how-it-works/">How it works</a>
+    <a href="../home/#locations">Location comparison</a>
+    <a href="../pricing/">Pricing</a>
+    <a href="../knowledge/">Knowledge</a>
+    <a href="../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../contact/?about=start#form">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../contact/?about=start#form">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="sec p-hero" aria-labelledby="page-title">
+  <div class="p-copy">
+    <h1 id="page-title">The AI calculates variants: your 3D data stays in-house</h1>
+    <p class="p-lede">What does the part cost at another volume or in another country? An AI agent changes only volume and country and sends a calculation order to the pur4mance API. A new result comes back. The agent never gets to see the 3D model.</p>
+    <p class="p-meta">Status: variant calculation via API is available in a pilot.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/?about=pilot#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Request a pilot</a>
+      <a class="cta-ghost glass" href="../ai-negotiation/">AI negotiation</a>
+    </div>
+  </div>
+  <div class="p-visual"><figure class="plate proc"><img src="../pages/media/sym-batch.jpg" width="720" height="720" loading="lazy" alt="White stacks of parts grow while an orange block shrinks"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-batch.mp4"></video></figure></div>
+</section>
+
+<section class="sec split" aria-labelledby="loop-title">
+  <div class="split-media">
+    <figure class="ai-card ai-loop" data-ai-loop>
+      <div class="ai-msg ai-go"><p class="ai-h">Calculation order<span>AI → pur4mance</span></p>
+        <pre><code>{ "analysis_id": "a-7f3c",
+  "volume_year": <b data-v="vol">3000</b>,
+  "country": "<b data-v="ctry">DE</b>" }</code></pre></div>
+      <div class="ai-msg ai-back"><p class="ai-h">Answer<span>pur4mance → AI</span></p>
+        <pre><code>{ "analysis_id": "a-7f3c",
+  "volume_year": <b data-v="vol">3000</b>,
+  "country": "<b data-v="ctry">DE</b>",
+  "target_price_eur": <b data-v="price">2.15</b> }</code></pre></div>
+      <table class="ai-grid">
+        <caption class="ui-sr">Target price per part by volume and country, illustrative values, ex works</caption>
+        <thead><tr><th scope="col">Parts per year</th><th scope="col">Germany</th><th scope="col">Czechia</th><th scope="col">China</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">3,000</th><td>€2.15</td><td>€1.96</td><td>€1.30</td></tr>
+          <tr><th scope="row">20,000</th><td>€1.22</td><td>€1.12</td><td>€0.83</td></tr>
+          <tr><th scope="row">200,000</th><td>€0.91</td><td>€0.84</td><td>€0.70</td></tr>
+        </tbody>
+      </table>
+      <p class="ai-note">Illustrative example · target price per part, ex works, excluding freight and duty</p>
+    </figure>
+  </div>
+  <div class="split-copy">
+    <h2 id="loop-title">Four steps that repeat.</h2>
+    <p>The starting point is the same as for the AI negotiation: the AI only has the exported result of the analysis. What is new is that it can have further calculations run with it.</p>
+    <dl class="reasons">
+      <div><dt>The AI receives the result</dt><dd>The exported analysis.json, without geometry and without names. It contains an ID that identifies the analysis.</dd></div>
+      <div><dt>It changes volume or country</dt><dd>Only these two values. Material, geometry and assumptions stay as they are.</dd></div>
+      <div><dt>It sends a calculation order</dt><dd>ID, volume and country go to the pur4mance API. pur4mance recalculates on its own server using the stored 3D model.</dd></div>
+      <div><dt>A new result comes back</dt><dd>Again as JSON, again without geometry. Then the next variant starts.</dd></div>
+    </dl>
+    <p class="ai-line">Only results go out. Only calculation orders come back.</p>
+  </div>
+</section>
+
+<section class="sec split split-r" aria-labelledby="access-title">
+  <div class="split-media"><figure class="plate ai-resin"><img src="../home/img/resin.jpg" width="2400" height="1100" loading="lazy" alt="A pump impeller held in the middle of a clear orange resin block"></figure></div>
+  <div class="split-copy">
+    <h2 id="access-title">What the AI may do and what it may not.</h2>
+    <p>The AI has no access to 3D data or customer data. It can only have calculations run. The ID in the JSON tells pur4mance which analysis is meant, the model itself stays on the server.</p>
+    <div class="ai-may">
+      <div><h3>The AI may</h3><ul class="plain"><li>Change the annual volume.</li><li>Change the manufacturing country.</li><li>Send a calculation order with ID, volume and country.</li><li>Compare and summarise the results.</li></ul></div>
+      <div><h3>It does not get</h3><ul class="plain"><li>The 3D model or the drawing.</li><li>Customer and supplier names.</li><li>A user login for the software.</li><li>Other levers: it does not change material, geometry or assumptions.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec split" aria-labelledby="rules-title">
+  <div class="split-media"><figure class="plate proc"><img src="../pages/media/sym-inspection.jpg" width="720" height="720" loading="lazy" alt="Inspection: a probe with an orange ball tip touches a white stepped block"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-inspection.mp4"></video></figure></div>
+  <div class="split-copy">
+    <h2 id="rules-title">Four rules for using it.</h2>
+    <dl class="reasons">
+      <div><dt>Only the result, never the model</dt><dd>The AI works with the exported JSON. 3D models, drawings and names do not belong in the AI in agent mode either.</dd></div>
+      <div><dt>Grant access sparingly</dt><dd>The AI gets only the API access for variant calculation, not a user login for the software.</dd></div>
+      <div><dt>People decide</dt><dd>The buyer decides which variants make sense and what follows from them, and checks conspicuous results in pur4mance.</dd></div>
+      <div><dt>Check the AI provider's contract</dt><dd>Use a business plan, exclude training on your inputs, settle retention and data processing in the contract.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>Does this give the AI access to pur4mance?</summary>
+      <p>Only to variant calculation. It sends ID, volume and country and gets a result back. It cannot retrieve 3D models, drawings or customer data this way.</p>
+    </details>
+    <details>
+      <summary>Where is the 3D model during recalculation?</summary>
+      <p>Where it already is: on the pur4mance server, in Germany by default. The ID in the JSON tells the system which analysis is meant. The model itself does not go to the AI.</p>
+    </details>
+    <details>
+      <summary>Which values can the AI change?</summary>
+      <p>Volume and country. That covers volume tiers and location comparisons. Material, geometry and assumptions stay unchanged.</p>
+    </details>
+    <details>
+      <summary>How does this fit the one-way principle?</summary>
+      <p>The one-way principle applies to the data: 3D models and customer data never go to the AI. What is new is a narrow way back that carries only calculation orders. If you do not need it, you work without any connection, as on the <a class="inline" href="../ai-negotiation/">AI negotiation page</a>.</p>
+    </details>
+    <details>
+      <summary>Is this available yet?</summary>
+      <p>In a pilot. How the AI calls the API depends on the AI you use and is worked out together in the pilot. <a class="inline" href="../contact/?about=pilot#form">Get in touch.</a></p>
+    </details>
+    <details>
+      <summary>Are the prices on this page real?</summary>
+      <p>No, they are illustrative. They show how volume and country can affect a target price. Real values depend on the part, the region and the market.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-copy">
+    <h2 id="closing-title">The AI takes over the loop.</h2>
+    <p class="closing-lede">Variant calculation via API is available in a pilot. We will show you the process with one of your parts.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/?about=pilot#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Request a pilot</a>
+      <a class="cta-ghost glass" href="../contact/?about=start#form">Get started free</a>
+    </div>
+  </div>
+  <figure class="closing-plate">
+    <video class="closing-video" muted loop playsinline preload="none" poster="../home/img/closing-poster.jpg" data-src="../home/img/closing.mp4" data-src2x="../home/img/closing-2x.mp4" width="1600" height="800"
+           aria-label="Parts move from right to left: a technical drawing of the part, the part printed layer by layer, the finished aluminium part"></video>
+    <div class="flow glass" role="group" aria-label="Parts">
+      <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <button type="button" class="flow-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z" /></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" /></svg></button>
+      <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    </div>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../how-it-works/">How it works</a>
+      <a href="../ai-negotiation/">AI negotiation</a>
+      <a href="../ai-agent/">AI agent</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../contact/">Contact</a>
+      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../software-checklist/">Software checklist</a>
+      <a href="../blog/">Blog</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2 profile</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="../privacy/">Privacy</a><a href="../terms/">Terms and conditions</a><a href="../liability/">Liability</a><a href="../imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

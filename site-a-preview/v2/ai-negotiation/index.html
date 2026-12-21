@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-assets="../home/">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI negotiation · Your 3D data stays in-house · pur4mance</title>
+<meta name="description" content="Prepare a supplier negotiation with the AI of your choice. The AI gets only the result of the should-cost analysis and the supplier&#x27;s cost breakdown, without 3D data and without names.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="../home/appui.css">
+<link rel="stylesheet" href="../pages/pages.css">
+<script src="../pages/pages.js" defer></script>
+<script src="../home/main.js" defer></script>
+</head>
+<body class="page page-ai-negotiation">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../home/" aria-label="pur4mance home">
+    <img class="brand-word" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+    <img class="brand-mark" src="../../shared/logo/pur4mance-mark.svg" alt="" width="200" height="200">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../how-it-works/">How it works</a>
+    <a href="../home/#locations">Location comparison</a>
+    <a href="../pricing/">Pricing</a>
+    <a href="../knowledge/">Knowledge</a>
+    <a href="../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../contact/?about=start#form">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../contact/?about=start#form">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="sec p-hero" aria-labelledby="page-title">
+  <div class="p-copy">
+    <h1 id="page-title">Negotiate with the AI of your choice: your 3D data stays in-house</h1>
+    <p class="p-lede">pur4mance is not connected to any AI, and that will not change. The buyer gives the AI only the result of the analysis and the supplier's cost breakdown, both without geometry and without names.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/?about=start#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../contact/?about=demo#form">Request a demo</a>
+    </div>
+  </div>
+  <div class="p-visual"><figure class="plate proc"><img src="../pages/media/sym-scales.jpg" width="720" height="720" loading="lazy" alt="A balance with two white pans and an orange rider on the beam"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-scales.mp4"></video></figure></div>
+</section>
+
+<section class="sec split" aria-labelledby="principle-title">
+  <div class="split-media">
+    <figure class="ai-card ai-folder" aria-label="What the AI gets: analysis.json and supplier.json. Not in the folder: 3D model, drawing, company and personal names, access to the software.">
+      <p class="ai-h">In the folder</p>
+      <ul class="ai-files">
+        <li><i>JSON</i><b>analysis.json</b><small>Material, weight, manufacturing data, cost calculation</small></li>
+        <li><i>JSON</i><b>supplier.json</b><small>Supplier A · cost breakdown from the form</small></li>
+      </ul>
+      <p class="ai-h">Not in the folder</p>
+      <ul class="ai-out"><li><span>3D model</span></li><li><span>Drawing</span></li><li><span>Company and personal names</span></li><li><span>Access to the software</span></li></ul>
+    </figure>
+  </div>
+  <div class="split-copy">
+    <h2 id="principle-title">Only the result goes to the AI.</h2>
+    <p>No customer data may go to the AI: no 3D models, no drawings, no other confidential details. Four layers make sure of it.</p>
+    <dl class="reasons">
+      <div><dt>Export</dt><dd>pur4mance exports the analysis result as a file: material, weight, manufacturing data and the cost calculation. Geometry, drawing and customer name are not included.</dd></div>
+      <div><dt>Pseudonym</dt><dd>Before uploading, the buyer replaces the supplier's name with a pseudonym, for example “Supplier A”.</dd></div>
+      <div><dt>No data access</dt><dd>The AI cannot retrieve 3D models, drawings or customer data. If you want, it can have variants calculated through the API: <a class="inline" href="../ai-agent/">AI agent</a>.</dd></div>
+      <div><dt>People</dt><dd>The AI makes a suggestion. The buyer checks it and leads the conversation. The AI has no contact with the supplier.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ways-title">
+  <div class="head">
+    <h2 id="ways-title">Supplier form or PDF quote.</h2>
+    <p class="head-lede">How closely the AI can check depends on how detailed the supplier's cost breakdown is. It works best with the pur4mance supplier form.</p>
+  </div>
+  <div class="ai-ways">
+    <article class="vs-card vs-with">
+      <h3>Supplier form</h3>
+      <ul>
+        <li>pur4mance sends the form to the supplier straight from the analysis.</li>
+        <li>The supplier enters material and every process step: investment, cycle time, hourly rate, consumables and maintenance.</li>
+        <li>A structured file comes back. The buyer replaces the company name with a pseudonym before uploading.</li>
+        <li>The AI checks every figure against the analysis.</li>
+      </ul>
+      <p class="ai-res"><b>Result</b>Gap per process step and targeted questions for the supplier.</p>
+    </article>
+    <article class="vs-card vs-today">
+      <h3>PDF quote</h3>
+      <ul>
+        <li>The supplier sends its own quote.</li>
+        <li>The buyer removes company and personal names, addresses, quote, customer and drawing numbers, letterhead and PDF metadata.</li>
+        <li>The redacted quote is uploaded together with the analysis result.</li>
+        <li>The AI compares per cost block, as precisely as the quote is broken down.</li>
+      </ul>
+      <p class="ai-res"><b>Result</b>Gap per cost block and open questions.</p>
+    </article>
+    <div class="ai-ways-m"><figure class="plate proc"><img src="../pages/media/sym-cost-steps.jpg" width="720" height="720" loading="lazy" alt="White step costs climb like stairs; an orange sum bar grows beside them"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-cost-steps.mp4"></video></figure></div>
+  </div>
+  <p class="note-line">Black boxes over the text are not enough, the text stays readable in the PDF. It is safer to copy only the price table into a neutral template.</p>
+</section>
+
+<section class="sec split split-r" aria-labelledby="rules-title">
+  <div class="split-media"><figure class="obj3d p-obj" data-spin="check"><img class="o-shadow" src="../home/img/check-shadow.webp" width="900" height="650" loading="lazy" alt=""><img class="o-body" src="../home/img/check-obj.webp" width="900" height="650" loading="lazy" alt="A white clipboard with orange ticks"></figure></div>
+  <div class="split-copy">
+    <h2 id="rules-title">Four rules for using it.</h2>
+    <dl class="reasons">
+      <div><dt>No customer data in the AI</dt><dd>No 3D models, no drawings, no names. Supplier data only under a pseudonym, a PDF quote only redacted.</dd></div>
+      <div><dt>The target price stays internal</dt><dd>Negotiate with cost drivers and facts. The should-cost figure is never mentioned to the supplier.</dd></div>
+      <div><dt>People decide</dt><dd>The AI advises, the buyer negotiates. Quotes can contain hidden instructions aimed at an AI, so every recommendation is checked.</dd></div>
+      <div><dt>Check the AI provider's contract</dt><dd>Use a business plan, exclude training on your inputs, settle retention and data processing in the contract.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>Is pur4mance connected to an AI?</summary>
+      <p>No. pur4mance calculates with its own algorithms, no external AI service is connected. The buyer uses the AI separately from the software and gives it only the exported result.</p>
+    </details>
+    <details>
+      <summary>Which AI can I use?</summary>
+      <p>Any AI that accepts files. The plan matters: a business plan that does not use your inputs for training is one of the guardrails. Which AI is allowed in your company is up to IT and data protection.</p>
+    </details>
+    <details>
+      <summary>What is in analysis.json?</summary>
+      <p>Material, weight, wall thickness and the manufacturing data, for a sheet metal part for example the number of bends, strip layout and press force, plus the cost calculation. The geometry of the 3D model, the drawing and the customer name are not included.</p>
+    </details>
+    <details>
+      <summary>Is the supplier form already available?</summary>
+      <p>Yes. pur4mance sends the form from the analysis, and the supplier enters material and process steps. Automatic pseudonymisation is in preparation. Until then the buyer replaces the company name before uploading, for example with “Supplier A”.</p>
+    </details>
+    <details>
+      <summary>Does the AI see the target price?</summary>
+      <p>Yes, because without it the AI cannot calculate the gap. It is never mentioned to the supplier: the talking points only name the opening price, goal and limit stay with the buyer.</p>
+    </details>
+    <details>
+      <summary>Can a quote manipulate the AI?</summary>
+      <p>It can. A PDF may contain hidden text with instructions for an AI. That is why the buyer always decides and every recommendation is checked against the analysis. The form with fixed fields leaves less room for this than a freely designed PDF.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-copy">
+    <h2 id="closing-title">AI does not replace a target price.</h2>
+    <p class="closing-lede">And a target price does not replace the conversation. Together they prepare a negotiation, without a single 3D model leaving the building.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../contact/?about=start#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../contact/?about=demo#form">Request a demo</a>
+    </div>
+  </div>
+  <figure class="closing-plate">
+    <video class="closing-video" muted loop playsinline preload="none" poster="../home/img/closing-poster.jpg" data-src="../home/img/closing.mp4" data-src2x="../home/img/closing-2x.mp4" width="1600" height="800"
+           aria-label="Parts move from right to left: a technical drawing of the part, the part printed layer by layer, the finished aluminium part"></video>
+    <div class="flow glass" role="group" aria-label="Parts">
+      <span class="flow-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></span>
+      <button type="button" class="flow-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z" /></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" /></svg></button>
+      <button type="button" class="flow-next" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4.5 6 8l3.5 3.5" /></svg></button>
+    </div>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../how-it-works/">How it works</a>
+      <a href="../ai-negotiation/">AI negotiation</a>
+      <a href="../ai-agent/">AI agent</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../contact/">Contact</a>
+      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../software-checklist/">Software checklist</a>
+      <a href="../blog/">Blog</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2 profile</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="../privacy/">Privacy</a><a href="../terms/">Terms and conditions</a><a href="../liability/">Liability</a><a href="../imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

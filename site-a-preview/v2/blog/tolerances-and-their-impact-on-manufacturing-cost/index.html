@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-assets="../../home/">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tolerances and Their Impact on Manufacturing Cost · pur4mance</title>
+<meta name="description" content="Tight tolerances and fine finishes drive manufacturing costs. What IT grades, Ra and Rz mean and which values suit which part.">
+<link rel="icon" type="image/svg+xml" href="../../../shared/logo/pur4mance-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Saira:wght@300..600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="../../../shared/fonts/pur4mance-display.woff" crossorigin>
+<script>document.documentElement.className = 'font-' + ((new URLSearchParams(location.search).get('font') || 'a').replace(/[^abc]/g, '') || 'a');</script>
+<script type="importmap">{"imports": {"three": "../../vendor/three/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../../home/style.css">
+<link rel="stylesheet" href="../../home/appui.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/article.css">
+<script src="../../pages/pages.js" defer></script>
+<script src="../../pages/article.js" defer></script>
+<script src="../../home/main.js" defer></script>
+</head>
+<body class="page page-blog">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../../home/" aria-label="pur4mance home">
+    <img class="brand-word" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46">
+    <img class="brand-mark" src="../../../shared/logo/pur4mance-mark.svg" alt="" width="200" height="200">
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../home/#locations">Location comparison</a>
+    <a href="../../pricing/">Pricing</a>
+    <a href="../../knowledge/" aria-current="page">Knowledge</a>
+    <a href="../../contact/">Contact</a>
+    <a class="nav-cta plastic" href="../../contact/?about=start#form">Get started free</a>
+  </nav>
+  <div class="bar-end">
+    <a class="pill plastic" href="../../contact/?about=start#form">Get started free</a>
+    <button class="menu glass" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="sec ar ar-tolerances-and-their-imp has-toc" aria-labelledby="page-title">
+  <header class="ar-hero h-split"><div class="ar-h-copy"><a class="back" href="../../blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg> Blog</a><h1 id="page-title">Tolerances and Their Impact on Manufacturing Cost</h1><p class="ar-lede">Tight tolerances and fine finishes drive manufacturing costs. What IT grades, Ra and Rz mean and which values suit which part.</p><p class="ar-meta"><time datetime="2026-10-20">20 October 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>4</b> min read</span></p></div><div class="ar-h-vis"><figure class="plate proc ar-m r-sq" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-tolerances.jpg" width="720" height="720" loading="lazy" alt="Tolerances: a white shaft slides in a white ring; an orange sleeve fills the fit"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-tolerances.mp4"></video></figure></div></header>
+  <div class="ar-grid">
+    <nav class="ar-toc" aria-label="Contents"><ol><li><a href="#why-tight-tolerances-are-expensive"><span class="t-n" aria-hidden="true"></span>Why tight tolerances are expensive</a></li><li><a href="#it-grades-under-iso-286"><span class="t-n" aria-hidden="true"></span>IT grades under ISO 286</a></li><li><a href="#surface-finish-ra-or-rz"><span class="t-n" aria-hidden="true"></span>Surface finish: Ra or Rz?</a></li><li><a href="#tolerance-stacks"><span class="t-n" aria-hidden="true"></span>Tolerance stacks</a></li><li><a href="#inspection-effort"><span class="t-n" aria-hidden="true"></span>Inspection effort</a></li><li><a href="#savings-through-tolerance-optimization"><span class="t-n" aria-hidden="true"></span>Savings through tolerance optimization</a></li></ol></nav><div class="ar-pill-wrap"><button class="ar-pill glass" type="button" aria-expanded="false" aria-controls="ar-sheet"><span class="ar-pill-ring" aria-hidden="true"><i></i></span>Contents</button><nav class="ar-sheet glass" id="ar-sheet" aria-label="Contents" hidden><ol><li><a href="#why-tight-tolerances-are-expensive"><span class="t-n" aria-hidden="true"></span>Why tight tolerances are expensive</a></li><li><a href="#it-grades-under-iso-286"><span class="t-n" aria-hidden="true"></span>IT grades under ISO 286</a></li><li><a href="#surface-finish-ra-or-rz"><span class="t-n" aria-hidden="true"></span>Surface finish: Ra or Rz?</a></li><li><a href="#tolerance-stacks"><span class="t-n" aria-hidden="true"></span>Tolerance stacks</a></li><li><a href="#inspection-effort"><span class="t-n" aria-hidden="true"></span>Inspection effort</a></li><li><a href="#savings-through-tolerance-optimization"><span class="t-n" aria-hidden="true"></span>Savings through tolerance optimization</a></li></ol></nav></div>
+    <div class="ar-body">
+<p>Tolerances set how far a part may deviate from its nominal geometry. They are written into the drawing during design, but the cost shows up in manufacturing. The tighter the tolerance, the more effort production has to put in, and the higher the manufacturing cost.</p>
+<h2 id="why-tight-tolerances-are-expensive"><span class="h-n" aria-hidden="true"></span>Why tight tolerances are expensive</h2>
+<p>A general tolerance to ISO 2768-m usually costs nothing extra. A cleanly set up machine delivers that anyway. Once the tolerance comes down to a few hundredths of a millimeter, things change. The machine has to run slower and needs additional finishing passes, and inspection gets more involved. In the micrometer range there is no way around special processes (grinding, honing or lapping).</p>
+<figure class="ar-fig ar-flow"><ol class="flow-row"><li><span class="fl-dot"></span>grinding</li><li><span class="fl-dot"></span>honing</li><li><span class="fl-dot"></span>lapping</li></ol><figcaption>In the micrometer range there is no way around special processes</figcaption></figure>
+<h2 id="it-grades-under-iso-286"><span class="h-n" aria-hidden="true"></span>IT grades under ISO 286</h2>
+<p>For fits, the drawing usually doesn’t show a millimeter value but an international tolerance grade under ISO 286, from IT01 to IT18 (small number = tight band). How tight exactly depends on the nominal size. At 50 mm, IT6 allows 16 µm, IT7 25 µm, IT9 62 µm and IT11 160 µm. From IT6 upward the band grows by a factor of about 1.6 per grade. One grade tighter therefore leaves the shop with less than two thirds of its working room.</p>
+<figure class="ar-fig ar-wide ar-chart"><div class="sv-wrap" role="img" aria-label="IT6: 16 µm; IT7: 25 µm; IT9: 62 µm; IT11: 160 µm"><svg class="sv sv-d" viewBox="0 0 720 290" aria-hidden="true"><text x="0.0" y="16.0" class="sv-head" text-anchor="start">At 50 mm</text><text x="0.0" y="52.0" class="sv-l" text-anchor="start">IT6</text><text x="720.0" y="52.0" class="sv-v" text-anchor="end">16 µm</text><rect x="0" y="64.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="0.0" y="64.0" width="72.0" height="10.0" rx="5.0" class="sv-bar"/><text x="0.0" y="116.0" class="sv-l" text-anchor="start">IT7</text><text x="720.0" y="116.0" class="sv-v" text-anchor="end">25 µm</text><rect x="0" y="128.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="0.0" y="128.0" width="112.5" height="10.0" rx="5.0" class="sv-bar"/><text x="0.0" y="180.0" class="sv-l" text-anchor="start">IT9</text><text x="720.0" y="180.0" class="sv-v" text-anchor="end">62 µm</text><rect x="0" y="192.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="0.0" y="192.0" width="279.0" height="10.0" rx="5.0" class="sv-bar"/><text x="0.0" y="244.0" class="sv-l" text-anchor="start">IT11</text><text x="720.0" y="244.0" class="sv-v" text-anchor="end">160 µm</text><rect x="0" y="256.0" width="720" height="10.0" rx="5.0" class="sv-track"/><rect x="0.0" y="256.0" width="720.0" height="10.0" rx="5.0" class="sv-bar"/><defs><linearGradient id="fade"><stop offset="0" stop-color="#FF8200"/><stop offset="1" stop-color="#FF8200" stop-opacity="0"/></linearGradient></defs></svg><svg class="sv sv-m" viewBox="0 0 358 249" aria-hidden="true"><text x="0.0" y="13.8" class="sv-head" text-anchor="start">At 50 mm</text><text x="0.0" y="44.7" class="sv-l" text-anchor="start">IT6</text><text x="358.0" y="44.7" class="sv-v" text-anchor="end">16 µm</text><rect x="0" y="55.0" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="0.0" y="55.0" width="35.8" height="8.6" rx="4.3" class="sv-bar"/><text x="0.0" y="99.8" class="sv-l" text-anchor="start">IT7</text><text x="358.0" y="99.8" class="sv-v" text-anchor="end">25 µm</text><rect x="0" y="110.1" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="0.0" y="110.1" width="55.9" height="8.6" rx="4.3" class="sv-bar"/><text x="0.0" y="154.8" class="sv-l" text-anchor="start">IT9</text><text x="358.0" y="154.8" class="sv-v" text-anchor="end">62 µm</text><rect x="0" y="165.1" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="0.0" y="165.1" width="138.7" height="8.6" rx="4.3" class="sv-bar"/><text x="0.0" y="209.8" class="sv-l" text-anchor="start">IT11</text><text x="358.0" y="209.8" class="sv-v" text-anchor="end">160 µm</text><rect x="0" y="220.2" width="358" height="8.6" rx="4.3" class="sv-track"/><rect x="0.0" y="220.2" width="358.0" height="8.6" rx="4.3" class="sv-bar"/><defs><linearGradient id="fade"><stop offset="0" stop-color="#FF8200"/><stop offset="1" stop-color="#FF8200" stop-opacity="0"/></linearGradient></defs></svg></div><figcaption>How tight exactly depends on the nominal size.</figcaption></figure>
+<p>Turning and milling hold IT7 to IT9 economically. IT6 is possible with fine turning, but it usually takes grinding to make it process-capable. Most drawings only use a few grades: IT5 mainly for precision work such as machine tool spindles, IT6 and IT7 for bearing seats and fits, IT8 to IT9 for fits with more clearance, and IT11 or coarser for dimensions without a fit function. The bore is normally one grade coarser than the shaft (H7/g6, for example). Internal diameters are harder to machine and to measure.</p>
+<h2 id="surface-finish-ra-or-rz"><span class="h-n" aria-hidden="true"></span>Surface finish: Ra or Rz?</h2>
+<aside class="ar-stat" aria-label="Ra 1.6 µm"><p class="st-lead">A clean finishing pass gets to</p><svg class="sv sv-big" viewBox="0 0 162 84" aria-hidden="true"><text x="0.0" y="46.0" class="sv-n" text-anchor="start">Ra 1.6</text><text x="1.0" y="78.0" class="sv-u" text-anchor="start">µm</text></svg></aside>
+<p>Surface finish is a cost item of its own. A clean finishing pass gets to Ra 1.6 µm. For Ra 0.4 µm, steel usually has to be ground.</p>
+<p>Ra is the arithmetic mean roughness. It averages all deviations of the profile, so single peaks or scratches barely count. Rz is the mean roughness depth: on each of 5 sampling lengths, the height from the highest peak to the deepest valley is measured, and the values are averaged. A single deep scratch shows up clearly in Rz and hardly at all in Ra.</p>
+<figure class="ar-fig ar-wide ar-chart"><div class="sv-wrap" role="img" aria-label="Ra; Rz: A single deep scratch shows up clearly in Rz and hardly at all in Ra."><svg class="sv sv-d" viewBox="0 0 720 190" aria-hidden="true"><polyline points="0.0,89.0 6.0,101.5 12.0,92.4 18.0,86.4 24.0,96.9 30.0,96.1 36.0,79.1 42.0,77.7 48.0,91.1 54.0,89.1 60.0,80.4 66.0,91.3 72.0,103.7 78.0,93.7 84.0,83.7 90.0,92.1 96.0,93.3 102.0,78.0 108.0,76.8 114.0,92.6 120.0,94.0 126.0,84.5 132.0,92.1 138.0,103.5 144.0,92.7 150.0,79.8 156.0,87.2 162.0,91.7 168.0,79.3 174.0,78.3 180.0,95.3 186.0,98.6 192.0,87.3 198.0,90.7 204.0,100.8 210.0,90.3 216.0,76.2 222.0,83.8 228.0,92.2 234.0,82.9 240.0,81.3 246.0,97.8 252.0,101.6 258.0,87.8 264.0,87.1 270.0,96.6 276.0,88.1 282.0,74.4 288.0,82.7 294.0,94.9 300.0,87.9 306.0,84.3 312.0,98.6 318.0,102.1 324.0,86.3 330.0,82.3 336.0,92.4 342.0,87.4 348.0,75.1 354.0,83.9 360.0,98.6 366.0,92.8 372.0,86.0 378.0,97.0 384.0,100.2 390.0,83.7 396.0,77.9 402.0,89.6 408.0,88.9 414.0,78.2 420.0,103.0 426.0,135.0 432.0,151.0 438.0,129.0 444.0,101.0 450.0,96.9 456.0,81.4 462.0,75.3 468.0,89.1 474.0,92.5 480.0,82.7 486.0,88.6 492.0,103.2 498.0,96.8 504.0,82.9 510.0,88.0 516.0,93.8 522.0,80.9 528.0,75.3 534.0,90.6 540.0,97.2 546.0,87.0 552.0,89.3 558.0,102.0 564.0,95.4 570.0,79.4 576.0,83.3 582.0,92.1 588.0,82.8 594.0,77.6 600.0,93.1 606.0,101.3 612.0,89.8 618.0,87.7 624.0,98.5 630.0,92.8 636.0,76.5 642.0,80.3 648.0,92.6 654.0,86.9 660.0,81.1 666.0,95.2 672.0,103.5 678.0,90.2 684.0,84.1 690.0,93.8 696.0,90.5 702.0,75.6 708.0,79.8 714.0,95.0 720.0,92.0" class="sv-line"/><line x1="0" y1="89.0" x2="720" y2="89.0" class="sv-dash"/><text x="4.0" y="67.0" class="sv-v" text-anchor="start">Ra</text><line x1="458.0" y1="74.0" x2="458.0" y2="151.0" class="sv-or-l"/><text x="468.0" y="119.0" class="sv-v sv-or-t" text-anchor="start">Rz</text><circle cx="432.0" cy="151.0" r="5.0" class="sv-pin"/></svg><svg class="sv sv-m" viewBox="0 0 358 170" aria-hidden="true"><polyline points="0.0,79.0 3.0,89.7 6.0,81.9 9.0,76.7 11.9,85.8 14.9,85.1 17.9,70.5 20.9,69.3 23.9,80.8 26.8,79.1 29.8,71.6 32.8,81.0 35.8,91.7 38.8,83.0 41.8,74.4 44.8,81.6 47.7,82.7 50.7,69.5 53.7,68.5 56.7,82.1 59.7,83.3 62.6,75.1 65.6,81.7 68.6,91.5 71.6,82.2 74.6,71.1 77.6,77.5 80.5,81.3 83.5,70.6 86.5,69.8 89.5,84.4 92.5,87.3 95.5,77.5 98.5,80.5 101.4,89.1 104.4,80.2 107.4,68.0 110.4,74.5 113.4,81.8 116.4,73.8 119.3,72.4 122.3,86.6 125.3,89.9 128.3,78.0 131.3,77.4 134.2,85.5 137.2,78.2 140.2,66.4 143.2,73.6 146.2,84.1 149.2,78.1 152.2,75.0 155.1,87.3 158.1,90.3 161.1,76.7 164.1,73.3 167.1,81.9 170.0,77.6 173.0,67.0 176.0,74.6 179.0,87.2 182.0,82.2 185.0,76.4 188.0,85.9 190.9,88.6 193.9,74.4 196.9,69.5 199.9,79.5 202.9,78.9 205.8,69.7 208.8,91.0 211.8,118.6 214.8,132.3 217.8,113.4 220.8,89.3 223.8,85.8 226.7,72.5 229.7,67.2 232.7,79.0 235.7,82.0 238.7,73.6 241.7,78.7 244.6,91.2 247.6,85.7 250.6,73.8 253.6,78.2 256.6,83.1 259.6,72.0 262.5,67.2 265.5,80.4 268.5,86.0 271.5,77.3 274.5,79.2 277.4,90.2 280.4,84.5 283.4,70.8 286.4,74.1 289.4,81.6 292.4,73.7 295.3,69.2 298.3,82.5 301.3,89.5 304.3,79.7 307.3,77.9 310.3,87.2 313.2,82.3 316.2,68.3 319.2,71.5 322.2,82.1 325.2,77.2 328.2,72.2 331.2,84.3 334.1,91.4 337.1,80.1 340.1,74.8 343.1,83.1 346.1,80.3 349.1,67.4 352.0,71.1 355.0,84.2 358.0,81.6" class="sv-line"/><line x1="0" y1="79.0" x2="358" y2="79.0" class="sv-dash"/><text x="4.0" y="60.1" class="sv-v" text-anchor="start">Ra</text><line x1="237.2" y1="66.1" x2="237.2" y2="132.3" class="sv-or-l"/><text x="245.8" y="104.8" class="sv-v sv-or-t" text-anchor="start">Rz</text><circle cx="214.8" cy="132.3" r="4.3" class="sv-pin"/></svg></div><figcaption>A single deep scratch shows up clearly in Rz and hardly at all in Ra.</figcaption></figure>
+<p>So what goes on the drawing? Ra is enough for general machined surfaces, and it is the usual value internationally anyway. Rz is the right choice where single outliers interfere with function, mainly on sealing faces and press fits. In a press fit the roughness peaks are flattened during assembly, and that comes straight off the interference. Rz is also the better choice on fatigue-loaded parts, because a deep groove acts as a notch there.</p>
+<figure class="ar-fig ar-wide ar-cmp"><div class="cmp n2 no-k"><div class="cmp-r cmp-head"><div class="cmp-h">Ra</div><div class="cmp-h">Rz</div></div><div class="cmp-r"><div class="cmp-c" data-h="Ra">Ra is the arithmetic mean roughness.</div><div class="cmp-c" data-h="Rz">Rz is the mean roughness depth</div></div><div class="cmp-r"><div class="cmp-c" data-h="Ra">Ra is enough for general machined surfaces, and it is the usual value internationally anyway.</div><div class="cmp-c" data-h="Rz">Rz is the right choice where single outliers interfere with function, mainly on sealing faces and press fits.</div></div></div><figcaption>So what goes on the drawing?</figcaption></figure>
+<p>There is no fixed conversion between Ra and Rz. Rules of thumb such as Rz ≈ 4 to 7 × Ra are around, but the actual ratio depends on the process. If someone converts anyway instead of asking, the estimate can end up based on the wrong process. One more point: roughness has to match the dimensional tolerance. A 20 mm IT6 seat has 13 µm of tolerance (Rz 10 would already use up most of it!).</p>
+<h2 id="tolerance-stacks"><span class="h-n" aria-hidden="true"></span>Tolerance stacks</h2>
+<p>In assemblies, individual tolerances add up to tolerance stacks. If every single part demands tight tolerances, the total effort rises disproportionately. A tolerance analysis helps here. It shows which dimensions are functionally critical and which can be relaxed without hurting the assembly’s function.</p>
+<figure class="ar-fig ar-wide ar-break"><figure class="plate proc ar-m r-wide" style="--cx:50%;--cy:48%;--z:1.25;--vb:inset(9.6% 10.0% 10.4% 10.0%)"><img src="../../pages/media/sym-inspection.jpg" width="720" height="720" loading="lazy" alt="Inspection: a probe with an orange ball tip touches a white stepped block"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-inspection.mp4"></video></figure><figcaption>Tight tolerances also have to be measured.</figcaption></figure>
+<h2 id="inspection-effort"><span class="h-n" aria-hidden="true"></span>Inspection effort</h2>
+<p>Tight tolerances also have to be measured. Standard dimensions can be checked with calipers or a micrometer, while tight tolerances need a coordinate measuring machine. Roughness values come from a stylus instrument, which is a separate inspection step. Measuring time and documentation costs go up accordingly. In first article inspections, measurement can account for a significant share of total cost.</p>
+
+    <section class="ar-end" aria-label="Summary"><div class="ar-end-vis"><figure class="plate proc ar-m r-sq" style="--cx:50%;--cy:48%;--z:1.15;--vb:inset(6.3% 6.5% 6.8% 6.5%)"><img src="../../pages/media/sym-tolerances.jpg" width="720" height="720" loading="lazy" alt="Tolerances: a white shaft slides in a white ring; an orange sleeve fills the fit"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-tolerances.mp4"></video></figure></div><div class="ar-end-copy"><h2 id="savings-through-tolerance-optimization"><span class="h-n" aria-hidden="true"></span>Savings through tolerance optimization</h2>
+<p class="ar-last">What to do? The biggest saving comes from reviewing every single tolerance critically. Tolerances are often carried over from older drawings without anyone asking whether the function still needs them. The same goes for a blanket roughness callout in the title block that turns every surface into a functional one. When design and manufacturing go through the drawing together, unnecessarily tight tolerances can be found and relaxed. Manufacturing cost goes down, and the part’s function stays the same.</p><blockquote class="ar-quote q-end"><p>Manufacturing cost goes down, and the part’s function stays the same.</p></blockquote></div></section>
+    </div>
+  </div>
+</article>
+<div class="ar-progress" aria-hidden="true"><i></i></div>
+
+<section class="sec ar-more" aria-labelledby="more-title">
+  <h2 id="more-title">More from the blog</h2>
+  <ul class="ar-cards">
+    <li class="ar-card ">
+      <a href="../../blog/calculating-multi-stage-manufacturing-correctly/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-multistage.jpg" width="720" height="720" loading="lazy" alt="A small part climbs four white stages and turns orange at the top"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-multistage.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-10-01">1 October 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Calculating Multi-Stage Manufacturing Correctly</h3>
+          <p class="ar-card-sum">Parts often pass through multiple manufacturing stages. How to capture each stage&#x27;s cost and combine them into a reliable unit price.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/heat-treatment-in-manufacturing-cost-estimation/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-heat-treatment.jpg" width="720" height="720" loading="lazy" alt="Heat treatment: a zone of a white round bar glows orange and cools again"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-heat-treatment.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-09-30">30 September 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>2</b> min read</span></p>
+          <h3>Heat Treatment in Manufacturing Cost Estimation</h3>
+          <p class="ar-card-sum">Heat treatment affects unit price and production flow. Which processes are relevant and how to correctly calculate the costs.</p>
+        </div>
+      </a>
+    </li><li class="ar-card ">
+      <a href="../../blog/scrap-rates-cost-estimation/">
+        <figure class="plate proc ar-m r-card" style="--cx:50%;--cy:48%;--z:1.1;--vb:inset(4.4% 4.5% 4.7% 4.5%)"><img src="../../pages/media/sym-scrap.jpg" width="720" height="720" loading="lazy" alt="A row of white bushings; one orange bushing tilts out of the row"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../../pages/media/sym-scrap.mp4"></video></figure>
+        <div class="ar-card-copy">
+          <p class="ar-meta"><time datetime="2026-07-26">26 July 2026</time><span class="ar-dot" aria-hidden="true"></span><span class="ar-rt"><b>3</b> min read</span></p>
+          <h3>Scrap rates cost estimation</h3>
+          <p class="ar-card-sum">Scrap is part of manufacturing. How to set realistic scrap rates and correctly calculate their impact on unit price.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec cta-band" aria-labelledby="cta-title">
+  <div class="cta-band-in">
+    <h2 id="cta-title">How much should your part cost?</h2>
+    <p>Upload your 3D model and see the target price within seconds to minutes. Getting started is free.</p>
+    <div class="ctas-inline">
+      <a class="cta plastic" href="../../contact/?about=start#form"><span class="cta-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 11 8l-4.5 4.5" /></svg></span>Get started free</a>
+      <a class="cta-ghost glass" href="../../knowledge/">What is should-cost analysis?</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img class="foot-logo" src="../../../shared/logo/pur4mance-wordmark.svg" alt="pur4mance" width="457" height="46" loading="lazy">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../ai-negotiation/">AI negotiation</a>
+      <a href="../../ai-agent/">AI agent</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../knowledge/">Should-cost guide</a>
+      <a href="../../machine-hour-rate/">Machine hour rate calculator</a>
+      <a href="../../software-checklist/">Software checklist</a>
+      <a href="../../blog/">Blog</a>
+      <a href="https://www.g2.com/de/products/pur4mance/">G2 profile</a>
+    </nav>
+    <address>
+      pur4mance GmbH<br>Truchsessenstraße 42<br>71229 Leonberg · Germany<br>
+      <a href="tel:+4971523591155">+49 7152 359 11 55</a><br>
+      <a href="mailto:info@pur4mance.de">info@pur4mance.de</a>
+    </address>
+  </div>
+  <p class="foot-disclaimer">Target prices are calculated benchmarks based on part data, location and volume. They are not an offer or a price guarantee; actual supplier prices may differ.</p>
+  <div class="foot-bottom">
+    <span>© 2026 pur4mance GmbH</span>
+    <span class="foot-legal"><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms and conditions</a><a href="../../liability/">Liability</a><a href="../../imprint/">Imprint</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
