@@ -1,6 +1,7 @@
 // pur4mance · app showcase.
 // Fills every [data-appshow] block with the app screens from appshow.html (HTML/CSS, no screenshots):
-// a window with the desktop screens and step tabs, a phone with the mobile screens.
+// a window with the desktop screens and step tabs (on phones: a phone with the mobile screens).
+// The small films in the screens (processes, the part, the request) play only while their screen is shown.
 // A demo cursor walks through each screen (clicks toggles, tabs, buttons) and the show moves on by itself.
 // It pauses while the mouse is over the window, when the block is off screen and when the tab is hidden;
 // the button under the window stops and starts it.
@@ -20,11 +21,11 @@ const SCRIPTS = {
   test: { start: 700, steps: [{ s: '.as-seg[data-pre] span:nth-child(1)', c: 1, w: 600 }, { s: '.as-tg[data-pre]', c: 1, w: 700 }, { s: '.as-btn[data-go]', c: 1, w: 200 }] },
   result: { start: 1400, steps: [{ s: '.as-sup li.best', h: 1, w: 1300 }, { s: '.as-cost li.hot', h: 1, w: 900 }, { s: '.as-rtabs [data-go="compare"]', c: 1, w: 200 }] },
   compare: { start: 1000, steps: [{ s: '.as-tbl li.best', h: 1, w: 1400 }, { s: '.as-best .as-btn', c: 1, w: 200 }] },
-  sent: { start: 1700, steps: [{ s: '.as-sent-c div:nth-child(1)', h: 1, w: 1500 }, { s: '.as-btn', c: 1, w: 200 }] },
+  sent: { start: 4700, steps: [{ s: '.as-sent-c div:nth-child(2)', h: 1, w: 1900 }, { s: '.as-btn', c: 1, w: 200 }] },
 };
 const MOVE = 900;      // cursor travel (matches the CSS transition)
 const PHONE_DWELL = 4200;
-const MLABEL = { m1: 'Upload', m2: 'Technology', m3: 'Part data', m4: 'Processes', m5: 'Testing', m6: 'Result' };
+const MLABEL = { m1: 'Upload', m2: 'Technology', m3: 'Part data', m4: 'Processes', m5: 'Testing', m6: 'Result', m7: 'Request sent' };
 
 const src = await (await fetch(BASE + 'appshow.html')).text();
 const doc = new DOMParser().parseFromString(src.split('@@/').join(BASE), 'text/html');
@@ -56,6 +57,7 @@ function make(name) {
   el.classList.add('as-slide');
   el.setAttribute('aria-hidden', 'true');
   el.querySelectorAll('.as-seg').forEach((s) => setSeg(s, +(s.dataset.i || 0)));
+  el.querySelectorAll('video').forEach((v) => { v.muted = true; if (reduce && v.dataset.still) v.poster = v.dataset.still; });
   return el;
 }
 
@@ -111,7 +113,7 @@ function arrows(tabs, go) {
     if (!d) return;
     e.preventDefault();
     const j = (k + d + tabs.length) % tabs.length;
-    tabs[j].focus(); go(j);
+    go(j); tabs[j].focus();   // first go: it opens the step the tab is in
   }));
 }
 
@@ -128,6 +130,8 @@ class Show {
     this.pview = host.querySelector('.as-pview');
     this.pscale = host.querySelector('.as-pscale');
     this.mlabel = host.querySelector('.as-mlabel');
+    this.title = document.createElement('b');
+    if (this.tabs.length > 1) host.querySelector('.as-chrome').append(this.title);
     this.parts = [...host.querySelectorAll('.as-parts li')].map((li) => ({ li, on: li.dataset.on.split(',') }));
     this.i = -1; this.mi = -1; this.pm = -1;
     this.inView = false; this.hover = false; this.off = false; this.timer = 0; this.left = 0; this.fn = null; this.t0 = 0;
@@ -229,6 +233,16 @@ class Show {
     this.host.classList.toggle('is-paused', !run);
     clearTimeout(this.timer);
     if (run && this.fn) { this.t0 = performance.now(); this.timer = setTimeout(() => this.fire(), this.left); }
+    this.films();
+  }
+
+  // the films of the screen on show play (also while the mouse rests on the window), all others stop
+  films() {
+    const on = this.inView && !this.off && !document.hidden && !reduce;
+    const live = phoneMQ.matches ? this.phones[this.pm] : this.slides[this.i];
+    this.host.querySelectorAll('.as-slide video').forEach((v) => {
+      if (on && live && live.contains(v)) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+    });
   }
 
   // ---------- the steps above the window: the one on screen is marked, a click opens its first screen ----------
@@ -247,7 +261,8 @@ class Show {
     if (k < 0) return;
     if (!phone) { this.go(k); return; }
     this.phoneGo(k, true);
-    this.host.querySelector('.as-stage').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    // the row of steps goes under the header when the phone is not fully on screen
+    if (this.host.querySelector('.as-stage').getBoundingClientRect().bottom > innerHeight) p.li.querySelector('h3').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }
 
   // ---------- desktop window ----------
@@ -266,7 +281,11 @@ class Show {
     pre(next);
     restart(next);
     this.i = k;
-    if (!phoneMQ.matches) this.part(this.names[k]);
+    const step = phoneMQ.matches ? -1 : this.part(this.names[k]);
+    if (this.tabs[k]) this.title.textContent = this.tabs[k].textContent;
+    if (step >= 0) { const n = document.createElement('em'); n.textContent = step + 1; this.title.prepend(n); }
+    next.querySelectorAll('video[data-still]').forEach((v) => { if (v.currentTime) v.currentTime = 0; });   // from the start, in step with "Sent"
+    this.films();
     const script = SCRIPTS[this.names[k]] || { start: 0, steps: [] };
     const dur = script.start + script.steps.reduce((t, s) => t + MOVE + (s.c ? 260 : 0) + s.w, 0) + 400;
     this.tabs.forEach((b, j) => {
@@ -324,6 +343,8 @@ class Show {
     if (this.phones[this.pm]) this.phones[this.pm].classList.remove('is-on');
     pre(el); restart(el);
     this.pm = name;
+    el.querySelectorAll('video[data-still]').forEach((v) => { if (v.currentTime) v.currentTime = 0; });   // from the start, in step with "Sent"
+    this.films();
   }
 
   phoneGo(k, byVisitor) {
@@ -341,7 +362,8 @@ class Show {
     }
     if (!phoneMQ.matches || reduce) return;
     this.stop(); this.fn = null;
-    this.later(() => this.phoneGo(this.mi + 1), byVisitor ? PHONE_DWELL * 2 : PHONE_DWELL);
+    const dwell = name === 'm7' ? 7600 : PHONE_DWELL;   // the request scene tells its story once
+    this.later(() => this.phoneGo(this.mi + 1), byVisitor ? dwell * 2 : dwell);
   }
 }
 

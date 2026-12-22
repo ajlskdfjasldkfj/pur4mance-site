@@ -118,40 +118,44 @@
 
 <!-- ============ 1b · how it works: three steps in the app ============ -->
 <section class="sec appshow" id="how" aria-labelledby="how-title">
-  <div class="head">
-    <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
-  </div>
-
-  <div class="as" data-appshow="dash,upload,proc,cplx,test,result,compare,sent" data-m="m1,m1,m4,m3,m5,m6,m6,m6" data-mobile="m1,m2,m3,m4,m5,m6">
-    <ol class="as-parts">
-      <li data-on="upload,dash,m1,m2,m3">
-        <h3><button type="button"><i>1</i>Upload 3D model</button></h3>
-        <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
-      </li>
-      <li data-on="proc,cplx,test,m4,m5">
-        <h3><button type="button"><i>2</i>Answer questions</button></h3>
-        <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
-      </li>
-      <li data-on="result,compare,sent,m6">
-        <h3><button type="button"><i>3</i>Get your target price</button></h3>
-        <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
-      </li>
-    </ol>
-    <div class="as-tabs as-tabs-parts" role="tablist" aria-label="App screens">
-      <div class="as-tabg" role="presentation">
-        <button type="button" role="tab" aria-selected="true">Dashboard<i></i></button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Upload<i></i></button>
-      </div>
-      <div class="as-tabg" role="presentation">
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Processes<i></i></button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Complexity<i></i></button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Testing<i></i></button>
-      </div>
-      <div class="as-tabg" role="presentation">
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Target price<i></i></button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Compare<i></i></button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1">Request sent<i></i></button>
-      </div>
+  <div class="as as-three" data-appshow="dash,upload,proc,cplx,test,result,compare,sent" data-mobile="m1,m2,m3,m4,m5,m6,m7">
+    <div class="as-lead">
+      <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
+      <ol class="as-parts">
+        <li class="is-now" data-on="upload,dash,m1,m2,m3">
+          <h3><button type="button"><i>1</i><span>Upload 3D model</span></button></h3>
+          <div class="as-more"><div>
+            <p>Select the material and upload the 3D file of your part, for example as STEP. Dimensions are read from the file; you confirm wall thickness and holes.</p>
+            <div class="as-tabs" role="tablist" aria-label="Upload 3D model: app screens">
+              <button type="button" role="tab" aria-selected="true">Dashboard<i></i></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Upload<i></i></button>
+            </div>
+          </div></div>
+        </li>
+        <li data-on="proc,cplx,test,m4,m5">
+          <h3><button type="button"><i>2</i><span>Answer questions</span></button></h3>
+          <div class="as-more"><div>
+            <p>A few details on material, quantity and sub-processes. No deep manufacturing expertise required.</p>
+            <div class="as-tabs" role="tablist" aria-label="Answer questions: app screens">
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Processes<i></i></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Complexity<i></i></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Testing<i></i></button>
+            </div>
+          </div></div>
+        </li>
+        <li data-on="result,compare,sent,m6,m7">
+          <h3><button type="button"><i>3</i><span>Get your target price</span></button></h3>
+          <div class="as-more"><div>
+            <p>Target price per part with a full cost breakdown&nbsp;– from material to inspection.</p>
+            <div class="as-tabs" role="tablist" aria-label="Get your target price: app screens">
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Target price<i></i></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Compare<i></i></button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1">Request sent<i></i></button>
+            </div>
+          </div></div>
+        </li>
+      </ol>
+      <p class="as-note">Illustrative example</p>
     </div>
     <div class="as-stage" role="region" aria-label="The pur4mance app: dashboard, upload of the 3D model, questions, target price, location comparison and request to suppliers">
       <div class="as-win"><div class="as-chrome" aria-hidden="true"><i></i><i></i><i></i></div><div class="as-view"><div class="as-scale"></div></div></div>
@@ -159,8 +163,8 @@
     </div>
     <div class="as-mtabs" role="tablist" aria-label="App screens"></div>
     <p class="as-mlabel"></p>
-    <p class="as-note">Illustrative example</p>
   </div>
+  <noscript><style>.as-more { grid-template-rows: 1fr !important; } .as-more > div { visibility: visible !important; } .as-stage { display: none; }</style></noscript>
 
   <div class="processes">
     <p class="processes-count"><strong>40+</strong> calculated processes</p>
