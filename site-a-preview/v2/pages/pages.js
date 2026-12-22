@@ -26,6 +26,77 @@
     }));
   }
 
+  // ---------- line drawings: they move while they are in view ----------
+  const draws = $$('.draw');
+  if (draws.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const set = (el, on) => { el.classList.toggle('is-live', on); const s = $('svg', el); if (on) s.unpauseAnimations(); else s.pauseAnimations(); };
+    const io = new IntersectionObserver((es) => es.forEach((e) => set(e.target, e.isIntersecting)), { threshold: 0.3 });
+    draws.forEach((el) => { set(el, false); io.observe(el); });
+  } else draws.forEach((el) => $('svg', el).pauseAnimations());
+
+  // ---------- should-cost guide: the part opens into six slices; every cost element lifts its slice ----------
+  // 62 pictures (home/3d/scenes.py, sc_guide): 26 for the opening, then 6 for every slice that rises.
+  const guide = $('[data-guide]');
+  if (guide) {
+    const OPEN = 26, LIFT = 6, TOP = [[30.8, 36.2], [41.4, 18.4], [46.9, 12.2], [51.3, 13.4], [64.2, 24.9], [69.8, 50.6]];   // the top of the raised slice, % of the picture
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cv = $('canvas', guide), c = cv.getContext('2d'), tag = $('.g-tag', guide), buttons = $$('[data-guide-list] button');
+    const url = (f) => `${guide.dataset.guide}f_${String(f + 1).padStart(4, '0')}.webp`;
+    const blobs = new Map(), maps = new Map();
+    const blob = (f) => { if (!blobs.has(f)) blobs.set(f, fetch(url(f)).then((r) => { if (!r.ok) throw 0; return r.blob(); })); return blobs.get(f); };
+    const bitmap = (f) => {
+      if (!maps.has(f)) maps.set(f, blob(f).then((b) => createImageBitmap(b)).catch(() => { maps.delete(f); return null; }));
+      const m = maps.get(f); maps.delete(f); maps.set(f, m);
+      if (maps.size > 22) { const [k0, old] = maps.entries().next().value; maps.delete(k0); old.then((im) => im && im.close()); }
+      return m;
+    };
+    const show = async (f) => { const im = await bitmap(f); if (!im) return; c.clearRect(0, 0, 1440, 960); c.drawImage(im, 0, 0); guide.classList.add('is-live'); };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let up = -1, want = -1, busy = false, seen = false, hand = false, timer = 0;
+    const label = (k) => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      if (k < 0) { tag.classList.remove('is-on'); return; }
+      tag.textContent = $('b', buttons[k]).textContent;
+      tag.style.setProperty('--x', `${TOP[k][0]}%`); tag.style.setProperty('--y', `${TOP[k][1]}%`);
+      tag.classList.add('is-on');
+    };
+    // one slice goes down, the next one rises; the last wish wins
+    const go = async () => {
+      if (busy) return;
+      busy = true;
+      while (up !== want) {
+        if (up >= 0) { tag.classList.remove('is-on'); for (let i = LIFT - 2; i >= -1; i -= calm ? LIFT : 1) { await show(i < 0 ? OPEN - 1 : OPEN + up * LIFT + i); await wait(20); } }
+        up = -1;
+        const k = want;
+        if (k >= 0) { label(k); tag.classList.remove('is-on'); for (let i = calm ? LIFT - 1 : 0; i < LIFT; i++) { await show(OPEN + k * LIFT + i); await wait(28); } up = k; label(k); }
+      }
+      busy = false;
+    };
+    const pick = (k) => { want = k; if (opened) go(); else label(k); };
+    const next = () => { clearTimeout(timer); if (calm || hand || !seen) return; timer = setTimeout(() => { pick((want + 1) % 6); next(); }, 2300); };
+    let opened = false;
+    const open = async () => {
+      if (calm) { await show(OPEN - 1); opened = true; return; }
+      for (let i = 0; i < OPEN; i++) blob(i).catch(() => {});
+      await Promise.all([...Array(8).keys()].map(bitmap));
+      for (let i = 0; i < OPEN; i++) { const t = performance.now(); if (i + 5 < OPEN) bitmap(i + 5); await show(i); await wait(Math.max(4, 38 - (performance.now() - t))); }
+      opened = true;
+      for (let i = OPEN; i < OPEN + 36; i++) blob(i).catch(() => {});
+      if (want >= 0) go(); else { pick(0); next(); }
+    };
+    buttons.forEach((b, k) => {
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hand = true; clearTimeout(timer); pick(k); } });
+      b.addEventListener('click', () => { hand = true; clearTimeout(timer); pick(k); });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { hand = true; clearTimeout(timer); pick(k); } });
+    });
+    $('[data-guide-list]').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hand = false; next(); } });
+    let first = true;
+    new IntersectionObserver((es) => {
+      seen = es[es.length - 1].isIntersecting;
+      if (seen && first) { first = false; open(); } else if (seen && opened) next(); else clearTimeout(timer);
+    }, { threshold: 0.3 }).observe(guide);
+  }
+
   // ---------- machine hour rate ----------
   const calc = $('[data-calc]');
   if (calc) {
@@ -148,6 +219,35 @@
         return `<li><span>${name}</span><span class="pct">${Math.round(pct)}%</span><span>${eur.format(H > 0 ? c / H : 0)}</span>`
           + `<small>${eur0.format(c)} per year</small><i style="--w:${pct.toFixed(1)}%"></i></li>`;
       }).join('');
+      // the same numbers, written out step by step (How the calculator works)
+      const sheet = $('[data-receipt]');
+      if (sheet) {
+        const HOW = {
+          dep: `(${eur0.format(v.value)} − ${eur0.format(v.residual)}) ÷ ${int.format(v.life)} years`,
+          int: `(${eur0.format(v.value)} + ${eur0.format(v.residual)}) ÷ 2 × ${v.rate}%`,
+          space: `${int.format(v.area)} m² × ${eur.format(v.rent)} × 12`,
+          energy: `${int.format(v.kw)} kW × ${v.load}% × ${int.format(H)} h × ${eur.format(v.price)}`,
+          maint: `${v.maint}% × ${eur0.format(v.value)}`,
+          other: '',
+        };
+        const top = Math.max(...costs.map((c) => c[1]), 1);
+        $$('[data-r]', sheet).forEach((li, i) => {
+          $('.rc-num', li).textContent = HOW[li.dataset.r];
+          $('strong', li).textContent = eur0.format(costs[i][1]);
+          li.style.setProperty('--w', (costs[i][1] / top).toFixed(4));
+        });
+        $('[data-out="rcAnnual"]').textContent = eur0.format(annual);
+        $('[data-out="rcHours"]').textContent = `${int.format(H)} h`;
+        $('[data-out="rcRate"]').textContent = `${eur.format(rate)} / h`;
+      }
+      // what the closed steps say
+      if (steps) steps.say([
+        `${eur0.format(v.value)} · ${int.format(v.life)} years · ${v.rate}%`,
+        `${shifts} ${shifts === 1 ? 'shift' : 'shifts'} · ${int.format(H)} h per year`,
+        `${int.format(v.area)} m² · ${int.format(v.kw)} kW`,
+        `${v.maint}% · ${eur0.format(v.other)}`,
+        v.wage > 0 ? `${eur0.format(v.wage)} per hour` : 'none',
+      ]);
       const fixed = annual - costs[3][1];
       const levels = [...new Set([...LEVELS, v.util])].filter((u) => u > 0).sort((a, b) => a - b);
       out('levels').innerHTML = levels.map((u) => {
@@ -156,6 +256,65 @@
         return `<tr${u === v.util ? ' class="is-now"' : ''}><td>${int.format(u)}%</td><td>${eur.format(r)} / h</td></tr>`;
       }).join('');
     };
+    // one step at a time: the next step opens with Next; steps that were open before can be opened again
+    let steps = null;
+    {
+      const sets = $$('fieldset', calc), box = $('.calc-in', calc), result = $('.calc-out', calc);
+      const prog = document.createElement('p');
+      prog.className = 'calc-prog';
+      result.prepend(prog);
+      let reached = 0, open = 0, done = false;
+      const parts = sets.map((f, i) => {
+        const legend = $('legend', f), name = legend.lastChild.textContent.trim();
+        const inner = document.createElement('div'), body = document.createElement('div');
+        body.className = 'cs-body'; inner.className = 'cs-in'; body.id = `calc-step-${i + 1}`;
+        [...f.children].filter((c) => c !== legend).forEach((c) => inner.append(c));
+        const next = document.createElement('button');
+        next.type = 'button'; next.className = i < sets.length - 1 ? 'btn cs-next' : 'btn plastic cs-next';
+        next.textContent = i < sets.length - 1 ? 'Next' : 'Show result';
+        inner.append(next); body.append(inner); f.append(body);
+        const head = document.createElement('button');
+        head.type = 'button'; head.className = 'cs-head'; head.setAttribute('aria-controls', body.id);
+        head.innerHTML = `<span class="num-chip">${String(i + 1).padStart(2, '0')}</span><b>${name}</b><small></small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>`;
+        legend.textContent = ''; legend.append(head);
+        head.addEventListener('click', () => { if (i <= reached) go(open === i ? -1 : i); });
+        next.addEventListener('click', () => {
+          reached = Math.max(reached, Math.min(i + 1, sets.length - 1));
+          const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+          if (i < sets.length - 1) {
+            go(i + 1);
+            const to = parts[i + 1].head;
+            to.focus({ preventScroll: true });
+            // the step above has closed by then: bring the new one back into view if it slid away
+            setTimeout(() => { const t = to.getBoundingClientRect().top; if (t < 70 || t > innerHeight * 0.55) parts[i + 1].f.scrollIntoView({ behavior: glide, block: 'start' }); }, 540);
+            return;
+          }
+          done = true; go(-1);
+          result.classList.add('is-done');
+          if (innerWidth < 1100) setTimeout(() => result.scrollIntoView({ behavior: glide, block: 'start' }), 540);
+        });
+        return { f, head, body, small: $('small', head) };
+      });
+      const go = (k) => {
+        open = k;
+        parts.forEach((q, i) => {
+          const on = i === k;
+          q.f.classList.toggle('is-open', on);
+          q.f.classList.toggle('is-locked', i > reached);
+          q.f.classList.toggle('is-ok', done || i < reached || (i === reached && !on && i !== k && done));
+          q.head.setAttribute('aria-expanded', String(on));
+          q.head.disabled = i > reached;
+          q.body.inert = !on;
+        });
+        const left = sets.length - 1 - reached;
+        prog.innerHTML = `<span>${done ? 'Your result' : `Step ${Math.max(open, 0) + 1} of ${sets.length}`}</span>`
+          + `<i style="--p:${done ? 1 : reached / sets.length}"></i>`
+          + `<small>${done ? 'Every value can still be changed.' : left ? `${left === 1 ? 'The last step still uses its' : `The next ${left} steps still use their`} example values.` : ''}</small>`;
+      };
+      box.classList.add('is-steps');
+      steps = { say: (t) => parts.forEach((q, i) => { q.small.textContent = t[i]; }) };
+      go(0);
+    }
     // small screens: a pill with the rate while the inputs are in view and the result panel is not
     const pill = document.createElement('a');
     pill.className = 'calc-pill plastic';
@@ -165,11 +324,32 @@
     const paint = () => { pill.innerHTML = `Machine hour rate <b>${out('rate').textContent}</b>`; };
     function update() { run(); paint(); }
     update();
-    let inputsIn = false, resultIn = false;
-    const show = () => pill.classList.toggle('is-on', inputsIn && !resultIn);
+    // the pill never covers the button of the open step
+    let inputsIn = false, resultIn = false, nextIn = false;
+    const show = () => pill.classList.toggle('is-on', inputsIn && !resultIn && !nextIn);
+    const nexts = $$('.cs-next', calc);
+    const nextSeen = nexts.map(() => false);
+    const nextWatch = new IntersectionObserver((es) => {
+      es.forEach((e) => { nextSeen[nexts.indexOf(e.target)] = e.isIntersecting && e.intersectionRect.height > 0; });
+      nextIn = nextSeen.some(Boolean); show();
+    }, { rootMargin: '-55% 0px 0px 0px' });
+    nexts.forEach((b) => nextWatch.observe(b));
     new IntersectionObserver(([e]) => { inputsIn = e.isIntersecting; show(); }).observe($('.calc-in', calc));
     new IntersectionObserver(([e]) => { resultIn = e.isIntersecting; show(); }, { threshold: 0.15 }).observe($('.calc-out', calc));
   }
+
+  // how the calculator works: the lines light up one after another while the sheet is in view
+  const receipt = $('[data-receipt]');
+  if (receipt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = [...$$('li', receipt), ...$$('.rc-sum > div', receipt)];
+    let at = -1, timer = 0;
+    const tick = () => { rows.forEach((r, i) => r.classList.toggle('is-on', i === at)); at = (at + 1) % (rows.length + 1); timer = setTimeout(tick, at === 0 ? 1700 : 850); };
+    new IntersectionObserver((es) => {
+      const on = es[es.length - 1].isIntersecting;
+      clearTimeout(timer);
+      if (on) { receipt.classList.add('is-in'); tick(); }
+    }, { threshold: 0.35 }).observe(receipt);
+  } else if (receipt) receipt.classList.add('is-in');
 
   // ---------- checklist ----------
   const list = $('[data-checklist]');

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../home/style.css">
 <link rel="stylesheet" href="../home/appui.css">
 <link rel="stylesheet" href="../pages/pages.css">
+<link rel="stylesheet" href="../pages/draw.css">
 <script src="../pages/pages.js" defer></script>
 <script src="../home/main.js" defer></script>
 </head>
@@ -42,39 +43,36 @@
 </header>
 
 <main id="main">
-<section class="sec p-hero" aria-labelledby="page-title">
-  <div class="p-copy">
-    <h1 id="page-title">What is should-cost analysis?</h1>
-    <p class="p-lede">A guide for manufacturing procurement: how a target price comes together, when it pays off and how to recognize a good calculation.</p>
-    <p class="p-meta">Last updated: October 2026</p>
+<section class="sec g-hero" aria-labelledby="page-title">
+  <div class="g-copy">
+    <h1 id="page-title">What is inside the price of a part?</h1>
+    <p class="p-lede">Six cost elements. Add them up and you know what a part should cost: your target price. That is should-cost analysis, also called target costing.</p>
+    <ol class="g-list" data-guide-list>
+      <li><button type="button" aria-pressed="false"><b>Material</b><span>Including scrap and waste</span></button></li>
+      <li><button type="button" aria-pressed="false"><b>Machine time</b><span>Every process step with its cycle time</span></button></li>
+      <li><button type="button" aria-pressed="false"><b>Setup</b><span>Spread over the batch</span></button></li>
+      <li><button type="button" aria-pressed="false"><b>Tooling</b><span>Molds, dies and tool wear</span></button></li>
+      <li><button type="button" aria-pressed="false"><b>Labor</b><span>At the production location</span></button></li>
+      <li><button type="button" aria-pressed="false"><b>Overhead</b><span>Floor space and energy</span></button></li>
+    </ol>
   </div>
-  <div class="p-visual">
-    <figure class="obj3d p-obj p-obj-sq" data-spin="level" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/level-shadow.webp" width="900" height="900" alt=""><img class="o-body" src="../home/img/level-obj.webp" width="900" height="900" alt="A white spirit level with an orange vial"></figure>
-  </div>
+  <figure class="g-stage" data-guide="../pages/media/guide/">
+    <img src="../pages/media/guide/f_0026.webp" width="1440" height="960" alt="A white bearing block cut into six slices; the cut faces are orange">
+    <canvas width="1440" height="960" aria-hidden="true"></canvas>
+    <span class="g-tag" aria-hidden="true"></span>
+  </figure>
 </section>
 
-<section class="sec split" aria-label="Definition">
-  <figure class="obj3d split-obj" data-spin="gears" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/gears-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/gears-obj.webp" width="900" height="900" loading="lazy" alt="A gear assembly with orange plastic rings"></figure>
-  <div class="split-copy">
-    <p class="split-lead">Should-cost analysis (also called target costing) determines the target price of a part from its manufacturing costs: material, process steps, machine and labor costs, setup times, tooling and volume. The goal is to pay neither too much nor too little for a component.</p>
-    <p>The biggest savings often come where you don't just find a cheaper supplier but optimize the part technically at the same time. For that, you need to know what the price is made of.</p>
-  </div>
+<section class="sec g-goal" aria-label="The goal">
+  <p class="g-big">The goal is to pay neither too much nor too little.</p>
+  <p>The biggest savings often come where you don't just find a cheaper supplier but optimize the part technically at the same time. For that, you need to know what the price is made of.</p>
 </section>
 
 <section class="sec how" aria-labelledby="work-title">
   <div class="head">
-    <h2 id="work-title">How does should-cost analysis work?</h2>
+    <h2 id="work-title">From the part to the target price in four steps.</h2>
     <p class="head-lede">You can't look inside a product without destroying it. But you can look at the elements that went into making it and build a calculation on top of them.</p>
   </div>
-  <ul class="chips chips-lg" aria-label="What every part is made of">
-    <li>Raw material input weight</li>
-    <li>Manufacturing processes</li>
-    <li>Labor costs at the production location</li>
-    <li>Equipment and machine costs</li>
-    <li>Number of employees</li>
-    <li>Floor space and energy costs</li>
-    <li>Volume effects</li>
-  </ul>
   <ol class="steps steps4">
     <li>
       <figure class="plate wide"><img src="../home/img/upload.jpg" width="1200" height="960" loading="lazy" alt="A white sensor bracket in front of a large orange plastic file"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../home/img/step-upload.mp4"></video><span class="num">01</span></figure>
@@ -100,46 +98,55 @@
   <p class="note-line">Every calculation model has to be checked against real manufacturing times and prices on a regular basis.</p>
 </section>
 
-<section class="sec split split-r" aria-labelledby="when-title">
-  <div class="split-media"><figure class="plate proc"><img src="../pages/media/sym-scales.jpg" width="720" height="720" loading="lazy" alt="A balance with two white pans and an orange rider on the beam"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-scales.mp4"></video></figure></div>
-  <div class="split-copy">
-    <h2 id="when-title">When should procurement use should-costing?</h2>
-    <dl class="reasons">
-      <div><dt>Single source</dt><dd>Without competition, the target price is the only factual basis for negotiating.</dd></div>
-      <div><dt>Price increases after award</dt><dd>A calculation shows what a change really costs.</dd></div>
-      <div><dt>Volume changes</dt><dd>Which surcharge or discount is justified when you need far more or far fewer parts.</dd></div>
-      <div><dt>New parts without a price reference</dt><dd>The target price is in place before the first quote arrives.</dd></div>
-      <div><dt>Design-to-cost and make-or-buy</dt><dd>Which design decision drives cost, and what in-house production would cost compared with buying.</dd></div>
-    </dl>
-    <p class="aside"><b>A typical market example: forged shafts.</b> Suppliers from Asia, mainly India and China, raised the competitive pressure considerably, and some offers came in 50% below the original ones. A calculation helps you judge offers like that: is the price realistic, or is the next price increase coming after the contract is awarded?</p>
+<section class="sec" aria-labelledby="when-title">
+  <div class="head">
+    <h2 id="when-title">When a target price helps you most.</h2>
+    <p class="head-lede">Five situations in procurement, and one example from the market.</p>
   </div>
+  <ul class="cases">
+    <li><figure class="draw" data-draw="single"><svg viewBox="0 0 480 320" role="img" aria-label="One supplier and two that do not exist; the target price gives the part its measure"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><path class="t dash" d="M44.0 86.0L44.0 48.0L68.0 62.0L68.0 48.0L92.0 62.0L92.0 48.0L116.0 62.0L116.0 24.0L132.0 24.0L132.0 86.0Z"/><path class="t dash" d="M56.0 74.0h8.0"/><path class="t dash" d="M78.0 74.0h8.0"/><path class="t dash" d="M100.0 74.0h8.0"/><path class="w" d="M44.0 191.0L44.0 153.0L68.0 167.0L68.0 153.0L92.0 167.0L92.0 153.0L116.0 167.0L116.0 129.0L132.0 129.0L132.0 191.0Z"/><path class="l" d="M56.0 179.0h8.0"/><path class="l" d="M78.0 179.0h8.0"/><path class="l" d="M100.0 179.0h8.0"/><path class="t dash" d="M44.0 296.0L44.0 258.0L68.0 272.0L68.0 258.0L92.0 272.0L92.0 258.0L116.0 272.0L116.0 234.0L132.0 234.0L132.0 296.0Z"/><path class="t dash" d="M56.0 284.0h8.0"/><path class="t dash" d="M78.0 284.0h8.0"/><path class="t dash" d="M100.0 284.0h8.0"/><path class="t dash" d="M150 68H236M150 278H236"/><path class="l" d="M144 172H292"/><circle class="f mv-s1" cx="150" cy="172" r="6"/><circle class="w" cx="366" cy="172" r="62"/><circle class="t" cx="366" cy="172" r="42.2"/><circle class="l" cx="402.5" cy="193.1" r="6.2"/><circle class="l" cx="366.0" cy="214.2" r="6.2"/><circle class="l" cx="329.5" cy="193.1" r="6.2"/><circle class="l" cx="329.5" cy="150.9" r="6.2"/><circle class="l" cx="366.0" cy="129.8" r="6.2"/><circle class="l" cx="402.5" cy="150.9" r="6.2"/><circle class="l" cx="366" cy="172" r="21.1"/><path class="c" d="M290 172H442M366 96V248"/><path class="d thin" d="M304 172V264M428 172V264"/><g class="mv-s2"><path class="d " d="M304 256L428 256" marker-start="url(#da)" marker-end="url(#da)"/></g><text class="on" x="366" y="284" text-anchor="middle">target price</text></svg></figure><h3>Only one supplier</h3><p>Without competition, the target price is the only factual basis for negotiating.</p></li>
+    <li><figure class="draw" data-draw="increase"><svg viewBox="0 0 480 320" role="img" aria-label="The price after the award is higher; an orange area shows how much of the step is real"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><path class="t" d="M40 262H440"/><path class="l" d="M56 206H214"/><path class="t" d="M56 206V262M214 206V262"/><path class="t dash" d="M214 60V262"/><text class="" x="214" y="46" text-anchor="middle">award</text><g class="mv-i1"><rect class="w" x="226" y="128" width="178" height="134" rx="0"/></g><rect class="hatch-o mv-i2" x="226" y="164" width="178" height="98" rx="0"/><path class="o mv-i3" d="M226 164H404"/><path class="t dash" d="M214 206H404"/><g class="mv-i3"><path class="d nh" d="M424 164L424 206" marker-start="url(#da)" marker-end="url(#da)"/><text class="on" x="436" y="190" text-anchor="start">real</text></g><text class="" x="135" y="190" text-anchor="middle">price</text><g class="mv-i1"><text class="" x="315" y="114" text-anchor="middle">new price</text></g></svg></figure><h3>Price increase after award</h3><p>A calculation shows what a change really costs.</p></li>
+    <li><figure class="draw" data-draw="volume"><svg viewBox="0 0 480 320" role="img" aria-label="Crates are added to a pile while the price per part goes down"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><g class="pile"><g class="cube" style="--i:0"><path class="w" d="M120.6 172.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M120.6 172.0l29.4 17.0l29.4 -17.0M150.0 189.0v34"/></g><g class="cube" style="--i:6"><path class="w" d="M120.6 138.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M120.6 138.0l29.4 17.0l29.4 -17.0M150.0 155.0v34"/></g><g class="cube" style="--i:9"><path class="w" d="M120.6 104.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M120.6 104.0l29.4 17.0l29.4 -17.0M150.0 121.0v34"/></g><g class="cube" style="--i:1"><path class="w" d="M150.0 189.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M150.0 189.0l29.4 17.0l29.4 -17.0M179.4 206.0v34"/></g><g class="cube" style="--i:2"><path class="w" d="M91.1 189.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M91.1 189.0l29.4 17.0l29.4 -17.0M120.5 206.0v34"/></g><g class="cube" style="--i:7"><path class="w" d="M150.0 155.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M150.0 155.0l29.4 17.0l29.4 -17.0M179.4 172.0v34"/></g><g class="cube" style="--i:8"><path class="w" d="M91.1 155.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M91.1 155.0l29.4 17.0l29.4 -17.0M120.5 172.0v34"/></g><g class="cube" style="--i:3"><path class="w" d="M179.4 206.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M179.4 206.0l29.4 17.0l29.4 -17.0M208.8 223.0v34"/></g><g class="cube" style="--i:4"><path class="w" d="M120.6 206.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M120.6 206.0l29.4 17.0l29.4 -17.0M150.0 223.0v34"/></g><g class="cube" style="--i:5"><path class="w" d="M61.7 206.0l29.4 -17.0l29.4 17.0v34l-29.4 17.0l-29.4 -17.0z"/><path class="l" d="M61.7 206.0l29.4 17.0l29.4 -17.0M91.1 223.0v34"/></g></g><path class="t" d="M356 60V268M350 60H362M350 112H362M350 164H362M350 216H362M350 268H362"/><path class="t dash" d="M368 74H430"/><g class="mv-v1"><path class="o" d="M344 74H430"/><circle class="f" cx="356" cy="74" r="5.5"/></g><text class="on" x="393" y="48" text-anchor="middle">price per part</text><text class="" x="150" y="300" text-anchor="middle">volume</text></svg></figure><h3>Volume changes</h3><p>Which surcharge or discount is justified when you need far more or far fewer parts.</p></li>
+    <li><figure class="draw" data-draw="newpart"><svg viewBox="0 0 480 320" role="img" aria-label="A new part gets its dimensions; the empty price tag turns orange"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><path class="w" d="M70 226V120a14 14 0 0 1 14 -14h54a14 14 0 0 1 14 14v58h98a14 14 0 0 1 14 14v34z"/><circle class="l" cx="111" cy="146" r="17"/><path class="c" d="M82 146H140M111 118V174"/><path class="l" d="M196 178v48M232 178v48"/><path class="t" d="M196 226h36"/><g class="mv-n1"><path class="d thin" d="M70 232V268M264 232V268"/><path class="d " d="M70 262L264 262" marker-start="url(#da)" marker-end="url(#da)"/></g><g class="mv-n1"><path class="d thin" d="M64 106H34M64 226H34"/><path class="d " d="M40 106L40 226" marker-start="url(#da)" marker-end="url(#da)"/></g><g class="mv-n2"><path class="t dash" d="M322 92h84a8 8 0 0 1 8 8v66a8 8 0 0 1 -8 8h-84l-26 -41z"/><text class="big" x="362" y="141" text-anchor="middle">?</text></g><g class="mv-n3"><path class="w orange" d="M322 92h84a8 8 0 0 1 8 8v66a8 8 0 0 1 -8 8h-84l-26 -41z"/><circle class="l orange" cx="318" cy="133" r="6"/><path class="o" d="M346 134l12 12 24 -26"/></g></svg></figure><h3>New part, no price to compare</h3><p>The target price is in place before the first quote arrives.</p></li>
+    <li><figure class="draw" data-draw="makebuy"><svg viewBox="0 0 480 320" role="img" aria-label="A part takes one of two ways: the own machine or the truck of a supplier"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><rect class="w" x="206" y="34" width="68" height="40" rx="8"/><circle class="l" cx="226" cy="54" r="8"/><circle class="l" cx="254" cy="54" r="8"/><path class="t" d="M240 74V104M240 104H115V146M240 104H362V150"/><circle class="w" cx="240" cy="104" r="7"/><g class="mv-m1"><path class="o" d="M240 104H115V140" marker-end="url(#da)"/></g><g class="mv-m2"><path class="o" d="M240 104H362V144" marker-end="url(#da)"/></g><rect class="w" x="56" y="146" width="118" height="82" rx="6"/><rect class="l" x="68" y="158" width="60" height="46" rx="3"/><path class="l" d="M98 158v16M92 174h12l-6 9z"/><path class="l" d="M80 204v-8h36v8"/><rect class="l" x="140" y="158" width="22" height="16" rx="2"/><path class="l" d="M140 184h22M140 192h22"/><path class="l" d="M66 228v8M164 228v8"/><rect class="w" x="300" y="150" width="82" height="66" rx="4"/><path class="w" d="M382 172h26l18 22v22h-44z"/><path class="l" d="M390 180h15l12 15h-27z"/><circle class="w" cx="326" cy="222" r="12"/><circle class="w" cx="400" cy="222" r="12"/><circle class="l" cx="326" cy="222" r="3.5"/><circle class="l" cx="400" cy="222" r="3.5"/><text class="" x="115" y="262" text-anchor="middle">make</text><text class="" x="363" y="262" text-anchor="middle">buy</text><path class="t" d="M56 286H174M300 286H426"/><path class="o mv-m3" d="M56 286H174"/><path class="o mv-m4" d="M300 286H426"/></svg></figure><h3>Make or buy, design-to-cost</h3><p>Which design decision drives cost, and what in-house production would cost compared with buying.</p></li>
+    <li class="is-ex"><figure class="draw" data-draw="shaft"><svg viewBox="0 0 480 320" role="img" aria-label="A forged shaft; a line below it shrinks to half its length"><defs><marker id="da" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M1 1.6 9.2 5 1 8.4" fill="none" stroke="#E26E00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="dh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#11181C" stroke-opacity=".42" stroke-width="1.1"/></pattern><pattern id="do" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#FF8200" stroke-width="1.9"/></pattern></defs><path class="w" d="M44 128h58v-22h92v-24h104v24h78v22h60v64h-60v22h-78v24H194v-24h-92v-22H44z"/><path class="l" d="M102 106v108M194 82v156M298 82v156M376 106v108"/><path class="hatch" d="M194 82h104v78H194z"/><path class="l" d="M194 160h104"/><path class="l" d="M52 128v64M428 128v64"/><rect class="l" x="122" y="150" width="52" height="20" rx="10"/><path class="c" d="M24 160H456"/><path class="d thin" d="M44 200V292M436 200V292"/><g class="ink"><path class="t" d="M44 268H436"/></g><g class="mv-f1"><path class="o" d="M44 268H436"/></g><g class="mv-f2"><path class="d " d="M240 286L436 286" marker-start="url(#da)" marker-end="url(#da)"/><text class="on" x="338" y="310" text-anchor="middle">−50%</text></g></svg></figure><h3>Example: forged shafts</h3><p>Suppliers from Asia raised the pressure, and some offers came in 50% below the original ones. A calculation helps you judge: is the price realistic, or does the next increase come after the award?</p></li>
+  </ul>
 </section>
 
 <section class="sec" aria-labelledby="model-title">
   <div class="head">
-    <h2 id="model-title">What makes a good should-cost model?</h2>
+    <h2 id="model-title">A good calculation runs like clockwork.</h2>
     <p class="head-lede">The most common mistake is too little detail. Lump sums or rough assumptions give a false picture.</p>
   </div>
-  <div class="tbl-split">
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th scope="col">Factor</th><th scope="col">Reliable model</th><th scope="col">Weak model</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Data currency</th><td>Current raw material prices, machine rates and labor costs</td><td>Cost tables from years ago that no longer reflect the market</td></tr>
-          <tr><th scope="row">Level of detail</th><td>Cycle times, feed rates, tool wear and scrap per process step</td><td>Lump sums or rough cost per kilogram with no link to the process</td></tr>
-          <tr><th scope="row">Transparency</th><td>Every cost element visible on its own: material, machine time, setup, tooling, labor</td><td>A single number with no breakdown, which leaves nothing to negotiate on</td></tr>
-          <tr><th scope="row">Batch size</th><td>Setup times, tooling costs and learning effects across different volumes</td><td>A fixed unit price no matter how many parts are ordered</td></tr>
-          <tr><th scope="row">Manufacturing chain</th><td>The complete process chain from raw material to finished part, including secondary operations</td><td>Only the main operation; setup, finishing and logistics are missing</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tbl-media"><figure class="plate proc"><img src="../pages/media/sym-model-cubes.jpg" width="720" height="720" loading="lazy" alt="A white block of small cubes opens; one orange cube steps forward"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-model-cubes.mp4"></video></figure></div>
+  <div class="models">
+    <article class="model is-good">
+      <figure class="plate proc"><img src="../pages/media/sym-clock-good.jpg" width="720" height="720" loading="lazy" alt="A clock movement with many gears; all gears turn and an orange balance wheel swings evenly"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-clock-good.mp4"></video></figure>
+      <h3>Reliable model</h3>
+      <ul>
+        <li><b>Data</b>Current raw material prices, machine rates and labor costs</li>
+        <li><b>Detail</b>Cycle times, feed rates, tool wear and scrap per process step</li>
+        <li><b>Transparency</b>Every cost element visible on its own</li>
+        <li><b>Batch size</b>Setup, tooling and learning effects across different volumes</li>
+        <li><b>Process chain</b>Complete, from raw material to finished part</li>
+      </ul>
+    </article>
+    <article class="model is-weak">
+      <figure class="plate proc"><img src="../pages/media/sym-clock-weak.jpg" width="720" height="720" loading="lazy" alt="A clock movement with few gears; it jerks, stops and starts again"><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../pages/media/sym-clock-weak.mp4"></video></figure>
+      <h3>Weak model</h3>
+      <ul>
+        <li><b>Data</b>Cost tables from years ago that no longer reflect the market</li>
+        <li><b>Detail</b>Lump sums or rough cost per kilogram</li>
+        <li><b>Transparency</b>A single number, which leaves nothing to negotiate on</li>
+        <li><b>Batch size</b>A fixed unit price no matter how many parts are ordered</li>
+        <li><b>Process chain</b>Only the main operation; setup, finishing and logistics are missing</li>
+      </ul>
+    </article>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="vs-title">
   <div class="head">
-    <h2 id="vs-title">Should-cost analysis vs. traditional quoting.</h2>
+    <h2 id="vs-title">Your own calculation, or only quotes?</h2>
     <p class="head-lede">Both approaches work best together: calculate your own target price first, then measure the quotes against it.</p>
   </div>
   <div class="vs2 vs-rows">
@@ -171,7 +178,7 @@
 
 <section class="sec procs" id="processes" aria-labelledby="cat-title">
   <div class="head">
-    <h2 id="cat-title">Which manufacturing processes can be should-costed?</h2>
+    <h2 id="cat-title">Which processes can you calculate?</h2>
     <p class="head-lede">Anything that follows predictable physics: cycle times, material removal and energy consumption that can be computed rather than estimated. pur4mance has processes in all seven main categories, more than 40 in total.</p>
   </div>
   <ul class="proc-grid proc-cats">
@@ -213,7 +220,7 @@
 
 <section class="sec tools" aria-labelledby="tools-title">
   <h2 id="tools-title">Further reading</h2>
-  <ul class="tool-cards">
+  <ul class="tool-cards is-5">
     <li>
       <a href="../machine-hour-rate/">
         <figure class="plate proc plate-obj"><span class="obj3d obj-sq" data-spin="rate-hour" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/rate-hour-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/rate-hour-obj.webp" width="900" height="900" loading="lazy" alt="A white stopwatch; one hour of its dial is an orange slice"></span></figure>

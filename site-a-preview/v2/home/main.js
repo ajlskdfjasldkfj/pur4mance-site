@@ -43,133 +43,10 @@
     bar.classList.add('is-fixed');
   }
 
-  // ---------- turntable: a rendered 36-frame turn, scrubbed by drag ----------
-  // frames: img/seq/<name>-f_0001.jpg … f_0036.jpg (frame 1 = the still)
-  function turntable({ name, frameImg, still, hit, onTurn, intro, locked }) {
-    const N = 36;
-    const src = (i) => `img/seq/${name}-f_${String(i + 1).padStart(4, '0')}.jpg`;
-    const frames = new Array(N);
-    let loaded = 0, ready = false, pos = 0, shown = -1, anim = 0;
-    const load = () => {
-      if (frames[0]) return;
-      for (let i = 0; i < N; i++) {
-        const im = new Image();
-        im.decoding = 'async';
-        im.onload = () => { if (++loaded === N) { ready = true; if (intro) intro(); } };
-        im.src = src(i);
-        frames[i] = im;
-      }
-    };
-    const show = (p) => {
-      pos = ((p % N) + N) % N;
-      const i = Math.round(pos) % N;
-      if (!ready || i === shown) return;
-      shown = i;
-      frameImg.src = frames[i].src;
-      frameImg.hidden = false;
-      if (onTurn) onTurn(i * (360 / N));
-    };
-    // at rest on the first frame the full-size still under it (same pose) shows again: sharp on large and retina screens
-    const rest = () => {
-      if (!still || shown !== 0) return;
-      (still.decode ? still.decode() : Promise.resolve()).catch(() => {}).then(() => {
-        if (shown === 0 && !dragging) frameImg.hidden = true;
-      });
-    };
-    const turnTo = (target, ms) => {
-      cancelAnimationFrame(anim);
-      const from = pos, t0 = performance.now();
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / ms);
-        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        show(from + (target - from) * e);
-        if (k < 1) anim = requestAnimationFrame(step); else rest();
-      };
-      anim = requestAnimationFrame(step);
-    };
-    let startX = 0, startPos = 0, dragging = false;
-    hit.addEventListener('pointerdown', (e) => {
-      if (!ready || (locked && locked())) return;
-      dragging = true; startX = e.clientX; startPos = pos;
-      cancelAnimationFrame(anim);
-      hit.setPointerCapture(e.pointerId);
-      hit.classList.add('is-dragging');
-    });
-    hit.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      show(startPos - (e.clientX - startX) / 14);
-    });
-    const end = () => { dragging = false; hit.classList.remove('is-dragging'); rest(); };
-    hit.addEventListener('pointerup', end);
-    hit.addEventListener('pointercancel', end);
-    const io = new IntersectionObserver((es) => {
-      if (es.some((x) => x.isIntersecting)) { load(); io.disconnect(); }
-    }, { rootMargin: '400px' });
-    io.observe(hit);
-    return { turnTo, get pos() { return pos; }, get ready() { return ready; } };
-  }
-
-  const wide = matchMedia('(min-width: 761px)');
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    // 1 · the die casts the housing (a rendered film, played once, desktop only), 2 · the part turns on its plinth
-    // phones turn their own portrait frames: img/seq/hero-m-f_0001.jpg … f_0036.jpg
-    const desk = wide.matches;
-    const deg = hero.querySelector('.deg');
-    const vid = hero.querySelector('.cast-video');
-    const replay = hero.querySelector('.replay');
-    let casting = false, castDone = false, framesReady = false, introDone = false;
-    const t = turntable({
-      name: desk ? 'hero' : 'hero-m',
-      frameImg: hero.querySelector('.spin-frame'),
-      still: hero.querySelector('.photo'),
-      hit: hero.querySelector('.spin-hit'),
-      onTurn: (d) => { if (deg) deg.textContent = Math.round(d % 360) + '°'; },
-      intro: () => { framesReady = true; maybeIntro(); },
-      locked: () => casting,
-    });
-    const maybeIntro = () => {
-      if (reduce || introDone || !framesReady || !castDone) return;
-      introDone = true;
-      setTimeout(() => t.turnTo(36, 2800), 200);
-    };
-    const endCast = () => {
-      casting = false;
-      castDone = true;
-      vid.classList.remove('is-on');
-      if (replay) replay.hidden = false;
-      maybeIntro();
-    };
-    const playCast = () => {
-      casting = true;
-      vid.currentTime = 0;
-      vid.classList.add('is-on');
-      const p = vid.play();
-      if (p) p.catch(endCast);
-    };
-    if (desk && vid && !reduce) {
-      vid.addEventListener('ended', endCast);
-      vid.addEventListener('error', () => { if (!castDone) endCast(); });
-      vid.addEventListener('canplaythrough', () => { if (!castDone && !casting) playCast(); }, { once: true });
-      setTimeout(() => { if (!castDone && !casting) endCast(); }, 9000);
-      vid.preload = 'auto';
-      vid.src = vid.dataset.src;
-    } else {
-      castDone = true;
-    }
-    hero.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => {
-      if (t.ready && !casting) t.turnTo(Math.round(t.pos) + 9 * Number(b.dataset.turn), 700);
-    }));
-    if (desk && replay && vid) replay.addEventListener('click', () => {
-      if (casting) return;
-      const back = Math.round(t.pos / 36) * 36;
-      if (t.ready && Math.round(t.pos) !== back) { t.turnTo(back, 500); setTimeout(playCast, 520); }
-      else playCast();
-    });
-  }
+  // the first screen (the part that follows the cursor, its points, the casting film) lives in hero.js
 
   // objects drawn in real time with the baked studio light (objects3d.js); the others stay sprite sheets
-  const BAKED = new Set(['free', 'once', 'mail', 'check', 'level']);
+  const BAKED = new Set(['mail', 'check', 'level']);
   const isBaked = (el) => BAKED.has(el.dataset.spin || '');
 
   // ---------- objects on white: follow the pointer a little ----------
@@ -308,9 +185,10 @@
       fig.classList.add('has-spin');
       ready = true;
       if (loop) {
+        let wait = Number(fig.dataset.wait) || 0;       // ms: neighbours with the same motion start one after another
         const seen = new IntersectionObserver((es) => {
           visible = es.some((e) => e.isIntersecting);
-          if (visible) play();
+          if (visible) { setTimeout(play, wait); wait = 0; }
         }, { threshold: 0.2 });
         seen.observe(fig);
       } else if (!reduce) {
@@ -379,6 +257,9 @@
   if (baked.length) modules.push({ file: 'objects3d.js', els: baked });
   const cube = document.querySelector('.data2 [data-model]');
   if (cube) modules.push({ file: 'viewer3d.js', els: [cube] });
+  // the closing block: the technical drawing, drawn live over the film
+  const plates = [...document.querySelectorAll('.closing-plate')];
+  if (plates.length) modules.push({ file: 'drawing3d.js', els: plates });
   // the app showcase: the screens (appshow.html) and their logic (appshow.js), home and how-it-works
   const shows = [...document.querySelectorAll('[data-appshow]')];
   if (shows.length) modules.unshift({ file: 'appshow.js', els: shows });
@@ -399,8 +280,6 @@
   }
 
   // the hint goes once the block has been turned
-  const ring = document.querySelector('.d-ring');
-  if (ring) ring.querySelector('.d-cube').addEventListener('pointerdown', () => ring.classList.add('is-used'), { once: true });
 
   // ---------- closing: parts flow from right to left (a rendered loop, 3 s per part) ----------
   const flow = document.querySelector('.closing-plate');
@@ -481,74 +360,178 @@
   const critSwitches = [...document.querySelectorAll('.switch[data-crit]')];
   const isOut = (c) => !!c.fails && crit[c.fails];
   const topMatch = () => COUNTRIES.filter((c) => !isOut(c)).reduce((a, b) => (b.price < a.price ? b : a));
-  critSwitches.forEach((s) => s.addEventListener('click', () => {
-    crit[s.dataset.crit] = !crit[s.dataset.crit];
+  const setCrit = (key, on, auto) => {
+    if (crit[key] === on) return;
+    crit[key] = on;
     critSwitches.forEach((x) => x.setAttribute('aria-checked', String(crit[x.dataset.crit])));
-    onCrit.forEach((fn) => fn());
-  }));
+    onCrit.forEach((fn) => fn(auto));
+  };
+  critSwitches.forEach((s) => s.addEventListener('click', () => setCrit(s.dataset.crit, !crit[s.dataset.crit], false)));
 
-  // hero card: the marker moves to the country that wins under the chosen criteria
+  // hero panel: the marker moves to the country that wins under the chosen criteria, the price counts to its value
   const card = document.querySelector('.hero .w-price');
   if (card) {
-    const X = { CN: 12, MX: 45, CZ: 60, DE: 91, US: 138 };   // marks on the scale (its SVG units)
-    const value = card.querySelector('.value'), sub = card.querySelector('.sub'), pin = card.querySelector('.pin-on');
-    const codes = [...card.querySelectorAll('.codes text')];
-    onCrit.push(() => {
+    const value = card.querySelector('.value b'), sub = card.querySelector('.sub'), rows = [...card.querySelectorAll('.w-scale li')];
+    const track = card.querySelector('.w-scale');
+    let shown = 2.86, raf = 0;
+    const show = () => {
       const top = topMatch();
-      value.textContent = `€${top.price.toFixed(2)}`;
-      sub.textContent = `${top.name} · criteria met`;
-      pin.style.transform = `translateX(${X[top.code] - X.CZ}px)`;
-      codes.forEach((t) => t.classList.toggle('on', t.textContent === top.code));
-    });
-  }
-
-  const loc = document.querySelector('.loc');
-  if (loc) {
-    const imgs = [...loc.querySelectorAll('.loc-img')];
-    const tags = [...loc.querySelectorAll('.tag')];
-    const cols = [...loc.querySelectorAll('.col')];
-    const rows = [...loc.querySelectorAll('.ui-rank li')];
-    const live = loc.querySelector('.match-live');
-    let selected = null;
-
-    const update = () => {
-      const top = topMatch();
-      const sel = selected || top;
-      imgs.forEach((img) => img.classList.toggle('is-on', img.dataset.top === sel.code));
-      tags.forEach((t) => {
-        const c = COUNTRIES.find((x) => x.code === t.dataset.c);
-        t.classList.toggle('is-top', c === top && c !== sel);
-        t.classList.toggle('is-sel', c === sel);
-        t.classList.toggle('is-out', isOut(c));
-      });
+      track.style.setProperty('--at', rows.findIndex((li) => li.dataset.c === top.code));
       rows.forEach((li) => {
         const c = COUNTRIES.find((x) => x.code === li.dataset.c);
-        const out = isOut(c);
-        li.classList.toggle('is-top', c === top);
-        li.classList.toggle('is-sel', c === sel);
-        li.classList.toggle('is-out', out);
-        li.querySelector('small').textContent = c === top ? 'Top match' : out ? WHY[c.fails] : 'criteria met';
-        li.querySelector('button').setAttribute('aria-pressed', String(c === sel));
+        li.classList.toggle('is-on', c === top);
+        li.classList.toggle('is-out', isOut(c));
       });
-      if (live) live.textContent = `Top match: ${top.name}, €${top.price.toFixed(2)}`
-        + (sel !== top ? `. ${sel.name}, €${sel.price.toFixed(2)}` : '');
-      imgs[0].alt = `Five price columns; the ${sel.name} column is orange`;
+      sub.textContent = `${top.name} · criteria met`;
+      cancelAnimationFrame(raf);
+      const from = shown, t0 = performance.now(), ms = reduce ? 0 : 650;
+      const step = (t) => {
+        const k = ms ? Math.min(1, (t - t0) / ms) : 1;
+        shown = from + (top.price - from) * (1 - Math.pow(1 - k, 3));
+        value.textContent = shown.toFixed(2);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     };
+    onCrit.push(show);
+  }
 
-    onCrit.push(() => { selected = null; update(); });
-    const pick = (code) => {
-      const c = COUNTRIES.find((x) => x.code === code);
-      selected = selected === c ? null : c;
-      update();
+  // The comparison is a set of short films (3d/scenes.py, sc_locfilm), 24 pictures a second. The columns grow; a glass
+  // level rises and meets the lowest price first. A country that fails a criterion shakes and sinks; the level goes on to the
+  // next one; the winner fills with orange. The tail of every film (after `run`) leads back to the full columns, where
+  // the next film starts: so any change of the switches plays on without a cut.
+  const loc = document.querySelector('.loc');
+  if (loc) {
+    const FILMS = {
+      grow: { run: 32 },
+      'cz-cn-mx': { run: 72, out: { CN: 15, MX: 29 }, win: 48 },
+      cn: { run: 44, out: {}, win: 20 },
+      'cn-mx': { run: 44, out: { MX: 18 }, win: 20 },
+      'mx-cn': { run: 58, out: { CN: 15 }, win: 34 },
     };
+    const stage = loc.querySelector('.loc-stage'), still = loc.querySelector('.loc-img'), list = loc.querySelector('.ui-rank');
+    const tags = [...loc.querySelectorAll('.tag')], cols = [...loc.querySelectorAll('.col')], rows = [...loc.querySelectorAll('.ui-rank li')];
+    const live = loc.querySelector('.match-live');
+    const by = (code) => COUNTRIES.find((x) => x.code === code);
+    const tagOf = (code) => tags.find((t) => t.dataset.c === code);
+    const wanted = () => { const top = topMatch().code.toLowerCase(), o = COUNTRIES.filter(isOut).map((c) => c.code.toLowerCase()); return [top, ...o].join('-'); };
+    let selected = null, films = null, cur = null, phase = 'wait', raf = 0, visible = false, touched = false;
+
+    // the list on the right: best first, countries that are out go to the end
+    const paint = (say) => {
+      const top = topMatch();
+      const order = [...COUNTRIES].sort((a, b) => (isOut(a) - isOut(b)) || a.price - b.price);
+      const before = new Map(rows.map((li) => [li, li.getBoundingClientRect().top]));
+      order.forEach((c) => list.append(rows.find((li) => li.dataset.c === c.code)));
+      rows.forEach((li) => {
+        const c = by(li.dataset.c), out = isOut(c);
+        li.classList.toggle('is-top', c === top);
+        li.classList.toggle('is-sel', c === selected);
+        li.classList.toggle('is-out', out);
+        li.querySelector('small').textContent = c === top ? 'Top match' : out ? WHY[c.fails] : c === selected ? `+€${(c.price - top.price).toFixed(2)} per part` : 'criteria met';
+        li.querySelector('button').setAttribute('aria-pressed', String(c === selected));
+        const d = before.get(li) - li.getBoundingClientRect().top;
+        if (d && !reduce && li.animate) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 560, easing: 'ease-out' });
+      });
+      tags.forEach((t) => t.classList.toggle('is-sel', by(t.dataset.c) === selected));
+      if (live && say) live.textContent = `Top match: ${top.name}, €${top.price.toFixed(2)}`;
+    };
+    // the price tags follow the film: `f` is the picture that shows
+    const follow = (key, f) => {
+      const F = FILMS[key], win = key.slice(0, 2).toUpperCase();
+      tags.forEach((t) => {
+        const c = t.dataset.c, back = f > F.run;
+        t.classList.toggle('is-out', !back && F.out[c] !== undefined && f >= F.out[c]);
+        t.classList.toggle('is-top', !back && c === win && f >= F.win);
+      });
+    };
+    const show = (key) => Object.entries(films).forEach(([k, v]) => { v.classList.toggle('is-on', k === key); if (k !== key && !v.paused) v.pause(); });
+    const playFrom = (key, frame, rate) => {
+      const v = films[key];
+      v.playbackRate = rate;
+      if (frame !== null) v.currentTime = frame / 24;
+      const p = v.play();
+      if (p) p.catch(() => {});
+    };
+    const run = (key) => {
+      cur = key; phase = 'run';
+      playFrom(key, 0, 1); show(key);
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    };
+    const back = () => { phase = 'back'; playFrom(cur, null, 1.5); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    const tick = () => {
+      const v = films[cur], f = v.currentTime * 24, F = FILMS[cur];
+      if (cur === 'grow') tags.forEach((t, i) => t.classList.toggle('is-in', f > 6 + i * 3.4));
+      else follow(cur, f);
+      const over = v.ended || f >= (phase === 'back' ? F.run + 13.4 : F.run - 0.5);
+      if (over) {
+        if (cur === 'grow') { tags.forEach((t) => t.classList.add('is-in')); run(wanted()); return; }
+        if (phase === 'back') { run(wanted()); return; }
+        v.pause(); phase = 'hold';
+        if (wanted() !== cur) back(); else plan();
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const change = () => {
+      if (!films) return;
+      if (reduce) { stand(); return; }
+      if (phase === 'hold') back(); else if (phase === 'run' && cur !== 'grow') films[cur].playbackRate = 2.6;
+    };
+    // reduced motion: the last picture of the film, without playing it
+    const stand = () => { cur = wanted(); const v = films[cur]; v.currentTime = (FILMS[cur].run - 1) / 24; show(cur); tags.forEach((t) => t.classList.add('is-in')); follow(cur, FILMS[cur].run); };
+
+    // until the visitor takes over, the block shows by itself what the criteria do
+    const DEMO = [['logistics', false], ['lead', false], ['logistics', true], ['lead', true]];
+    let demo = 0, timer = 0;
+    const plan = () => {
+      clearTimeout(timer);
+      if (touched || reduce) return;
+      timer = setTimeout(() => {
+        if (touched || !visible) return;
+        const [k, on] = DEMO[demo++ % DEMO.length];
+        setCrit(k, on, true);
+      }, 3400);
+    };
+    ['pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { if (loc.contains(e.target) || (e.target.closest && e.target.closest('[data-crit]'))) { touched = true; clearTimeout(timer); } }, true));
+    loc.addEventListener('pointerenter', () => clearTimeout(timer));
+    loc.addEventListener('pointerleave', () => { if (phase === 'hold') plan(); });
+
+    onCrit.push((auto) => { selected = null; paint(!auto); change(); });
+    const pick = (code) => { const c = by(code); selected = selected === c || c === topMatch() ? null : c; paint(false); };
     cols.forEach((b) => b.addEventListener('click', () => pick(b.dataset.c)));
     rows.forEach((li) => li.querySelector('button').addEventListener('click', () => pick(li.dataset.c)));
-    const warm = () => imgs.forEach((img) => { img.loading = 'eager'; });
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '600px' });
-    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { loc.classList.add('is-live'); seen.disconnect(); } }, { threshold: .25 });
-    seen.observe(loc);
-    io.observe(loc);
-    update();
+
+    const load = () => {
+      films = {};
+      return Promise.all(Object.keys(FILMS).map((k) => new Promise((res) => {
+        const v = document.createElement('video');
+        v.className = 'loc-film'; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+        v.src = `${ASSETS}img/loc-${k}.mp4`;
+        v.addEventListener('loadeddata', () => res(true), { once: true });
+        v.addEventListener('error', () => res(false), { once: true });
+        still.after(v);
+        films[k] = v;
+      })));
+    };
+    const near = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      load().then((ok) => {
+        if (!ok.every(Boolean)) { Object.values(films).forEach((v) => v.remove()); films = null; tags.forEach((t) => t.classList.add('is-in')); return; }
+        loc.classList.add('has-films');
+        if (reduce) { stand(); return; }
+        show('grow');
+        const seen = new IntersectionObserver((xs) => {
+          visible = xs[xs.length - 1].isIntersecting;
+          if (!visible) { clearTimeout(timer); return; }
+          if (phase === 'wait') { phase = 'run'; cur = 'grow'; playFrom('grow', 0, 1); raf = requestAnimationFrame(tick); } else if (phase === 'hold') plan();
+        }, { threshold: 0.45 });
+        seen.observe(stage);
+      });
+    }, { rootMargin: '900px' });
+    near.observe(loc);
+    paint(false);
   }
 
   // ---------- billing toggle ----------

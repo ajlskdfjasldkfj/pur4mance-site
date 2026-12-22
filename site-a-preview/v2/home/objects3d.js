@@ -1,4 +1,4 @@
-// pur4mance · objects on white in real time (three.js): free, once, mail, check, level
+// pur4mance · objects on white in real time (three.js): mail, check, level
 // The light of the Blender studio is baked into each object (3d/bake_glb.py, Cycles on the CPU):
 //   img/models/NAME.glb          the parts, one UV atlas, and a floor plane for the shadow
 //   img/models/NAME-sun.jpg      R / B: sun visibility (red / blue light), G: occlusion between the parts
@@ -17,7 +17,7 @@ import { HDRLoader } from '../vendor/three/examples/jsm/loaders/HDRLoader.js';
 
 const BASE = new URL('./', import.meta.url).href;
 const MODELS = BASE + 'img/models/';
-export const BAKED = new Set(['free', 'once', 'mail', 'check', 'level']);
+export const BAKED = new Set(['mail', 'check', 'level']);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lin = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace);
 

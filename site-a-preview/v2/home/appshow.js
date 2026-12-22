@@ -130,8 +130,6 @@ class Show {
     this.pview = host.querySelector('.as-pview');
     this.pscale = host.querySelector('.as-pscale');
     this.mlabel = host.querySelector('.as-mlabel');
-    this.title = document.createElement('b');
-    if (this.tabs.length > 1) host.querySelector('.as-chrome').append(this.title);
     this.parts = [...host.querySelectorAll('.as-parts li')].map((li) => ({ li, on: li.dataset.on.split(',') }));
     this.i = -1; this.mi = -1; this.pm = -1;
     this.inView = false; this.hover = false; this.off = false; this.timer = 0; this.left = 0; this.fn = null; this.t0 = 0;
@@ -282,8 +280,6 @@ class Show {
     restart(next);
     this.i = k;
     const step = phoneMQ.matches ? -1 : this.part(this.names[k]);
-    if (this.tabs[k]) this.title.textContent = this.tabs[k].textContent;
-    if (step >= 0) { const n = document.createElement('em'); n.textContent = step + 1; this.title.prepend(n); }
     next.querySelectorAll('video[data-still]').forEach((v) => { if (v.currentTime) v.currentTime = 0; });   // from the start, in step with "Sent"
     this.films();
     const script = SCRIPTS[this.names[k]] || { start: 0, steps: [] };

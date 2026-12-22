@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../home/style.css">
 <link rel="stylesheet" href="../home/appui.css">
 <link rel="stylesheet" href="../pages/pages.css">
+<link rel="stylesheet" href="../pages/draw.css">
 <script src="../pages/pages.js" defer></script>
 <script src="../home/main.js" defer></script>
 </head>
@@ -126,25 +127,43 @@
   </form>
 </section>
 
-<section class="sec split" aria-labelledby="formula-title">
-  <figure class="obj3d split-obj" data-spin="rate-spread" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/rate-spread-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/rate-spread-obj.webp" width="900" height="900" loading="lazy" alt="A block of five white layers cut into equal slices; one slice is orange"></figure>
-  <div class="split-copy">
-    <h2 id="formula-title">How the calculator works</h2>
-    <ul class="formula">
-      <li><b>Depreciation</b> = (replacement value − residual value) ÷ useful life</li>
-      <li><b>Interest</b> = (replacement value + residual value) ÷ 2 × interest rate. Interest is charged on the capital tied up in the machine on average.</li>
-      <li><b>Space, energy, maintenance</b>: floor space × rent × 12, load × running hours × electricity price, a percentage of the replacement value.</li>
-      <li><b>Machine hour rate</b> = annual costs ÷ running hours per year</li>
-    </ul>
-    <h3>What the rate leaves out</h3>
-    <ul class="plain">
+<section class="sec" aria-labelledby="formula-title">
+  <div class="head">
+    <h2 id="formula-title">How the calculator works.</h2>
+    <p class="head-lede">These are your values from above. The costs of one year are divided by the hours the machine actually runs.</p>
+  </div>
+  <div class="rc">
+    <figure class="obj3d rc-obj" data-spin="rate-spread" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="../home/img/rate-spread-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="../home/img/rate-spread-obj.webp" width="900" height="900" loading="lazy" alt="A block of five white layers cut into equal slices; one slice is orange"></figure>
+    <div class="rc-sheet" data-receipt>
+    <ol class="rc-rows">
+      <li data-r="dep"><b>Depreciation</b><span class="rc-how">(replacement value − residual value) ÷ useful life</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+      <li data-r="int"><b>Interest</b><span class="rc-how">(replacement value + residual value) ÷ 2 × interest rate</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+      <li data-r="space"><b>Floor space</b><span class="rc-how">floor space × rent × 12</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+      <li data-r="energy"><b>Energy</b><span class="rc-how">load × running hours × electricity price</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+      <li data-r="maint"><b>Maintenance</b><span class="rc-how">a percentage of the replacement value</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+      <li data-r="other"><b>Other costs</b><span class="rc-how">insurance, consumables, service contracts</span><span class="rc-num"></span><strong></strong><i aria-hidden="true"></i></li>
+    </ol>
+    <dl class="rc-sum">
+      <div><dt>Annual costs</dt><dd data-out="rcAnnual"></dd></div>
+      <div><dt>÷ Running hours per year</dt><dd data-out="rcHours"></dd></div>
+      <div class="is-rate"><dt>= Machine hour rate</dt><dd data-out="rcRate"></dd></div>
+    </dl>
+    </div>
+  </div>
+  <div class="rc-notes">
+    <div>
+      <h3>What the rate leaves out</h3>
+      <ul class="plain">
       <li>Remaining overheads such as administration, sales and production management. Costing adds them as a surcharge.</li>
       <li>Material and tooling charged directly to an order</li>
       <li>Profit and risk</li>
       <li>The operator's wage, unless you enter it under 05</li>
     </ul>
-    <h3>For procurement</h3>
-    <p>Suppliers rarely disclose their hourly rates. If you roughly know the investment and utilisation of a machine, you can still judge a quote: does the price fit the machining time? pur4mance calculates the same way, only automatically from the 3D model.</p>
+    </div>
+    <div>
+      <h3>For procurement</h3>
+      <p>Suppliers rarely disclose their hourly rates. If you roughly know the investment and utilisation of a machine, you can still judge a quote: does the price fit the machining time? pur4mance calculates the same way, only automatically from the 3D model.</p>
+    </div>
   </div>
 </section>
 
