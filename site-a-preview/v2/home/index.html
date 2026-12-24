@@ -115,7 +115,7 @@
 <section class="sec appshow" id="how" aria-labelledby="how-title">
   <div class="as as-three" data-appshow="dash,upload,proc,cplx,test,result,compare,sent" data-mobile="m1,m2,m3,m4,m5,m6,m7">
     <div class="as-lead">
-      <h2 id="how-title">Three steps to a should&#8209;cost analysis.</h2>
+      <h2 id="how-title">Three steps to your target price.</h2>
       <ol class="as-parts">
         <li class="is-now" data-on="upload,dash,m1,m2,m3">
           <h3><button type="button"><i>1</i><span>Upload 3D model</span></button></h3>
@@ -161,9 +161,25 @@
   </div>
   <noscript><style>.as-more { grid-template-rows: 1fr !important; } .as-more > div { visibility: visible !important; } .as-stage { display: none; }</style></noscript>
 
-  <div class="processes">
-    <p class="processes-count"><strong>40+</strong> calculated processes</p>
-    <p class="processes-list">CNC turning&nbsp;· CNC milling&nbsp;· Punching&nbsp;· Bending&nbsp;· Deep drawing&nbsp;· Die casting&nbsp;· Sand casting&nbsp;· Injection moulding&nbsp;· Forging&nbsp;· Sawing&nbsp;· Laser cutting&nbsp;· Surface treatments</p>
+  <div class="processes" data-processes="../pages/media/">
+    <figure class="plate proc processes-view"><img src="../pages/media/sym-turning.jpg" width="720" height="720" loading="lazy" alt="CNC turning"></figure>
+    <div class="processes-side">
+      <p class="processes-count"><strong>40+</strong> calculated processes</p>
+      <ul class="processes-list">
+        <li><button type="button" data-clip="sym-turning" aria-pressed="true">CNC turning</button></li>
+        <li><button type="button" data-clip="sym-milling" aria-pressed="false">CNC milling</button></li>
+        <li><button type="button" data-clip="sym-stamping" aria-pressed="false">Punching</button></li>
+        <li><button type="button" data-clip="sym-bending" aria-pressed="false">Bending</button></li>
+        <li><button type="button" data-clip="sym-deep-drawing" aria-pressed="false">Deep drawing</button></li>
+        <li><button type="button" data-clip="sym-die-casting" aria-pressed="false">Die casting</button></li>
+        <li><button type="button" data-clip="sym-sand-casting" aria-pressed="false">Sand casting</button></li>
+        <li><button type="button" data-clip="sym-injection" aria-pressed="false">Injection moulding</button></li>
+        <li><button type="button" data-clip="sym-forging" aria-pressed="false">Forging</button></li>
+        <li><button type="button" data-clip="sym-sawing" aria-pressed="false">Sawing</button></li>
+        <li><button type="button" data-clip="sym-laser-cutting" aria-pressed="false">Laser cutting</button></li>
+        <li><button type="button" data-clip="sym-surface" aria-pressed="false">Surface treatments</button></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -176,8 +192,8 @@
 
   <ul class="outcomes">
     <li>
-      <figure class="obj3d" data-spin="level" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/level-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/level-obj.webp" width="900" height="900" loading="lazy" alt="A white spirit level with an orange vial"></figure>
-      <h3>Should cost, not best guess</h3>
+      <figure class="obj3d" data-spin="level" data-loop data-frames="48" data-cols="8"><img class="o-shadow" src="img/level-shadow.webp" width="900" height="900" loading="lazy" alt=""><img class="o-body" src="img/level-obj.webp" width="900" height="900" loading="lazy" alt="A spirit level with an orange vial; a levelling screw brings the bubble back between the marks"></figure>
+      <h3>Target price, not best guess</h3>
       <p>Compare the supplier's offer against a calculated target price&nbsp;– not quote against quote.</p>
     </li>
     <li>
@@ -197,28 +213,19 @@
     </li>
   </ul>
 
-  <div class="vs2">
-    <article class="vs-card vs-today">
+  <div class="duel" data-duel>
+    <div class="duel-h">
       <h3>Today</h3>
-      <ul>
-        <li>Quote against quote</li>
-        <li>Hours per analysis</li>
-        <li>Manufacturing expertise needed</li>
-        <li>Complex implementation</li>
-        <li>High annual budget</li>
-      </ul>
-    </article>
-    <article class="vs-card vs-with">
       <h3>With pur4mance</h3>
-      <ul>
-        <li>Offer against a calculated target price</li>
-        <li>Seconds per analysis</li>
-        <li>No deep manufacturing expertise required</li>
-        <li>Runs in the browser as SaaS</li>
-        <li>From €0 per month</li>
-      </ul>
       <a class="btn plastic" href="../contact/?about=start#form">Get started free</a>
-    </article>
+    </div>
+    <ul>
+      <li><span class="duel-old"><s>Quote against quote</s><i aria-hidden="true"></i></span><span class="duel-new"><i aria-hidden="true"></i>Offer against a calculated target price</span></li>
+      <li><span class="duel-old"><s>Hours per analysis</s><i aria-hidden="true"></i></span><span class="duel-new"><i aria-hidden="true"></i>Seconds per analysis</span></li>
+      <li><span class="duel-old"><s>Manufacturing expertise needed</s><i aria-hidden="true"></i></span><span class="duel-new"><i aria-hidden="true"></i>No deep manufacturing expertise required</span></li>
+      <li><span class="duel-old"><s>Complex implementation</s><i aria-hidden="true"></i></span><span class="duel-new"><i aria-hidden="true"></i>Runs in the browser as SaaS</span></li>
+      <li><span class="duel-old"><s>High annual budget</s><i aria-hidden="true"></i></span><span class="duel-new"><i aria-hidden="true"></i>From €0 per month</span></li>
+    </ul>
   </div>
 </section>
 
@@ -369,14 +376,21 @@
 
 <!-- ============ 8 · FAQ ============ -->
 <section class="sec faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">Questions</h2>
+  <div class="faq-side">
+    <h2 id="faq-title">Questions</h2>
+    <dl class="faq-ask">
+      <div><dt>Phone</dt><dd><a href="tel:+4971523591155">+49 7152 359 11 55</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@pur4mance.de">info@pur4mance.de</a></dd></div>
+      <div><dt>Form</dt><dd><a href="../contact/#form">Leave a message</a></dd></div>
+    </dl>
+  </div>
   <div class="faq-list">
     <details>
-      <summary>What is a should-cost analysis?</summary>
-      <p>A should-cost analysis determines the fair target price of a manufactured part based on actual production costs: material, manufacturing processes, machine times, setup costs and batch size effects. In procurement it serves as an objective negotiation baseline&nbsp;– offer against calculated target price instead of quote against quote.</p>
+      <summary>What is a target price?</summary>
+      <p>The fair price of a manufactured part, based on actual production costs: material, manufacturing processes, machine times, setup costs and batch size effects. In procurement it serves as an objective negotiation baseline&nbsp;– offer against calculated target price instead of quote against quote.</p>
     </details>
     <details>
-      <summary>Who benefits from should-cost software?</summary>
+      <summary>Who benefits from pur4mance?</summary>
       <p>Manufacturing companies that source mechanical parts from external suppliers. Typical users are buyers, cost engineers and sourcing managers in the automotive, mechanical engineering and electronics industries.</p>
     </details>
     <details>
@@ -389,7 +403,7 @@
     </details>
     <details>
       <summary>Does the software also calculate the CO₂ footprint?</summary>
-      <p>Yes. In addition to the should-cost analysis, pur4mance calculates the production-related CO₂ footprint of your part&nbsp;– for every manufacturing step.</p>
+      <p>Yes. In addition to the target price, pur4mance calculates the production-related CO₂ footprint of your part&nbsp;– for every manufacturing step.</p>
     </details>
   </div>
 </section>
@@ -428,7 +442,7 @@
       <a href="../ai-agent/">AI agent</a>
       <a href="../pricing/">Pricing</a>
       <a href="../contact/">Contact</a>
-      <a href="../knowledge/">Should-cost guide</a>
+      <a href="../knowledge/">Target price guide</a>
       <a href="../machine-hour-rate/">Machine hour rate calculator</a>
       <a href="../software-checklist/">Software checklist</a>
       <a href="../blog/">Blog</a>

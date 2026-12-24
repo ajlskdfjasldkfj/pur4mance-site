@@ -39,10 +39,15 @@ function init(fig) {
   const labels = [0, 1].map(() => { const s = document.createElement('span'); s.className = 'closing-mm'; hold.append(s); return s; });
   video.after(cv, hold);
 
+  // the driver compiles and links on its own threads; nothing is drawn (and nothing asked) until it is done: a question
+  // to an unfinished program stops the page
+  const par = gl.getExtension('KHR_parallel_shader_compile'), made = [];
+  const linked = () => { while (made.length && (!par || gl.getProgramParameter(made[0], par.COMPLETION_STATUS_KHR))) made.shift(); return !made.length; };
   const prog = (vs, fs) => {
     const p = gl.createProgram();
-    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, src]) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, src]) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); gl.attachShader(p, s); });
     gl.linkProgram(p);
+    made.push(p);
     return new Proxy({}, { get: (o, k) => (k === 'p' ? p : (o[k] ??= gl.getUniformLocation(p, k))) });
   };
   const solid = prog('uniform mat4 M; uniform float k; layout(location=0) in vec3 a; void main(){ gl_Position = M * vec4(a * k, 1.0); }', 'out vec4 c; void main(){ c = vec4(0.0); }');
@@ -223,6 +228,7 @@ function init(fig) {
   const frame = (now) => {
     raf = 0;
     if (!on) return;
+    if (!linked()) { last = now; raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     // the film time moves in steps: follow it smoothly
     if (!video.paused) clock += dt * video.playbackRate;

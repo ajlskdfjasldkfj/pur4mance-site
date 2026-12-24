@@ -362,7 +362,9 @@ html .page .bl-cards .c-xl h2 { grid-column: 8 / span 5; grid-row: 2; margin: 0 
   .cmp.n4 .cmp-r, .cmp.no-k.n4 .cmp-r { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
   .cmp.n4 .cmp-head { display: none; }
   .cmp.n4 .cmp-c::before { content: attr(data-h); display: block; margin-bottom: 4px; font-weight: 500; font-size: 16px; color: var(--ink); }
-  .bl-cards .ar-card:nth-child(n) { grid-column: span 6; } .bl-cards .ar-card.c-xl { grid-column: 1 / -1; } .bl-cards .ar-card:nth-child(n) .plate.proc { height: 320px; }
+  /* equal cards, one typeface */
+  html .page .bl-cards .ar-card:nth-child(n):not(.c-xl) h2 { font-family: 'Pur4mance Display', var(--sans); font-weight: 400; font-size: 26px; line-height: 30px; letter-spacing: -.04em; }
+  .bl-cards .ar-card:nth-child(n) { grid-column: span 6; } .bl-cards .ar-card.c-xl, .bl-cards .ar-card:last-child:nth-child(even) { grid-column: 1 / -1; } .bl-cards .ar-card:nth-child(n) .plate.proc { height: 320px; }
   .bl-cards .c-xl .plate.proc { grid-column: 1 / -1; grid-row: 2; } html .page .bl-cards .c-xl h2, .bl-cards .c-xl .ar-card-sum { grid-column: 1 / -1; grid-row: auto; margin-left: 0; margin-top: 20px; }
   .bl-top .p-lede, html .page .bl-top h1 { grid-column: 1 / -1; } .bl-top .p-lede { margin-top: 24px; }
 }
@@ -427,7 +429,7 @@ html .page .bl-cards .c-xl h2 { grid-column: 8 / span 5; grid-row: 2; margin: 0 
   .ar-cards, .ar-cards.bl-cards { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .bl-cards .ar-card:nth-child(n) { grid-column: 1; } .bl-cards .ar-card:nth-child(n) .plate.proc { height: 250px; border-radius: 18px; }
   html .page .bl-top h1 { font-size: 40px; line-height: 1.04; letter-spacing: -.045em; }
-  html .page .bl-cards .ar-card:nth-child(n) h2 { font-size: 26px; line-height: 30px; }
+  html .page .bl-cards .ar-card:nth-child(n):nth-child(n) h2 { font-size: 24px; line-height: 28px; }
   .ar-cards > :nth-child(3) { display: block; }
   .bl-list { padding-top: 44px; }
 }

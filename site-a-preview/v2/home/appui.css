@@ -489,9 +489,10 @@
 
 /* R04 request sent */
 .as-reqim { left: 364px; top: 44px; width: 960px; height: 480px;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 88%, transparent); -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 5%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 88%, transparent); mask-composite: intersect; }
-.as-reqim video { width: 100%; height: 100%; object-fit: cover; }
+/* one mask per element: two masks in one (mask-composite) stopped the page for 170 ms at the first drawing */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 91%, transparent); }
+.as-reqim video { width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 88%, transparent); }
 .as-sent-t { left: 247px; right: 0; top: 540px; text-align: center; font-size: 46px; line-height: 50px; letter-spacing: -.035em; }
 .as-sent-p { left: 567px; width: 552px; top: 598px; text-align: center; font-size: 17px; line-height: 26px; color: #4B5359; }
 .as-sent-c { left: 564px; top: 682px; width: 559px; height: 141px; padding: 9px 21px; }

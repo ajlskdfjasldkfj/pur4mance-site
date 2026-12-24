@@ -45,14 +45,9 @@
 
   // the first screen (the part that follows the cursor, its points, the casting film) lives in hero.js
 
-  // objects drawn in real time with the baked studio light (objects3d.js); the others stay sprite sheets
-  const BAKED = new Set(['mail', 'check', 'level']);
-  const isBaked = (el) => BAKED.has(el.dataset.spin || '');
-
   // ---------- objects on white: follow the pointer a little ----------
   if (!reduce) {
     document.querySelectorAll('.obj3d').forEach((el) => {
-      if (isBaked(el)) return;   // the real-time objects turn by themselves
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -79,6 +74,76 @@
     }), { threshold: 0.35 });
     loops.forEach((v) => io.observe(v));
   }
+
+  // ---------- today vs. with pur4mance: the rows play one after another, once ----------
+  document.querySelectorAll('[data-duel]').forEach((box) => {
+    if (reduce) return;
+    [...box.querySelectorAll('li')].forEach((li, i) => li.style.setProperty('--d', (i * .62).toFixed(2) + 's'));
+    box.classList.add('is-armed');
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      box.classList.add('is-run');
+      box.classList.remove('is-armed');
+    }, { threshold: .45 });
+    io.observe(box);
+  });
+
+  // ---------- 40+ processes: the clip of the process whose name is lit ----------
+  // the names take turns while the block is in view; a name under the pointer, focused or tapped stays
+  document.querySelectorAll('[data-processes]').forEach((box) => {
+    const dir = box.dataset.processes, view = box.querySelector('.processes-view'), still = view.querySelector('img');
+    const names = [...box.querySelectorAll('[data-clip]')], clips = new Map();
+    let cur = 0, held = false, seen = false, raf = 0;
+    const clip = (i) => {
+      const n = names[i].dataset.clip;
+      if (!clips.has(n)) {
+        const v = document.createElement('video');
+        Object.assign(v, { muted: true, playsInline: true, preload: 'auto', src: `${dir}${n}.mp4` });
+        v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('ended', () => {
+          if (names[cur].dataset.clip !== n) return;
+          if (held || document.hidden) { v.currentTime = 0; v.play().catch(() => {}); } else show((cur + 1) % names.length);
+        });
+        view.append(v);
+        clips.set(n, v);
+      }
+      return clips.get(n);
+    };
+    const bar = () => {
+      const v = clips.get(names[cur].dataset.clip);
+      if (v && v.duration) names[cur].style.setProperty('--p', held ? 1 : Math.min(1, v.currentTime / v.duration).toFixed(3));
+      raf = seen ? requestAnimationFrame(bar) : 0;
+    };
+    const show = (i) => {
+      cur = i;
+      names.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      still.alt = names[i].textContent;
+      if (reduce) { still.src = `${dir}${names[i].dataset.clip}.jpg`; return; }
+      names[i].style.setProperty('--p', held ? 1 : 0);
+      const v = clip(i);
+      v.currentTime = 0;
+      const on = () => { if (cur === i) clips.forEach((o) => { o.classList.toggle('is-now', o === v); if (o !== v) o.pause(); }); };
+      v.addEventListener('playing', on, { once: true });
+      v.play().catch(() => {});
+      clip((i + 1) % names.length);          // the next one loads while this one plays
+    };
+    const hold = (i) => { held = true; if (i !== cur) show(i); else names[i].style.setProperty('--p', 1); };
+    names.forEach((b, i) => {
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(i); });
+      b.addEventListener('click', () => hold(i));
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) hold(i); });
+    });
+    box.querySelector('.processes-list').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') held = false; });
+    if (reduce) return;
+    new IntersectionObserver((es) => {
+      const on = es[es.length - 1].isIntersecting;
+      if (on === seen) return;
+      seen = on;
+      if (on) { if (!clips.size) show(cur); else clip(cur).play().catch(() => {}); if (!raf) raf = requestAnimationFrame(bar); }
+      else clips.forEach((v) => v.pause());
+    }, { threshold: .55 }).observe(box);
+  });
 
   // ---------- objects on white: rendered sprite sheets (object + shadow) drawn on canvas ----------
   // data-spin="name"            a 30-frame turn: once in view, on hover, tap or drag
@@ -121,7 +186,6 @@
   });
 
   document.querySelectorAll('.obj3d[data-spin]').forEach((fig, idx) => {
-    if (isBaked(fig)) return;
     const name = fig.dataset.spin, loop = fig.hasAttribute('data-loop');
     const N = Number(fig.dataset.frames) || 30, COLS = Number(fig.dataset.cols) || 6, ROWS = Math.ceil(N / COLS);
     const kinds = [['o-shadow', 'shadow'], ['o-body', 'obj']];
@@ -248,13 +312,11 @@
     fig.addEventListener('pointercancel', end);
   });
 
-  // ---------- real-time 3D: the resin block (viewer3d.js) and the objects on white (objects3d.js), three.js ----------
-  // Both modules start in idle time after the page has loaded (or at once when their block comes near), so the
+  // ---------- real-time 3D: the resin block (viewer3d.js, three.js), the drawing, the app ----------
+  // The modules start in idle time after the page has loaded (or at once when their block comes near), so the
   // WebGL start, the light, the models and the shaders are ready before the visitor scrolls to them.
   // The still images stay as the poster and as the fallback without WebGL.
   const modules = [];
-  const baked = [...document.querySelectorAll('.obj3d[data-spin]')].filter(isBaked);
-  if (baked.length) modules.push({ file: 'objects3d.js', els: baked });
   const cube = document.querySelector('.data2 [data-model]');
   if (cube) modules.push({ file: 'viewer3d.js', els: [cube] });
   // the closing block: the technical drawing, drawn live over the film

@@ -36,6 +36,40 @@ try {
 } catch (e) { renderer = null; }
 
 const host = document.querySelector('.data2 [data-model]');
+// waits until the driver has linked all programs, without blocking
+const linked = async () => {
+  const t0 = performance.now();
+  while (renderer.info.programs.some((p) => !p.isReady()) && performance.now() - t0 < 6000) await new Promise((r) => setTimeout(r, 30));
+};
+// the blur of the shadow map as three.js r187 has it (WebGLShadowMap): the same text gives the same program
+const VSM = [`void main() {
+	gl_Position = vec4( position, 1.0 );
+}`, `uniform sampler2D shadow_pass;
+uniform vec2 resolution;
+uniform float radius;
+void main() {
+	const float samples = float( VSM_SAMPLES );
+	float mean = 0.0;
+	float squared_mean = 0.0;
+	float uvStride = samples <= 1.0 ? 0.0 : 2.0 / ( samples - 1.0 );
+	float uvStart = samples <= 1.0 ? 0.0 : - 1.0;
+	for ( float i = 0.0; i < samples; i ++ ) {
+		float uvOffset = uvStart + i * uvStride;
+		#ifdef HORIZONTAL_PASS
+			vec2 distribution = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( uvOffset, 0.0 ) * radius ) / resolution ).rg;
+			mean += distribution.x;
+			squared_mean += distribution.y * distribution.y + distribution.x * distribution.x;
+		#else
+			float depth = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( 0.0, uvOffset ) * radius ) / resolution ).r;
+			mean += depth;
+			squared_mean += depth * depth;
+		#endif
+	}
+	mean = mean / samples;
+	squared_mean = squared_mean / samples;
+	float std_dev = sqrt( max( 0.0, squared_mean - mean * mean ) );
+	gl_FragColor = vec4( mean, std_dev, 0.0, 1.0 );
+}`];
 
 // ---------------------------------------------------------------- the lock: state, words, keyboard (also without WebGL)
 const CODE = [3, 0, 0];
@@ -121,8 +155,23 @@ function start() {
     await calm(urgent);
     const t = new HDRLoader().createDataTexture(buf);
     await calm(urgent);
-    const pmrem = new THREE.PMREMGenerator(renderer);
     t.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    // The generator makes two of its three shaders only while it draws, and then the page waits for them (250 ms).
+    // A run without drawing makes the materials; the driver links them side by side; then the real run.
+    const mats = new Set(), draw = pmrem._renderCube;
+    pmrem._renderCube = (target, lod, m) => mats.add(m);
+    pmrem.fromEquirectangular(t).dispose();
+    pmrem._renderCube = draw;
+    const tm = renderer.toneMapping, rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    renderer.setRenderTarget(rt);
+    renderer.toneMapping = THREE.NoToneMapping;
+    mats.forEach((m) => pmrem._compileMaterial(m));
+    renderer.toneMapping = tm;
+    renderer.setRenderTarget(null);
+    rt.dispose();
+    await linked();
+    await calm(urgent);
     const env = pmrem.fromEquirectangular(t).texture;
     t.dispose();
     pmrem.dispose();
@@ -342,16 +391,38 @@ function start() {
     camera.updateMatrixWorld();
 
     // shaders (in parallel where the driver can), then a first frame: shadow map, refraction buffer, uploads
+    await calm(urgent);
+    await warm();
+    await calm(urgent);
     v.ready = true;
     resize();
-    await calm(urgent);
-    await renderer.compileAsync(scene, camera);
-    await calm(urgent);
     step(0, performance.now());
     renderer.render(scene, camera);
     if (!shown) { shown = true; host.classList.add('has-gl'); }
     v.dirty = true;
     wake();
+  }
+
+  // Every shader of the first picture is linked here, side by side in the driver. A link that a picture has to wait
+  // for stops the whole page (75 to 180 ms each). compile() alone leaves out: the opaque objects in the refraction
+  // buffer (linear, no tone mapping), the depth of the shadow map and its two blur passes. If the scene, the shadow
+  // or three.js changes: renderer.info.programs must not grow at the first render().
+  async function warm() {
+    const tm = renderer.toneMapping, rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    renderer.compile(scene, camera);
+    renderer.setRenderTarget(rt);
+    renderer.toneMapping = THREE.NoToneMapping;
+    [safe.lock, safe.part].forEach((o) => renderer.compile(o, camera, scene));
+    const tri = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const passes = [new THREE.Mesh(safe.block.geometry, new THREE.MeshDepthMaterial())];
+    [{ VSM_SAMPLES: sun.shadow.blurSamples }, { VSM_SAMPLES: sun.shadow.blurSamples, HORIZONTAL_PASS: 1 }].forEach((defines) => {
+      passes.push(new THREE.Mesh(tri, new THREE.ShaderMaterial({ defines, vertexShader: VSM[0], fragmentShader: VSM[1] })));
+    });
+    passes.forEach((m) => renderer.compile(m, camera, scene));
+    renderer.toneMapping = tm;
+    renderer.setRenderTarget(null);
+    rt.dispose();
+    await linked();
   }
 
   // ---------------------------------------------------------------- the safe: eight pieces, the part, the lock
@@ -446,7 +517,7 @@ function start() {
       const lampMat = new THREE.MeshStandardMaterial({ color: lin(0.5, 0.5, 0.5), roughness: 0.35, emissive: lin(1, 0.24, 0), emissiveIntensity: 0 });
       const lamp = add(new THREE.SphereGeometry(0.0135, 20, 12), lampMat, x, 0.127, front - 0.002, lg);
       lamp.scale.z = 0.6;
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.172, 0.27, 0.1));
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.172, 0.27, 0.1), steel);
       hit.position.set(x, wy, 0.12); hit.visible = false; hit.userData.wheel = i;
       lg.add(hit);
       safe.hits.push(hit); safe.lamps.push(lampMat);
